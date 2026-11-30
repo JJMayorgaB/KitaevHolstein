@@ -2,7 +2,7 @@
 """
 FIGURA 3 (nueva) del paper, a partir de datos ya calculados (no recalcula nada):
 
-    (a) cortes a λ1 = 0.4, 1.0, 1.25 de F1 (sólido, eje izquierdo) y (ΔX1)² (discontinuo, eje derecho)
+    (a) cortes a λ1 = 0.6, 1.0, 1.25 de F1 (sólido, eje izquierdo) y (ΔX1)² (discontinuo, eje derecho)
         vs λ2: líneas = (P+AP)S, círculos abiertos = F1 exacto, cuadrados abiertos = (ΔX1)² exacto.
         Datos de fano_lam1lam2.py (Figures/fig_fano/data/), ε1 = ε2 = 0.25, Δ = t = ω0.
         Mismas escalas que la figura original: F1 ×10^-1 + 1, (ΔX1)² ×10^-1 + 0.5.
@@ -69,7 +69,7 @@ SCI_FS   = 22                                 # tamaño de los multiplicadores
 EX_EVERY = 25                                 # submuestreo de los marcadores exactos (400 -> 16)
 MS       = 6                                  # tamaño de los marcadores
 
-# paletas de los cortes λ1 = 0.4, 1.0, 1.25 (sin rojo ni azul)
+# paletas de los cortes λ1 = 0.6, 1.0, 1.25 (sin rojo ni azul)
 CUT_SCHEMES = {
     'viridis':     [plt.cm.viridis(0.10), plt.cm.viridis(0.45), plt.cm.viridis(0.78)],
     'green-ochre': ['#1b7837', '#b8860b', '#4d4d4d'],
@@ -84,8 +84,8 @@ CUT_SCHEMES = {
     'inferno-D':   [plt.cm.inferno(0.30), plt.cm.inferno(0.60), plt.cm.inferno(0.85)],
 }
 CUT_SCHEME = 'inferno-D'
-# posición (λ2, F1, alineación) de las etiquetas λ1 = 0.4, 1.0, 1.25 del panel (a)
-# (la primera estaba puesta para λ1 = 0.5: revisarla con la curva de λ1 = 0.4)
+# posición (λ2, F1, alineación) de las etiquetas λ1 = 0.6, 1.0, 1.25 del panel (a)
+# (la primera estaba puesta para λ1 = 0.5: revisarla con la curva de λ1 = 0.6)
 STYLE_LEG_POS = (0.85, 1.114)                  # (λ2, F1) del borde izquierdo de la leyenda F1 / (ΔX1)²
 CUT_LABEL_POS = [(1.36, 1.0616, 'left'), (0.74, 1.1454, 'left'), (1.04, 1.0858, 'left')]
 BOUNDARY_COLOR = 'white'                       # color de la frontera δE = 0 en (b)
