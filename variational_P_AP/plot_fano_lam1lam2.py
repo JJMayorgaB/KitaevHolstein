@@ -3,7 +3,7 @@
 FIGURA 3 del paper (respuesta fotónica en el plano (λ1, λ2)) a partir de los datos que genera
 fano_lam1lam2.py en Figures/fig_fano/data/. Para cada (ε1, ε2):
 
-    PAPS/  : (a) mapa 3D de F1 con los cortes encima; (b) cortes a λ1 = 0.5, 1.0, 1.25 de
+    PAPS/  : (a) mapa 3D de F1 con los cortes encima; (b) cortes a λ1 = 0.4, 1.0, 1.25 de
              F1 (sólido, eje izquierdo) y (ΔX1)² (punteado, eje derecho), con el ansatz (P+AP)S
     exact/ : la misma figura con la diagonalización exacta del bloque
     diff/  : heatmaps de |F1_PAPS − F1_exact| y |(ΔX1)²_PAPS − (ΔX1)²_exact| en (λ1, λ2)

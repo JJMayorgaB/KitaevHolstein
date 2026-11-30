@@ -8,7 +8,7 @@ Pensado para correr en el clúster (keldysh); las figuras las hace plot_fano_lam
 
     Δ = t = ω0 = 1,  g_i = λ_i ω0,  primer cuadrante λ1, λ2 ∈ [0, 2]
     |ε1| = |ε2| = 0.25 ω0: los cuatro signos (EPS_SETS)
-    mapa N_GRID × N_GRID y cortes finos a λ1 = 0.5, 1.0, 1.25 (N_CUT puntos en λ2)
+    mapa N_GRID × N_GRID y cortes finos a λ1 = 0.4, 1.0, 1.25 (N_CUT puntos en λ2)
 
 Convención de pseudoespín (notas):
     impar: |↑> = |10>, |↓> = |01>;   par: |↑> = |11>, |↓> = |00>
@@ -38,7 +38,8 @@ Uso:
     python fano_lam1lam2.py e1 e2            # solo ese (ε1, ε2)
     python fano_lam1lam2.py e1 e2 map|val    # solo mapa+cortes, o solo el chequeo
 Los .txt se guardan en Figures/fig_fano/data/ y no se recalculan si ya existen
-(bórralos para recalcular).
+(bórralos para recalcular). Mapas y cortes se revisan por separado: si solo cambia CUT_LAM1,
+se calculan los cortes nuevos y los mapas existentes no se tocan.
 """
 
 import os
@@ -70,7 +71,7 @@ N_GRID    = 100                                 # malla del mapa (prueba; luego 
 G_MIN, G_MAX = 0.0, 2.0
 LAM       = np.linspace(G_MIN, G_MAX, N_GRID)  # λ1 (columnas) y λ2 (filas)
 
-CUT_LAM1  = [0.5, 1.0, 1.25]                    # cortes de (b)
+CUT_LAM1  = [0.4, 1.0, 1.25]                    # cortes de (b)
 CUT_SHIFT = 1e-6                                # corte sobre la recta degenerada λ1 = √ε1 -> límite λ1 -> √ε1⁻
 N_CUT     = 400
 LAM2_CUT  = np.linspace(G_MIN, G_MAX, N_CUT)
@@ -268,42 +269,59 @@ def f_val(e1, e2):
 #  CÁLCULO
 # ══════════════════════════════════════════════════════════════════
 def compute_maps(sets):
-    todo = [(e1, e2) for e1, e2 in sets
-            if not all(os.path.exists(f) for k in KINDS for m in METHODS
-                       for f in (f_map(k, m, e1, e2), f_cut(k, m, e1, e2)))]
+    """Mapas y cortes del estado base. Cada uno se calcula solo si faltan sus archivos, de modo que
+    cambiar CUT_LAM1 calcula los cortes nuevos sin rehacer los mapas."""
+    have = lambda fn, e1, e2: all(os.path.exists(fn(k, m, e1, e2)) for k in KINDS for m in METHODS)
+    need_map = {(e1, e2): not have(f_map, e1, e2) for e1, e2 in sets}
+    need_cut = {(e1, e2): not have(f_cut, e1, e2) for e1, e2 in sets}
     for e1, e2 in sets:
-        if (e1, e2) not in todo:
+        if not need_map[(e1, e2)]:
             print(f'mapa: ya existen los de ε1 = {e1:g}, ε2 = {e2:g}, se omite')
+        if not need_cut[(e1, e2)]:
+            print(f'cortes: ya existen los de ε1 = {e1:g}, ε2 = {e2:g}, se omiten')
+    todo = [s for s in sets if need_map[s] or need_cut[s]]
     if not todo:
         return
     jobs, keys = [], []
     for e1, e2 in todo:
-        for lam1 in LAM:
-            jobs.append(delayed(_row)(lam1, LAM, e1, e2)); keys.append((e1, e2, 'map'))
-        for lam1 in CUT_LAM1:
-            jobs.append(delayed(_row)(cut_lam1(lam1, e1), LAM2_CUT, e1, e2)); keys.append((e1, e2, 'cut'))
-    print(f'mapa: {len(todo)} (ε1, ε2) × ({N_GRID} filas × {N_GRID} λ2 + {len(CUT_LAM1)} cortes × '
-          f'{N_CUT} λ2), PAPS + exacto ...', flush=True)
+        if need_map[(e1, e2)]:
+            for lam1 in LAM:
+                jobs.append(delayed(_row)(lam1, LAM, e1, e2)); keys.append((e1, e2, 'map'))
+        if need_cut[(e1, e2)]:
+            for lam1 in CUT_LAM1:
+                jobs.append(delayed(_row)(cut_lam1(lam1, e1), LAM2_CUT, e1, e2)); keys.append((e1, e2, 'cut'))
+    n_map = sum(need_map[s] for s in todo)
+    n_cut = sum(need_cut[s] for s in todo)
+    print(f'{n_map} mapa(s) ({N_GRID} filas × {N_GRID} λ2) + {n_cut} juego(s) de cortes '
+          f'({len(CUT_LAM1)} × {N_CUT} λ2, λ1 = {CUT_LAM1}), PAPS + exacto ...', flush=True)
     res = Parallel(n_jobs=N_JOBS, verbose=5)(jobs)
     os.makedirs(DATA_DIR, exist_ok=True)
     for e1, e2 in todo:
-        rows_map = [r for r, k in zip(res, keys) if k == (e1, e2, 'map')]
-        rows_cut = [r for r, k in zip(res, keys) if k == (e1, e2, 'cut')]
         hdr = (f'eps1 = {e1}, eps2 = {e2}, t = {T_VAL}, Delta = {DELTA_VAL}, omega0 = {omega0}')
-        for k in KINDS:
-            for m in METHODS:
-                M = np.array([r[(k, m)] for r in rows_map]).T           # filas = λ2, columnas = λ1
-                np.savetxt(f_map(k, m, e1, e2), M, fmt='%.12e',
-                           header=(f'{k} del estado base ({m}) | filas = lambda2, columnas = lambda1 '
-                                   f'({N_GRID}, {G_MIN}..{G_MAX}) | {hdr}'))
-                C = np.array([r[(k, m)] for r in rows_cut])               # filas = λ1 del corte
-                np.savetxt(f_cut(k, m, e1, e2), C, fmt='%.12e',
-                           header=(f'{k} del estado base ({m}) | filas = lambda1 = {CUT_LAM1}, '
-                                   f'columnas = lambda2 ({N_CUT}, {G_MIN}..{G_MAX}) | {hdr}'))
-        Fv = np.loadtxt(f_map('F1', 'PAPS', e1, e2))
-        Fx = np.loadtxt(f_map('F1', 'exact', e1, e2))
-        print(f'mapa ε1 = {e1:g}, ε2 = {e2:g}: F1 ∈ [{Fx.min():.4f}, {Fx.max():.4f}] (exacto), '
-              f'max |F1_PAPS − F1_exact| = {np.max(np.abs(Fv - Fx)):.2e}')
+        if need_map[(e1, e2)]:
+            rows_map = [r for r, k in zip(res, keys) if k == (e1, e2, 'map')]
+            for k in KINDS:
+                for m in METHODS:
+                    M = np.array([r[(k, m)] for r in rows_map]).T       # filas = λ2, columnas = λ1
+                    np.savetxt(f_map(k, m, e1, e2), M, fmt='%.12e',
+                               header=(f'{k} del estado base ({m}) | filas = lambda2, columnas = lambda1 '
+                                       f'({N_GRID}, {G_MIN}..{G_MAX}) | {hdr}'))
+            Fv = np.loadtxt(f_map('F1', 'PAPS', e1, e2))
+            Fx = np.loadtxt(f_map('F1', 'exact', e1, e2))
+            print(f'mapa ε1 = {e1:g}, ε2 = {e2:g}: F1 ∈ [{Fx.min():.4f}, {Fx.max():.4f}] (exacto), '
+                  f'max |F1_PAPS − F1_exact| = {np.max(np.abs(Fv - Fx)):.2e}')
+        if need_cut[(e1, e2)]:
+            rows_cut = [r for r, k in zip(res, keys) if k == (e1, e2, 'cut')]
+            for k in KINDS:
+                for m in METHODS:
+                    C = np.array([r[(k, m)] for r in rows_cut])           # filas = λ1 del corte
+                    np.savetxt(f_cut(k, m, e1, e2), C, fmt='%.12e',
+                               header=(f'{k} del estado base ({m}) | filas = lambda1 = {CUT_LAM1}, '
+                                       f'columnas = lambda2 ({N_CUT}, {G_MIN}..{G_MAX}) | {hdr}'))
+            Fv = np.loadtxt(f_cut('F1', 'PAPS', e1, e2))
+            Fx = np.loadtxt(f_cut('F1', 'exact', e1, e2))
+            print(f'cortes ε1 = {e1:g}, ε2 = {e2:g}: max |F1_PAPS − F1_exact| = '
+                  f'{np.max(np.abs(Fv - Fx)):.2e}  ->  {os.path.basename(f_cut("F1", "PAPS", e1, e2))}')
 
 
 def compute_val(sets):
