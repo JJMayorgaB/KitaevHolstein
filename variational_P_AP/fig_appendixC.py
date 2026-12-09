@@ -23,7 +23,8 @@ primer punto no tiene punto anterior, y entre semillas casi degeneradas ganó κ
 desde Λ/√2 ≈ 0.05 la continuación sigue κ ≈ 0.15 (en ese valle la energía no fija κ). Este modo
 rehace los puntos con Λ/√2 < X_FIX con la MISMA regla de variación mínima (minimize_cat), pero
 recorriendo Λ hacia atrás desde el primer punto con Λ/√2 ≥ X_FIX, que sirve de punto anterior.
-Un punto nuevo se acepta solo si E_nuevo ≤ E_original + δ (δ = MV_DELTA_REL·|E|); si no, se
+Un punto nuevo se acepta solo si E_nuevo ≤ E_original + 1.01·δ (δ = MV_DELTA_REL·|E|, la misma
+holgura con la que _min_variation acepta sus soluciones); si no, se
 conserva el original. Se guardan los dos (nuevo y original) y las infidelidades de los gatos.
 
 Uso:
@@ -163,7 +164,7 @@ def fix_kappa(cv=CV_FIX, x_fix=X_FIX):
         ov_p, _, _ = vc._cat_overlap(lam1, lam2, xv, vec, M, sign=+1)
         ov_m, _, _ = vc._cat_overlap(lam1, lam2, xv, vec, M, sign=-1)
         E_old = c['Evar'][k]
-        ok = E <= E_old + max(vc.MV_DELTA_REL*abs(E_old), 1e-14)
+        ok = E <= E_old + 1.01*max(vc.MV_DELTA_REL*abs(E_old), 1e-14)    # la holgura de _min_variation
         x_old = np.array([c['eta'][k], c['r'][k], c['kap'][k]])
         rows.append([Lam, *xv, E, Ee, 1.0 - ov_p**2, 1.0 - ov_m**2,
                      E_old, *x_old, c['infid_p'][k], c['infid_m'][k], float(ok)])
