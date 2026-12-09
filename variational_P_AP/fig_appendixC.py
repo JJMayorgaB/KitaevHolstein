@@ -18,10 +18,19 @@ Los paneles (a)–(d) usan datos que ya existen y NO se recalculan aquí:
     (a), (b), (d): Figures/anstaz/data/sweep_odd_cv*.txt        (variational_P_AP.py, δ_o = 0)
     (c)          : Figures/cat/data/cat_PAPS/sweep_cut_cv*.txt   (variational_P_AP_cat.py)
 
+PANEL (d), κ CUANDO Λ → 0 (modo "kappa"): en el barrido 'params' de variational_P_AP_cat.py el
+primer punto no tiene punto anterior, y entre semillas casi degeneradas ganó κ ≈ 0, mientras que
+desde Λ/√2 ≈ 0.05 la continuación sigue κ ≈ 0.15 (en ese valle la energía no fija κ). Este modo
+rehace los puntos con Λ/√2 < X_FIX con la MISMA regla de variación mínima (minimize_cat), pero
+recorriendo Λ hacia atrás desde el primer punto con Λ/√2 ≥ X_FIX, que sirve de punto anterior.
+Un punto nuevo se acepta solo si E_nuevo ≤ E_original + δ (δ = MV_DELTA_REL·|E|); si no, se
+conserva el original. Se guardan los dos (nuevo y original) y las infidelidades de los gatos.
+
 Uso:
     python fig_appendixC.py               # δ_α = 0.5
     python fig_appendixC.py 0.3           # otro δ_α
     python fig_appendixC.py 0.5 force     # recalcula aunque los .txt ya existan
+    python fig_appendixC.py kappa         # solo el panel (d): κ en Λ/√2 < X_FIX (segundos)
 En el clúster, para que siga corriendo al cerrar la sesión:
     nohup python fig_appendixC.py > fig_appendixC.log 2>&1 &
 Los .txt se guardan en Figures/appendixC/data/sweep_delta{δ}_cv{J}.txt, con las mismas columnas
@@ -48,6 +57,8 @@ N_JOBS        = -1            # núcleos para joblib (-1 = todos; aquí hay un t
 DELTA_DEFAULT = 0.5           # δ_α del inset (en unidades de ω0)
 SECTOR        = 'odd'         # solo fija el orden de las semillas de minimize_sector
 R_MAX         = 1.5           # cota de r en _bounds de variational_P_AP.py
+X_FIX         = 0.2           # modo kappa: se rehacen los puntos con Λ/√2 < X_FIX
+CV_FIX        = 1.0           # modo kappa: J_α/ω0 del panel (d)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR  = os.path.join(BASE_DIR, 'Figures', 'appendixC')
@@ -115,6 +126,58 @@ def load_sweep(delta, cv):
     return {k: A[:, i] for i, k in enumerate(names)}
 
 
+#  PANEL (d): κ CUANDO Λ → 0, CONTINUACIÓN DE VARIACIÓN MÍNIMA HACIA ATRÁS
+KAPPA_COLUMNS = ('Lam', 'eta', 'r', 'kap', 'Evar', 'Eex', 'infid_p', 'infid_m',
+                 'Evar_old', 'eta_old', 'r_old', 'kap_old', 'infid_p_old', 'infid_m_old', 'accepted')
+
+
+def kappa_path(cv):
+    return os.path.join(DATA_DIR, f'params_smallLam_cv{cv}.txt')
+
+
+def fix_kappa(cv=CV_FIX, x_fix=X_FIX):
+    import variational_P_AP_cat as vc          # funciones de producción del gato (δ_α = 0)
+    _hr(f'PANEL (d): barrido params, J/ω0 = {cv}, puntos con Λ/√2 < {x_fix} (hacia atrás)')
+    print(f'JAX = {vc.HAS_JAX}   variación mínima = {vc.HAS_JAX and vc.MIN_VARIATION}')
+    if not (vc.HAS_JAX and vc.MIN_VARIATION):
+        print('Sin JAX no hay variación mínima: este modo no tiene sentido. Se detiene.')
+        return
+    src = os.path.join(vc.DATA_DIR, f'sweep_params_cv{cv}.txt')
+    with open(src, encoding='utf-8') as f:
+        names = [ln for ln in f if ln.startswith('#')][-1][1:].split()
+    A = np.loadtxt(src, ndmin=2)
+    c = {k: A[:, i] for i, k in enumerate(names)}
+    x = c['Lam']/np.sqrt(2.0)
+    K = np.where(x < x_fix)[0]
+    k0 = K[-1] + 1                                # primer punto con Λ/√2 ≥ X_FIX: punto anterior
+    warm = np.array([c['eta'][k0], c['r'][k0], c['kap'][k0]])
+    print(f'punto de partida: Λ/√2 = {x[k0]:.4f}, (η, r, κ) = ({warm[0]:.5f}, {warm[1]:.5f}, {warm[2]:.5f})')
+    rows = []
+    for k in K[::-1]:
+        Lam = c['Lam'][k]
+        E, xv = vc.minimize_cat(Lam, cv, warm, {})
+        xv = np.asarray(xv, float)
+        lam1, lam2 = vc._lam12_from_Lam_rho(Lam, vc.RHO)
+        M = vc._Mof_Lam(Lam)
+        Ee, vec, _ = vc.E_cat_exact(lam1, lam2, cv, M=M)
+        ov_p, _, _ = vc._cat_overlap(lam1, lam2, xv, vec, M, sign=+1)
+        ov_m, _, _ = vc._cat_overlap(lam1, lam2, xv, vec, M, sign=-1)
+        E_old = c['Evar'][k]
+        ok = E <= E_old + max(vc.MV_DELTA_REL*abs(E_old), 1e-14)
+        x_old = np.array([c['eta'][k], c['r'][k], c['kap'][k]])
+        rows.append([Lam, *xv, E, Ee, 1.0 - ov_p**2, 1.0 - ov_m**2,
+                     E_old, *x_old, c['infid_p'][k], c['infid_m'][k], float(ok)])
+        print(f'Λ/√2 = {x[k]:.4f}:  κ {x_old[2]:.5f} -> {xv[2]:.5f}   η/2 {x_old[0]/2:.5f} -> {xv[0]/2:.5f}'
+              f'   E_nuevo - E_orig = {E - E_old:+.1e}   Δ(1-F_+) = {(1.0 - ov_p**2) - c["infid_p"][k]:+.1e}'
+              f'   Δ(1-F_-) = {(1.0 - ov_m**2) - c["infid_m"][k]:+.1e}   {"aceptado" if ok else "RECHAZADO"}')
+        warm = xv if ok else x_old
+    np.savetxt(kappa_path(cv), np.array(rows[::-1]), fmt='%.16e',
+               header=(f'barrido params rehecho hacia atras en Lambda/sqrt2 < {x_fix} (variacion minima), '
+                       f'J/omega0 = {cv}, rho = {vc.RHO}\n' + ' '.join(KAPPA_COLUMNS)))
+    print(f'\nGuardado: {os.path.relpath(kappa_path(cv), BASE_DIR)}'
+          f'   ({int(sum(r[-1] for r in rows))}/{len(rows)} puntos aceptados)')
+
+
 #  TESTS IMPRESOS (los de tests_post de variational_P_AP.py que aplican aquí)
 def _hr(title):
     print('\n' + '='*72 + f'\n {title}\n' + '='*72)
@@ -154,10 +217,13 @@ def tests_post(delta):
 #  EJECUCIÓN
 if __name__ == '__main__':
     args  = sys.argv[1:]
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if 'kappa' in args:
+        fix_kappa()
+        sys.exit(0)
     force = 'force' in args
     nums  = [a for a in args if a != 'force']
     delta = float(nums[0]) if nums else DELTA_DEFAULT
-    os.makedirs(DATA_DIR, exist_ok=True)
 
     _hr(f'APÉNDICE C: barrido con δ_α = {delta}, J/ω0 = {cv_list}, {len(LAM_F2)} valores de Λ')
     print(f'JAX = {HAS_JAX}   pulido de Newton = {HAS_JAX and POLISH}   '

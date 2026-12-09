@@ -9,12 +9,15 @@ cálculo: basta numpy y matplotlib.
     (b) ΔE/ω0 = (E_var − E_exact)/ω0, mismos datos que (a)  (la constante ε̃_+ se cancela)
     (c) 1 − F de los gatos |Cat_±> en el modo colectivo (F no depende de θ)
           Figures/cat/data/cat_PAPS/sweep_cut_cv*.txt       (variational_P_AP_cat.py)
-    (d) parámetros variacionales η/2, −r, κ en resonancia, J_α/ω0 = 1.0 (mismos datos que (a))
+    (d) parámetros variacionales η/2, −r, κ en resonancia, J_α/ω0 = 1.0 (los de cut_cat_params)
+          Figures/cat/data/cat_PAPS/sweep_params_cv1.0.txt  (variational_P_AP_cat.py)
     (e) inset de (a): 1 − F del estado base con δ_α = DELTA_INSET
           Figures/appendixC/data/sweep_delta{δ}_cv*.txt     (fig_appendixC.py, en keldysh)
 
-F = |<ψ_exact|ψ_var>|². Eje horizontal Λ/√2 en todos los paneles, rango XLIM (κ no está
-determinado cuando Λ → 0, porque las componentes polarón y antipolarón coinciden). Estilos:
+F = |<ψ_exact|ψ_var>|². Eje horizontal Λ/√2 en todos los paneles, rango XLIM. En (d), κ no está
+determinado cuando Λ → 0 (las componentes polarón y antipolarón coinciden): si existe
+Figures/appendixC/data/params_smallLam_cv1.0.txt (python fig_appendixC.py kappa), los puntos
+aceptados con Λ/√2 < 0.2 se toman de ahí (variación mínima hacia atrás). Estilos:
 J_α/ω0 = 0.5 discontinua, 1.0 sólida, 1.5 punteada; Cat_+ rojo, Cat_− azul.
 Las figuras (sufijo _PAPS) se guardan en Figures/appendixC/. El script imprime los números para
 el texto del apéndice y chequeos de consistencia entre los barridos.
@@ -42,8 +45,8 @@ omega0      = 1.0
 cv_list     = [0.5, 1.0, 1.5]   # J_α/ω0
 CV_PARAMS   = 1.0               # J_α/ω0 del panel (d)
 DELTA_INSET = 0.5               # δ_α del inset (e); el mismo de fig_appendixC.py
-XLIM        = (0.1, 4.0)        # en Λ/√2
-XTICKS      = [1, 2, 3, 4]
+XLIM        = (0.0, 4.0)        # en Λ/√2
+XTICKS      = [0, 1, 2, 3, 4]
 SUFFIX      = '_PAPS'
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +70,23 @@ def _load_named(path):
 def load_all():
     GS  = {cv: _load_named(os.path.join(ANS_DIR, f'sweep_odd_cv{cv}.txt')) for cv in cv_list}
     CAT = {cv: _load_named(os.path.join(CAT_DIR, f'sweep_cut_cv{cv}.txt')) for cv in cv_list}
+    PAR = _load_named(os.path.join(CAT_DIR, f'sweep_params_cv{CV_PARAMS}.txt'))
+    # puntos con Λ → 0 rehechos con variación mínima hacia atrás (fig_appendixC.py kappa)
+    kpath = os.path.join(APC_DIR, f'params_smallLam_cv{CV_PARAMS}.txt')
+    if os.path.exists(kpath):
+        Kf = _load_named(kpath)
+        n_rep = 0
+        for j in np.where(Kf['accepted'] > 0.5)[0]:
+            i = np.where(np.isclose(PAR['Lam'], Kf['Lam'][j], rtol=0.0, atol=1e-12))[0]
+            if i.size:
+                for key in ('eta', 'r', 'kap'):
+                    PAR[key][i[0]] = Kf[key][j]
+                n_rep += 1
+        print(f'[panel (d)] {n_rep} puntos con Λ/√2 < {Kf["x"].max():.3f} tomados de '
+              f'{os.path.relpath(kpath, BASE_DIR)} (variación mínima hacia atrás)')
+    else:
+        print(f'[aviso] no existe {os.path.relpath(kpath, BASE_DIR)}: el panel (d) usa el barrido params '
+              'original (corre "python fig_appendixC.py kappa" en keldysh)')
     paths = {cv: os.path.join(APC_DIR, f'sweep_delta{DELTA_INSET}_cv{cv}.txt') for cv in cv_list}
     if all(os.path.exists(p) for p in paths.values()):
         OFF = {cv: _load_named(p) for cv, p in paths.items()}
@@ -74,7 +94,7 @@ def load_all():
         OFF = None
         print(f'[aviso] faltan los datos de δ_α = {DELTA_INSET} en {os.path.relpath(APC_DIR, BASE_DIR)}: '
               'corre fig_appendixC.py en keldysh y copia los .txt. Se omite el panel (e).')
-    return GS, CAT, OFF
+    return GS, CAT, PAR, OFF
 
 
 #  ESTILO (el de plot_variational_P_AP_cat.py; si no hay LaTeX, mathtext con fuente cm)
@@ -244,14 +264,14 @@ def fig_c(CAT):
     _save(fig, 'appC_c_cat_infidelity')
 
 
-def fig_d(GS):
-    """(d) η/2, −r, κ en resonancia para J_α/ω0 = CV_PARAMS (η↑ = η/2, r↑ = r, κ↑ = κ)."""
-    d = GS[CV_PARAMS]
+def fig_d(PAR):
+    """(d) η/2, −r, κ en resonancia para J_α/ω0 = CV_PARAMS (datos de cut_cat_params)."""
+    d = PAR
     fig, ax = plt.subplots(figsize=PANEL)
-    ax.plot(d['x'],  d['eta_up'], '-',  color=C_B, lw=1.0, label=r'$\eta/2$')
-    ax.plot(d['x'], -d['r_up'],   '--', color=C_A, lw=1.0, label=r'$-r$')
-    ax.plot(d['x'],  d['kap_up'], '-.', color='k', lw=1.0, label=r'$\kappa$')
-    ax.set_ylim(0.0, 1.15*_vmax([(d['x'], d['eta_up']), (d['x'], -d['r_up']), (d['x'], d['kap_up'])]))
+    ax.plot(d['x'],  d['eta']/2, '-',  color=C_B, lw=1.0, label=r'$\eta/2$')
+    ax.plot(d['x'], -d['r'],     '--', color=C_A, lw=1.0, label=r'$-r$')
+    ax.plot(d['x'],  d['kap'],   '-.', color='k', lw=1.0, label=r'$\kappa$')
+    ax.set_ylim(0.0, 1.15*_vmax([(d['x'], d['eta']/2), (d['x'], -d['r']), (d['x'], d['kap'])]))
     ax.legend(frameon=True, edgecolor='black', framealpha=0.0, fancybox=False, loc='upper right',
               borderpad=0.6, handlelength=2.2, labelspacing=0.4)
     _finish(ax, None, r'(d)', label_x=0.05)        # sin etiqueta en y: la leyenda nombra cada parámetro
@@ -277,7 +297,7 @@ def _hr(title):
     print('\n' + '='*72 + f'\n {title}\n' + '='*72)
 
 
-def report(GS, CAT, OFF):
+def report(GS, CAT, PAR, OFF):
     _hr(f'NÚMEROS (máximos dentro de Λ/√2 ∈ [{XLIM[0]}, {XLIM[1]}])')
     for cv in cv_list:
         g, c = GS[cv], CAT[cv]
@@ -296,13 +316,17 @@ def report(GS, CAT, OFF):
             o = OFF[cv]
             v_e, x_e = _argmax_in_xlim(o['x'], 1.0 - o['fid'])
             print(f'   (e) máx(1 - F), δ_α = {DELTA_INSET}: {v_e:.3e}  en Λ/√2 = {x_e:.3f}')
-    d = GS[CV_PARAMS]
+    d = PAR
     m = _in_xlim(d['x'])
-    for name, y in (('η/2', d['eta_up']), ('-r', -d['r_up']), ('κ', d['kap_up'])):
+    for name, y in (('η/2', d['eta']/2), ('-r', -d['r']), ('κ', d['kap'])):
         v, xv = _argmax_in_xlim(d['x'], y)
         print(f'   (d) J/ω0={CV_PARAMS}: máx {name:3s} = {v:.3f}  en Λ/√2 = {xv:.3f}')
-    print(f'   (d) J/ω0={CV_PARAMS}: κ ∈ [{np.nanmin(d["kap_up"][m]):.3f}, {np.nanmax(d["kap_up"][m]):.3f}]'
-          f'   r ∈ [{np.nanmin(d["r_up"][m]):+.3f}, {np.nanmax(d["r_up"][m]):+.3f}] dentro de XLIM')
+    print(f'   (d) J/ω0={CV_PARAMS}: κ ∈ [{np.nanmin(d["kap"][m]):.3f}, {np.nanmax(d["kap"][m]):.3f}]'
+          f'   r ∈ [{np.nanmin(d["r"][m]):+.3f}, {np.nanmax(d["r"][m]):+.3f}] dentro de XLIM')
+    # tras la corrección de Λ → 0, κ no debe tener saltos (antes: 0.150 entre Λ/√2 = 0.027 y 0.047)
+    k_jump = int(np.argmax(np.abs(np.diff(d['kap']))))
+    print(f'   (d) mayor salto de κ entre puntos vecinos: {abs(d["kap"][k_jump + 1] - d["kap"][k_jump]):.4f}'
+          f' entre Λ/√2 = {d["x"][k_jump]:.3f} y {d["x"][k_jump + 1]:.3f}')
 
     _hr('CHEQUEOS')
     sets = [('resonancia', GS)] + ([(f'δ_α = {DELTA_INSET}', OFF)] if OFF is not None else [])
@@ -335,6 +359,13 @@ def report(GS, CAT, OFF):
                  for yg, yc in ((g['eta_up'], c['eta']/2), (g['r_up'], c['r']), (g['kap_up'], c['kap']))]
         print(f'   J/ω0={cv}:  máx|ΔE_impar - ΔE_gato|/máx ΔE = {np.max(np.abs(dE_g - dE_c))/np.max(dE_c):.1e}'
               f'   máx|Δ(η/2)| = {diffs[0]:.1e}   máx|Δr| = {diffs[1]:.1e}   máx|Δκ| = {diffs[2]:.1e}')
+    # el panel (d) (malla params) y el panel (c) (malla cut) salen del mismo barrido de gatos
+    c = CAT[CV_PARAMS]
+    m = _in_xlim(PAR['x']) & (PAR['x'] <= c['x'][-1])
+    diffs = [np.max(np.abs(np.interp(PAR['x'][m], c['x'], yc) - yp[m]))
+             for yc, yp in ((c['eta'], PAR['eta']), (c['r'], PAR['r']), (c['kap'], PAR['kap']))]
+    print(f'   panel (d) vs malla cut, J/ω0={CV_PARAMS}:  máx|Δη| = {diffs[0]:.1e}'
+          f'   máx|Δr| = {diffs[1]:.1e}   máx|Δκ| = {diffs[2]:.1e}')
     print('\nInformativo: error relativo respecto a la energía del bloque (barrido de gatos, sin constante):')
     for cv in cv_list:
         c = CAT[cv]
@@ -345,14 +376,14 @@ def report(GS, CAT, OFF):
 #  EJECUCIÓN
 if __name__ == '__main__':
     setup_style()
-    GS, CAT, OFF = load_all()
+    GS, CAT, PAR, OFF = load_all()
     print('\nFiguras:')
     with plt.rc_context({'xtick.direction': 'in', 'ytick.direction': 'in'}):
         fig_a(GS)
         fig_b(GS)
         fig_c(CAT)
-        fig_d(GS)
+        fig_d(PAR)
         if OFF is not None:
             fig_e(OFF)
-    report(GS, CAT, OFF)
+    report(GS, CAT, PAR, OFF)
     print(f'\nFiguras guardadas en: {OUT_DIR}')
