@@ -87,7 +87,7 @@ CUT_SCHEME = 'inferno-D'
 # posición (λ2, F1, alineación) de las etiquetas λ1 = 0.6, 1.0, 1.25 del panel (a)
 # (la primera estaba puesta para λ1 = 0.5: revisarla con la curva de λ1 = 0.6)
 STYLE_LEG_POS = (0.85, 1.114)                  # (λ2, F1) del borde izquierdo de la leyenda F1 / (ΔX1)²
-CUT_LABEL_POS = [(1.36, 1.0616, 'left'), (0.74, 1.1454, 'left'), (1.04, 1.0858, 'left')]
+CUT_LABEL_POS = [(1.36, 1.0345, 'left'), (0.74, 1.1454, 'left'), (1.05, 1.0729, 'left')]
 BOUNDARY_COLOR = 'white'                       # color de la frontera δE = 0 en (b)
 CMAP_B     = 'seismic_r'                      # (b): <X1 X2> < 0 (impar) rojo, > 0 (par) azul
 
