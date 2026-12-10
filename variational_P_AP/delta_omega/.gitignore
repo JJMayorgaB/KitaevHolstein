@@ -1,0 +1,3 @@
+# datos: se generan en keldysh y se copian al PC con scp (no van a git)
+data/
+data_test/
