@@ -9,7 +9,8 @@ Convenciones (las de marginal_negativities.py, sector impar, sweet spot ε̃1 = 
     cambien con δω; el sweet spot es ε_i = λ_i² ω_i, así que δ_o = 0 para todo θ (resonancia).
   · Marco polarónico (LF), base de sitio |m1 m2>, vector [φ1, φ2] con φ1 ↔ |10> = ↑ y φ2 ↔ |01> = ↓:
         H = [[E_ph, T], [Tᵀ, E_ph]],   E_ph = m1 ω1 + m2 ω2,   T = t D1(λ1) ⊗ D2(−λ2).
-  · Simetría exacta S' = s_x (−1)^{n1+n2}: φ2 = s Π φ1, con Π = (−1)^{m1+m2}. El estado base se
+  · Simetría exacta S' = s_x (−1)^{m1+m2} (m_i = a_i† a_i, fotones; n_i queda para los fermiones):
+    φ2 = s Π φ1, con Π = (−1)^{m1+m2}. El estado base se
     busca en cada subespacio s = ±1 con H_s φ = E_ph φ + s T (Π φ), de dimensión (M+1)²; así la
     casi degeneración de las dos paridades de Rabi a Λ grande no mezcla los estados.
   · Gatos recentrados (los de exact_cat_bimodal, pero con los λ_i fijos y no g/ω0):
@@ -18,6 +19,9 @@ Convenciones (las de marginal_negativities.py, sector impar, sweet spot ε̃1 = 
   · Modo colectivo impar: b = cos θ a1 − sin θ a2,  B = sin θ a1 + cos θ a2.
   · Wigner en unidades de α = x + ip (como marginal_negativities.py): W(α) = (2/π) Σ (−1)^n ...,
     ∫ W d²α = 1. Para dos modos W(α1, α2) = (2/π)² <Π1(α1) Π2(α2)>, Π(α) = D(2α)(−1)^n.
+
+Testigo de paridad <X1 X2> (Fig. 3(b)): gs_sector, x1x2_recentered y x1x2_point (los dos sectores,
+fuera del sweet spot, con λ_i y ε̃_i fijos).
 
 Modo de prueba: con DO_TEST=1 en el entorno, mallas pequeñas y datos en data_test/.
 """
@@ -66,6 +70,13 @@ LAM      = SQ2*LAM_S2
 DW_4D    = DW_LIST            # δ_W total en toda la malla; δω = 0 es la referencia punto a punto
 SIGNS_4D = SIGNS              # (con la misma malla 4D, el error de discretización se cancela en la resta)
 X_PAD4, P_HALF4 = 3.0, 2.5                           # malla 4D: Re α ∈ ±(Λ/2 + X_PAD4), Im α ∈ ±P_HALF4
+
+# testigo <X1 X2> recentrado (Fig. 3(b)): Λ/√2 = 1, ε1 = ε2 = 0.25 ω0 con δω = 0, t = ω0, plano (θ, Δ/t).
+# Con δω ≠ 0 se fijan λ_i y las energías vestidas ε̃_i = 0.25 − λ_i² ω0 (las de δω = 0), así que
+# (δ_α, J_α) son idénticos a los de la Fig. 3(b) y solo cambia la parte fotónica.
+X12_LS2, X12_EPS, X12_M = 1.0, 0.25, 30
+X12_TH = np.linspace(0.0, 0.5*np.pi, 21 if TEST else 100)
+X12_D  = np.linspace(0.0, 2.0, 21 if TEST else 100)
 
 DATA = os.path.join(HERE, 'data_test' if TEST else 'data')
 DIRS = {k: os.path.join(DATA, k) for k in ('states', 'maps', 'cuts', 'checks', 'tmp')}
@@ -125,7 +136,7 @@ def _a(n):
 
 
 def moments(P):
-    """<n1>, <n2>, Re<a1† a2> y <(−1)^{n1+n2}> de un estado puro de dos modos (matriz real P[m1, m2])."""
+    """<m1>, <m2>, Re<a1† a2> y <(−1)^{m1+m2}> de un estado puro de dos modos (matriz real P[m1, m2])."""
     n = P.shape[0]
     m = np.arange(n)
     W = P*P
@@ -135,11 +146,11 @@ def moments(P):
     return np.sum(W.sum(1)*m), np.sum(W.sum(0)*m), c12, par
 
 
-def bB_occupations(n1, n2, c12, th):
+def bB_occupations(m1, m2, c12, th):
     """<b†b> y <B†B> del sector impar a partir de los momentos de las cavidades."""
     c, s = np.cos(th), np.sin(th)
-    bb = c*c*n1 + s*s*n2 - 2.0*c*s*c12
-    BB = s*s*n1 + c*c*n2 + 2.0*c*s*c12
+    bb = c*c*m1 + s*s*m2 - 2.0*c*s*c12
+    BB = s*s*m1 + c*c*m2 + 2.0*c*s*c12
     return bb, BB
 
 
@@ -147,8 +158,8 @@ def gs_lf_occupations(gs, th):
     """m = <b†b> y <B†B> del estado base en el marco LF (suma de las dos ramas)."""
     out = np.zeros(2)
     for P in (gs['phi1'], gs['phi2']):
-        n1, n2, c12, _ = moments(P)
-        out += bB_occupations(n1, n2, c12, th)
+        m1, m2, c12, _ = moments(P)
+        out += bB_occupations(m1, m2, c12, th)
     return out[0], out[1]
 
 
@@ -195,9 +206,9 @@ def trim(P, tol=1e-14):
     W = P*P
     tail1 = np.cumsum(W.sum(1)[::-1])[::-1]          # peso con m1 ≥ k
     tail2 = np.cumsum(W.sum(0)[::-1])[::-1]
-    n1 = int(np.argmax(tail1 < tol)) if np.any(tail1 < tol) else P.shape[0]
-    n2 = int(np.argmax(tail2 < tol)) if np.any(tail2 < tol) else P.shape[0]
-    n = max(n1, n2, 2)
+    k1 = int(np.argmax(tail1 < tol)) if np.any(tail1 < tol) else P.shape[0]
+    k2 = int(np.argmax(tail2 < tol)) if np.any(tail2 < tol) else P.shape[0]
+    n = max(k1, k2, 2)
     return P[:n, :n]
 
 
@@ -211,14 +222,14 @@ def wigner_grid(Lam, n_x=301, n_p=251, x_pad=5.0, p_half=4.0):
 
 
 def cat_resources(P, th, xvec, pvec):
-    """dict con S, E_N, rango, δ1, δ2, ∫W1, ∫W2, <B†B> y <(−1)^{n1+n2}> del gato P."""
+    """dict con S, E_N, rango, δ1, δ2, ∫W1, ∫W2, <B†B> y <(−1)^{m1+m2}> del gato P."""
     Q = trim(P)
     rho1, rho2 = Q @ Q.T, Q.T @ Q
     E_N, S, rk = entanglement_measures_pure(rho1)
     d1, n1w = wigner_dm_negativity_fast(rho1, xvec, pvec)
     d2, n2w = wigner_dm_negativity_fast(rho2, xvec, pvec)
-    n1, n2, c12, par = moments(Q)
-    _, BB = bB_occupations(n1, n2, c12, th)
+    m1, m2, c12, par = moments(Q)
+    _, BB = bB_occupations(m1, m2, c12, th)
     return dict(S=S, EN=E_N, rank=rk, d1=d1, d2=d2, norm1=n1w, norm2=n2w, BB=BB, parity=par)
 
 
@@ -336,6 +347,62 @@ def wigner4d_cut(P, us, plane='real'):
 
 def wigner4d_cut_real(P, xs):
     return wigner4d_cut(P, xs, 'real')
+
+
+# ══════════════════════════════════════════════════════════════════
+#  TESTIGO <X1 X2> RECENTRADO (los dos sectores, fuera del sweet spot)
+# ══════════════════════════════════════════════════════════════════
+def gs_sector(sector, lam1, lam2, w1, w2, et1, et2, Jsec, M=X12_M):
+    """Estado base exacto de un sector en el marco LF, base [φ_top, φ_bot]:
+        impar: top = |10>, bot = |01>, diagonal (ε̃1, ε̃2),     T = t D1(λ1) ⊗ D2(−λ2)
+        par:   top = |00>, bot = |11>, diagonal (0, ε̃1 + ε̃2),  T = Δ D1(−λ1) ⊗ D2(−λ2)
+    Devuelve (E0, P_top, P_bot), matrices (M+1)×(M+1) con ||P_top||² + ||P_bot||² = 1."""
+    nph = M + 1
+    m = np.arange(nph)
+    Eph = m[:, None]*w1 + m[None, :]*w2
+    if sector == 'odd':
+        A, e_top, e_bot = Jsec*disp_matrix(M, lam1), et1, et2
+    else:
+        A, e_top, e_bot = Jsec*disp_matrix(M, -lam1), 0.0, et1 + et2
+    B = disp_matrix(M, -lam2)
+    n2 = nph*nph
+
+    def _mv(v):
+        v = np.asarray(v).ravel()
+        X1, X2 = v[:n2].reshape(nph, nph), v[n2:].reshape(nph, nph)
+        top = (Eph + e_top)*X1 + A @ X2 @ B.T
+        bot = (Eph + e_bot)*X2 + A.T @ X1 @ B
+        return np.concatenate([top.ravel(), bot.ravel()])
+
+    H = LinearOperator((2*n2, 2*n2), matvec=_mv, dtype=float)
+    ev, vec = eigsh(H, k=1, which='SA', tol=0.0, v0=np.ones(2*n2)/np.sqrt(2*n2), ncv=40, maxiter=100000)
+    return ev[0], vec[:n2, 0].reshape(nph, nph), vec[n2:, 0].reshape(nph, nph)
+
+
+def x1x2_recentered(sector, P_top, P_bot, lam1, lam2):
+    """<X1 X2> en el marco recentrado: cada rama s va desplazada por d_i = λ_i (1/2 − n_i^(s)),
+        <X1 X2> = Σ_s <φ̃_s| (X1 + √2 d1)(X2 + √2 d2) |φ̃_s>   (D(d)† X D(d) = X + √2 d)."""
+    n = P_top.shape[0]
+    a = _a(n)
+    X = (a + a.T)/SQ2
+    d = {'odd': ((-0.5*lam1, 0.5*lam2), (0.5*lam1, -0.5*lam2)),
+         'even': ((0.5*lam1, 0.5*lam2), (-0.5*lam1, -0.5*lam2))}[sector]
+    out = 0.0
+    for P, (d1, d2) in zip((P_top, P_bot), d):
+        XP = X @ P
+        out += (np.sum(P*(XP @ X)) + SQ2*d2*np.sum(P*XP) + SQ2*d1*np.sum(P*(P @ X))
+                + 2.0*d1*d2*np.sum(P*P))
+    return out
+
+
+def x1x2_point(sector, th, Dlt, dw, M=X12_M, Lam=None):
+    """(E0, <X1 X2>_r) del sector en (θ, Δ/t), con λ_i y ε̃_i = X12_EPS − λ_i² ω0 fijos (los de δω = 0)."""
+    Lam = X12_LS2*SQ2 if Lam is None else Lam
+    lam1, lam2 = lams(Lam, th)
+    w1, w2 = omegas(dw)
+    et1, et2 = X12_EPS - lam1**2*OMEGA0, X12_EPS - lam2**2*OMEGA0
+    E, Pt, Pb = gs_sector(sector, lam1, lam2, w1, w2, et1, et2, J if sector == 'odd' else Dlt, M=M)
+    return E, x1x2_recentered(sector, Pt, Pb, lam1, lam2)
 
 
 # ══════════════════════════════════════════════════════════════════

@@ -56,7 +56,7 @@ def assemble(dw):
             for k in SCALARS:
                 maps[k][iL] = Z[k]
     what = dict(E0='energía del estado base (bloque impar, sin constante)',
-                s='autovalor de S\' = s_x(-1)^(n1+n2) del estado base',
+                s='autovalor de S\' = s_x(-1)^(m1+m2) del estado base (m_i fotones)',
                 gap='E(-s) - E(s): separación con la otra paridad de Rabi',
                 m='<b^dag b> del estado base en el marco LF',
                 BB_lf='<B^dag B> del estado base (marco LF = laboratorio recentrado)',

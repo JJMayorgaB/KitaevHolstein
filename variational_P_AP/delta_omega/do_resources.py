@@ -2,7 +2,7 @@
 """
 RECURSOS de los gatos |Cat_±> (corre en keldysh, después de do_states.py): para cada δω/ω0 y cada
 (Λ, θ), entropía S(ρ1), negatividad logarítmica E_N, negatividades marginales δ1, δ2 (con ∫W1, ∫W2),
-<B†B> y paridad conjunta <(−1)^{n1+n2}>. La malla de Wigner es la de los mapas de la Fig. 5
+<B†B> y paridad fotónica conjunta <(−1)^{m1+m2}>. La malla de Wigner es la de los mapas de la Fig. 5
 (wigner_grid de information_resources_heatmap.py). Guarda en data/maps/dw{δω}/:
     {S, EN, rank, d1, d2, norm1, norm2, BB, parity}_sign{+1, -1}.txt     (filas = Λ, columnas = θ)
 Resultados parciales por fila en data/tmp/ (si el trabajo se corta, al relanzar no se repiten).
@@ -29,7 +29,7 @@ WHAT   = dict(S='entropía de entrelazamiento S(rho_1) (log2)', EN='negatividad 
               rank='rango efectivo de rho_1 (autovalores > 1e-4)', d1='negatividad marginal delta_1',
               d2='negatividad marginal delta_2', norm1='integral de W_1 (debe ser 1)',
               norm2='integral de W_2 (debe ser 1)', BB='<B^dag B> del gato (laboratorio recentrado)',
-              parity='<(-1)^(n1+n2)> del gato')
+              parity='<(-1)^(m1+m2)> del gato (paridad fotónica conjunta)')
 
 
 def tmp_path(dw, iL):

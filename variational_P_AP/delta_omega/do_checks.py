@@ -5,7 +5,7 @@ Escribe data/checks/checks_summary.txt con cada valor, su tolerancia y PASS/FAIL
 
   C1  regresión: con δω = 0, δ1, δ2, E_N y S de los gatos coinciden con los círculos exactos de la
       Fig. 5(d) (marginal_negativity_vs_theta_exact_sign±1_cv1.0_{2√2, 3√2}.txt), misma malla de Wigner
-  C2  paridad conjunta: <(−1)^{n1+n2}> = −sign·s = ±1 en los gatos, también con δω ≠ 0
+  C2  paridad conjunta de los fotones: <(−1)^{m1+m2}> = −sign·s = ±1 en los gatos, también con δω ≠ 0
   C3  simetría: (θ, δω) y (π/2 − θ, −δω) dan lo mismo con δ1 ↔ δ2 (intercambio de cavidades)
   C4  teoría de perturbaciones: <B†B>_GS ≤ (δω/ω0)² sin²2θ m(δω = 0) para δω/ω0 ≤ 0.1, escalamiento
       ∝ δω² (entre δω/ω0 = 0.01 y 0.02; a δω mayor el canal cos 2θ añade términos de orden δω³), e identidad
@@ -14,6 +14,9 @@ Escribe data/checks/checks_summary.txt con cada valor, su tolerancia y PASS/FAIL
   C6  Wigner 4D: (a) el tensor T contra wigner_joint_cut_exact en un corte; (b) con δω = 0 la δ_W total
       es plana en θ e igual a la del gato de un modo (negativity_exact_cv1.0.txt, Fig. 4(c)) en
       Λ/√2 = 2; (c) en Λ/√2 = 4, contra el gato de un modo en una malla fina
+  C7  testigo <X1 X2>: (a) con δω = 0, E y <X1 X2>_r coinciden con la diagonalización exacta de
+      laboratorio de X1X2_theta_delta.py (validation_eps10.25_eps20.25_L1_t1_PAPS.txt);
+      (b) corte M = 30 vs 40 en δω/ω0 = 0.9; (c) simetría δω → −δω, θ → π/2 − θ
 
 Uso:  python do_checks.py            (o con DO_TEST=1 para escribir en data_test/)
 """
@@ -27,7 +30,7 @@ import numpy as np
 
 from do_core import (SQ2, SIGNS, PARENT, DIRS, W4_PROD, ensure_dirs, state_point, cat_resources, wigner_grid,
                      trim, orient, build_w4d, wigner4d_negativity, wigner4d_cut_real, trapz_w,
-                     wigner_joint_cut_exact)
+                     wigner_joint_cut_exact, x1x2_point)
 
 LINES = []
 
@@ -173,10 +176,36 @@ def c6_wigner4d():
            f'max |Δ| = {off4:.1e} (tol 1e-4)')
 
 
+def c7_x1x2():
+    f = os.path.join(PARENT, 'Figures', 'fig_X1X2', 'data', 'validation_eps10.25_eps20.25_L1_t1_PAPS.txt')
+    if not os.path.exists(f):
+        report('C7a <X1 X2> vs exacto de laboratorio', False, f'no está {os.path.relpath(f, PARENT)}')
+    else:
+        worst = 0.0
+        for r in np.loadtxt(f):                    # theta Delta sector E_var E_col E_lab X_var X_col X_lab ...
+            sec = 'even' if r[2] > 0.5 else 'odd'
+            E, X = x1x2_point(sec, r[0], 0.0 if np.isnan(r[1]) else r[1], 0.0)
+            worst = max(worst, abs(E - r[5]), abs(X - r[8]))
+        report('C7a <X1 X2> vs exacto de laboratorio (δω = 0)', worst < 1e-8,
+               f'max |Δ| en (E, <X1 X2>_r) = {worst:.1e} (tol 1e-8), 12 puntos de la Fig. 3(b)')
+    worst_M, worst_s = 0.0, 0.0
+    for th in (np.pi/8, np.pi/4, 3*np.pi/8):
+        for sec, D in (('odd', 0.0), ('even', 0.5), ('even', 1.5)):
+            a = x1x2_point(sec, th, D, 0.9, M=30)
+            b = x1x2_point(sec, th, D, 0.9, M=40)
+            c = x1x2_point(sec, 0.5*np.pi - th, D, -0.9, M=30)
+            worst_M = max(worst_M, abs(a[0] - b[0]), abs(a[1] - b[1]))
+            worst_s = max(worst_s, abs(a[0] - c[0]), abs(a[1] - c[1]))
+    report('C7b corte <X1 X2>: M = 30 vs 40 (δω/ω0 = 0.9)', worst_M < 1e-8,
+           f'max |Δ| en (E, <X1 X2>_r) = {worst_M:.1e} (tol 1e-8)')
+    report('C7c simetría <X1 X2>: δω → −δω, θ → π/2 − θ', worst_s < 1e-10,
+           f'max |Δ| en (E, <X1 X2>_r) = {worst_s:.1e} (tol 1e-10)')
+
+
 if __name__ == '__main__':
     ensure_dirs()
     t0 = time.time()
-    for f in (c1_regression, c2_parity, c3_symmetry, c4_perturbation, c5_cutoff, c6_wigner4d):
+    for f in (c1_regression, c2_parity, c3_symmetry, c4_perturbation, c5_cutoff, c6_wigner4d, c7_x1x2):
         t1 = time.time()
         f()
         print(f'      ({time.time() - t1:.0f} s)', flush=True)

@@ -10,8 +10,10 @@ FIGURAS del estudio de cavidades desintonizadas, δω = (ω1 − ω2)/2 ≠ 0 (c
   C  negatividad total de dos modos: mapas de δ_W(δω) − δ_W(0) y corte en θ = π/4 de δ_W
   D  cortes de la Wigner de dos modos de |Cat_+> en Λ/√2 = 3, θ = π/4: W(x1, 0, x2, 0) (lóbulos)
      y W(0, p1, 0, p2) (franjas), una columna por δω
+  E  testigo de paridad <X1 X2> recentrado del estado base en el plano (θ, Δ/t) de la Fig. 3(b), una
+     columna por δω; contorno δE = 0 y, en gris, los puntos donde su signo no coincide con la paridad
 
-Uso:  python plot_delta_omega.py              todas, |Cat_+>
+Uso:  python plot_delta_omega.py              todas (A–E), |Cat_+>
       python plot_delta_omega.py A C          solo esas
       python plot_delta_omega.py A C -1       |Cat_−> (A y C)
 Las figuras (.png y .pdf) se guardan en delta_omega/figures/ (con DO_TEST=1 lee data_test/).
@@ -26,7 +28,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
-from matplotlib.colors import LogNorm, TwoSlopeNorm
+from matplotlib.colors import LogNorm, TwoSlopeNorm, ListedColormap
 from matplotlib.lines import Line2D
 
 warnings.filterwarnings('ignore')
@@ -52,6 +54,7 @@ SQ2       = np.sqrt(2.0)
 HERE      = os.path.dirname(os.path.abspath(__file__))
 DATA      = os.path.join(HERE, 'data_test' if os.environ.get('DO_TEST', '0') == '1' else 'data')
 MAPS      = os.path.join(DATA, 'maps')
+X12DIR    = os.path.join(MAPS, 'x1x2')
 CUTS      = os.path.join(DATA, 'cuts')
 OUT       = os.path.join(HERE, 'figures')
 REF_NEG   = os.path.join(os.path.dirname(HERE), 'Figures', 'cat', 'data', 'cat_PAPS', 'negativity_exact_cv1.0.txt')
@@ -387,10 +390,61 @@ def fig_D():
     save(fig, 'fig_D_Wcuts_sign+1')
 
 
+# ══════════════════════════════════════════════════════════════════
+#  E: testigo de paridad <X1 X2> (plano de la Fig. 3(b))
+# ══════════════════════════════════════════════════════════════════
+def fig_E():
+    dws = sorted(float(d[2:]) for d in os.listdir(X12DIR) if d.startswith('dw')) if os.path.isdir(X12DIR) else []
+    if not dws:
+        print('E: faltan datos (do_x1x2.py), se omite')
+        return
+    th = np.loadtxt(os.path.join(X12DIR, 'coord_theta.txt'))
+    D = np.loadtxt(os.path.join(X12DIR, 'coord_Delta.txt'))
+    X, dE, FAIL = {}, {}, {}
+    for dw in dws:
+        L = {k: np.loadtxt(os.path.join(X12DIR, f'dw{dw:.2f}', f'{k}.txt'))
+             for k in ('E_odd', 'X12_odd', 'E_even', 'X12_even')}
+        dE[dw] = L['E_even'] - L['E_odd'][None, :]
+        even = dE[dw] < 0.0
+        X[dw] = np.where(even, L['X12_even'], L['X12_odd'][None, :])
+        ok = np.abs(X[dw]) > 1e-10                 # en θ = 0, π/2 es cero exacto: no cuenta
+        FAIL[dw] = ok & (np.sign(X[dw]) != np.where(even, 1.0, -1.0))
+        print(f'  δω/ω0 = {dw:g}: signo ≠ paridad en {FAIL[dw].sum()} de {ok.sum()} puntos')
+    vmax = np.ceil(np.round(10.0*max(np.abs(v).max() for v in X.values()), 6))/10.0
+    norm = TwoSlopeNorm(vmin=-vmax, vcenter=0.0, vmax=vmax)
+    n = len(dws)
+    fig = plt.figure(figsize=(PW*n + 1.2, PH + 0.6))
+    gs = fig.add_gridspec(1, n + 1, width_ratios=[1]*n + [0.06], wspace=0.08)
+    for i, dw in enumerate(dws):
+        ax = fig.add_subplot(gs[0, i])
+        im = ax.pcolormesh(th, D, X[dw], shading='nearest', cmap='seismic_r', norm=norm, rasterized=True)
+        if FAIL[dw].any():
+            ax.pcolormesh(th, D, np.ma.masked_where(~FAIL[dw], np.ones_like(X[dw])), shading='nearest',
+                          cmap=ListedColormap(['0.55']), vmin=0.0, vmax=1.0, rasterized=True)
+        if dE[dw].min() < 0.0 < dE[dw].max():
+            ax.contour(th, D, dE[dw], levels=[0.0], colors='white', linewidths=1.75, linestyles='--')
+        ax.set_xlim(th[0], th[-1])
+        ax.set_ylim(D[0], D[-1])
+        th_axis(ax, i == 0)
+        ax.set_yticks([1.0, 2.0])
+        ax.set_yticklabels([r'$1$', r'$2$'] if i == 0 else [])
+        if i == 0:
+            ax.set_ylabel(r'$\Delta/t$')
+        ticks(ax, color='white', size=6, width=1.5)
+        letter(ax, i)                               # negra: la esquina superior izquierda es clara
+        ax.set_title(dw_label(dw), fontsize=20, pad=8)
+    cax = fig.add_subplot(gs[0, n])
+    cb = fig.colorbar(im, cax=cax, ticks=[-vmax, 0.0, vmax])
+    cb.ax.set_yticklabels([rf'${-vmax:.1f}$', r'$0.0$', rf'${vmax:.1f}$'])
+    cb.set_label(r'$\langle\hat X_1\hat X_2\rangle$', labelpad=8)
+    cax.tick_params(direction='in', labelsize=16)
+    save(fig, 'fig_E_X1X2')
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     sign = -1 if '-1' in args else +1
-    figs = [a.upper() for a in args if a.upper() in ('A', 'B', 'C', 'D')] or ['A', 'B', 'C', 'D']
+    figs = [a.upper() for a in args if a.upper() in ('A', 'B', 'C', 'D', 'E')] or ['A', 'B', 'C', 'D', 'E']
     chk = os.path.join(DATA, 'checks', 'checks_summary.txt')
     if os.path.exists(chk):
         print('VALIDACIONES (do_checks.py):')
@@ -398,4 +452,4 @@ if __name__ == '__main__':
     print(f'Figuras {figs}, |Cat_{"+" if sign > 0 else "-"}>, datos en {os.path.relpath(DATA, os.getcwd())}')
     for f in figs:
         print(f'{f}:')
-        {'A': lambda: fig_A(sign), 'B': fig_B, 'C': lambda: fig_C(sign), 'D': fig_D}[f]()
+        {'A': lambda: fig_A(sign), 'B': fig_B, 'C': lambda: fig_C(sign), 'D': fig_D, 'E': fig_E}[f]()
