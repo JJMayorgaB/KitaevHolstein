@@ -326,7 +326,8 @@ def wigner4d_negativity(P, G, chunk=256):
     for c0 in range(0, g1.size, chunk):
         gg = g1[c0:c0 + chunk]
         A = (P.T @ T1[gg] @ P).reshape(len(gg), n*n)
-        W = pref*(A.real @ TR.T - A.imag @ TI.T)       # (c, nx·npi)
+        AR, AI = np.ascontiguousarray(A.real), np.ascontiguousarray(A.imag)   # numpy < 2.3 no usa BLAS
+        W = pref*(AR @ TR.T - AI @ TI.T)               # (c, nx·npi)           # con vistas no contiguas
         I_sig += w1[c0:c0 + chunk] @ (W @ w2)
         Wu = W.reshape(len(gg), nx, pi_.size) @ G['UT']  # (c, nx, npu)
         I_abs += w1[c0:c0 + chunk] @ ((np.abs(Wu) @ wpu) @ wx)
