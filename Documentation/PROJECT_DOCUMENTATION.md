@@ -254,7 +254,7 @@ Deviations are confined to intermediate coupling ($\Lambda/\sqrt2\approx1.8$–$
 - **Data/figure separation:** computation scripts write `.txt` (NumPy `savetxt`, `%.10e`–`%.16e`, header lines starting with `#` give parameters and column names); `plot_*.py` scripts only read data.
 - **Recompute rules:** most data scripts skip files that already exist. Delete the file or pass `force` to recompute.
 - **Parallelism:** joblib (`N_JOBS = -1` or a number; loky backend). On keldysh the production defaults were 128; edit `N_JOBS`/`THREADS` locally on keldysh rather than committing.
-- **Comments, docstrings and printed messages are in Spanish**; variable names are mixed English/Spanish. Keep the existing names.
+- **Code language:** existing comments, docstrings and printed messages are in Spanish; new ones are written in English (since 2026-12-20). Variable names are mixed English/Spanish; keep the existing names.
 - **Data file names encode parameters:** `cv{J}`, `sign{±1}`, `nL{N}_nth{N}`, `eps1{..}_eps2{..}`, `L{Λ/√2}`, `dw{δω}`, `_PAPS`. Matrices are saved with rows = first axis named in the header (usually Λ, Δ or λ2) and columns = second (θ or λ1).
 - **Fock truncation:** `_Mof_Lam(Λ) = min(170, max(50, ceil(4Λ²) + 25))` for the single-mode block. Two-mode exact states use M = 75 photons per cavity, padded to 85 for the recentring displacements.
 - **Optional JAX:** scripts detect `jax`. Without it the Newton polish and minimum-variation steps are skipped (the paper data were generated with JAX on keldysh).
@@ -273,7 +273,7 @@ Deviations are confined to intermediate coupling ($\Lambda/\sqrt2\approx1.8$–$
 - **APS style:** "Figure 1" at the start of a sentence, "Fig. 1" elsewhere, panels "Fig. 1(a)". Figures numbered in order of first citation.
 - **Concise appendices:** only what the main text needs.
 - **Reviews:** report only real errors and points that strengthen the main results; no filler.
-- **Language:** formal academic English for the manuscript and abstracts; Spanish for working notes and conversation.
+- **Language:** since 2026-12-20 the whole project is in English: manuscript, abstracts, notes, documentation, conversations with Claude and commit messages. Older working notes (`Overleaf/*/main.tex` and the topical notes) remain in Spanish.
 
 ### 4.5 Workflow rules (agreed)
 

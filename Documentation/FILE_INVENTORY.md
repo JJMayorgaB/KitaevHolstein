@@ -1,6 +1,6 @@
 # KitaevHolstein — File Inventory
 
-Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 01:33 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
+Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 11:21 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
 
 **Totals:** 10848 files in 228 folders, 2.3 GB (2.52 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
 
@@ -120,8 +120,8 @@ Repository root. Git repository (remote https://github.com/JJMayorgaB/KitaevHols
 | `variational_P_AP_cat.py` | 69.7 KB | 2026-10-21 21:20 | T | Legacy first cat-state implementation with (P+AP)S / (P+AP)ST (cats, fidelities, negativities, Wigner stacks, joint Wigner) → Resultados_variational_P_AP_cat/. Superseded by variational_P_AP/variational_P_AP_cat.py + plot_variational_P_AP_cat.py. |
 | `variational_trisqueezing.py` | 39.7 KB | 2026-10-20 19:57 | T | Trisqueezing ansatz D(η)S(r)T(τ)\|0> per branch (τ = 0 run reproduces the original D·S figures) → Resultados_variational_trisqueezing/. Approach dropped: fidelity gain over (P+AP)S negligible. |
 | `variational_trisqueezing_cat.py` | 64.7 KB | 2026-10-21 17:16 | T | Cat states with the trisqueezing ansatz → Resultados_variational_trisqueezing_cat/. Dropped together with trisqueezing. |
-| `writing-block-legible.md` | 33.1 KB | 2026-12-09 19:52 | U | Simulated referee report #1 (Spanish, 'major revision') on the manuscript. Main issues: (1) whether the cats of Figs. 4–5 are global ground states, (2) equal cavity frequencies as a structural assumption, (3) a pseudospin measurement is needed, not a parity readout, (4) required couplings exceed the cited charge–photon state of the art. Minor: incomplete metadata of Ref. [10], missing references (variational states/cats in the Rabi model; recent Kitaev-chain–cavity work), validity domain of &lt;X_b²> > 1/2, lab vs recentred frame. Includes a verification log (A–G) and questions. Used to drive the referee-response edits. |
-| `writting_report2.md` | 29.5 KB | 2026-12-14 17:05 | U | Simulated referee report #2 (Spanish, 'major revision'; file name has the typo 'writting'). Major: M1 parity witness is frame dependent (fails in the lab frame in 39 % of Fig. 3(b) points), M2 ground-state status and robustness of the cats, M3 measurement protocol and feasibility, M4 novelty / missing prior work. Minor issues, verification log, questions. |
+| `writing-block-legible.md` | 33.1 KB | 2026-12-09 19:52 | I | Simulated referee report #1 (Spanish, 'major revision') on the manuscript. Main issues: (1) whether the cats of Figs. 4–5 are global ground states, (2) equal cavity frequencies as a structural assumption, (3) a pseudospin measurement is needed, not a parity readout, (4) required couplings exceed the cited charge–photon state of the art. Minor: incomplete metadata of Ref. [10], missing references (variational states/cats in the Rabi model; recent Kitaev-chain–cavity work), validity domain of &lt;X_b²> > 1/2, lab vs recentred frame. Includes a verification log (A–G) and questions. Used to drive the referee-response edits. |
+| `writting_report2.md` | 29.5 KB | 2026-12-14 17:05 | I | Simulated referee report #2 (Spanish, 'major revision'; file name has the typo 'writting'). Major: M1 parity witness is frame dependent (fails in the lab frame in 39 % of Fig. 3(b) points), M2 ground-state status and robustness of the cats, M3 measurement protocol and feasibility, M4 novelty / missing prior work. Minor issues, verification log, questions. |
 
 <a id="dir-documentation"></a>
 
@@ -133,8 +133,8 @@ Project documentation: PROJECT_DOCUMENTATION.md (narrative documentation) and FI
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `FILE_INVENTORY.md` | 1.1 MB | 2026-12-20 01:33 | U | This file: complete file inventory (size and date of this file are from the previous generation pass). |
-| `PROJECT_DOCUMENTATION.md` | 69.6 KB | 2026-12-20 01:31 | U | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
+| `FILE_INVENTORY.md` | 1.1 MB | 2026-12-20 11:21 | M | This file: complete file inventory (size and date of this file are from the previous generation pass). |
+| `PROJECT_DOCUMENTATION.md` | 69.8 KB | 2026-12-20 11:21 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
 
 <a id="dir-observables_variacional"></a>
 
@@ -3337,7 +3337,7 @@ Drafts of the Fig. 1 system sketch (SVG variants: 3D, mirrors, microwave, pillbo
 |---|---:|---|:-:|---|
 | `fig1_3d.svg` | 103.6 KB | 2026-11-19 11:16 | T | Fig. 1 sketch draft. |
 | `fig1_espejos.svg` | 103.1 KB | 2026-11-19 11:15 | T | Fig. 1 sketch draft. |
-| `fig1_mw.pdf` | 38.1 KB | 2026-12-14 18:15 | U | Microwave-resonator version of the Fig. 1 sketch (the one used in the paper). |
+| `fig1_mw.pdf` | 38.1 KB | 2026-12-14 18:15 | T | Microwave-resonator version of the Fig. 1 sketch (the one used in the paper). |
 | `fig1_mw.svg` | 100.1 KB | 2026-11-19 11:14 | T | Microwave-resonator version of the Fig. 1 sketch (the one used in the paper). |
 | `fig1_pillow.svg` | 98.3 KB | 2026-11-19 11:17 | T | Fig. 1 sketch draft. |
 | `fig1_varias.svg` | 405.1 KB | 2026-11-19 11:17 | T | Fig. 1 sketch draft. |
@@ -3372,17 +3372,17 @@ CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Comput
 | `plot_dE_theta_delta.py` | 4.4 KB | 2026-11-22 16:14 | T | FIGURES: tanh(δE/t) maps in (θ, Δ/t) → Figures/fig_X1X2/dE/. |
 | `plot_entr_neg_relation.py` | 7.2 KB | 2026-11-02 16:46 | T | FIGURES: E_N, S vs 𝒱_1 and 𝒱_1 + 𝒱_2 at fixed Λ (args: sign [J]) → Figures/cat/info_resources/relations/. |
 | `plot_fano_lam1lam2.py` | 10.8 KB | 2026-11-29 20:20 | T | FIGURES: Fano 3D map + cuts (PAPS, exact) and difference heatmaps → Figures/fig_fano/{PAPS,exact,diff}/. |
-| `plot_fig2_paritydiagrams.py` | 11.0 KB | 2026-12-14 18:07 | M | FIGURES: Fig. 2 (2×2 parity maps, two colorbar layouts) as PNG/SVG/PDF → Figures/paper_fig2/. Uncommitted change: PDF output added (2026-12-14). |
-| `plot_fig3_fano_X1X2.py` | 11.4 KB | 2026-12-14 18:07 | M | FIGURES: Fig. 3 ((a) Fano / variance cuts, (b) &lt;X1X2> map), palette CUT_SCHEME = 'inferno-D'; 'test' argument → colour tests → Figures/paper_fig3/. Uncommitted change: PDF output. |
-| `plot_fig_appendixC.py` | 26.9 KB | 2026-12-14 18:07 | M | FIGURES: Appendix C / Fig. 6 panels (a)–(e) and the assembled 2×2 (fidelity and infidelity versions) → Figures/appendixC/. Has ~280 uncommitted lines (since 2026-12-08) plus the PDF output. |
+| `plot_fig2_paritydiagrams.py` | 11.0 KB | 2026-12-14 18:07 | T | FIGURES: Fig. 2 (2×2 parity maps, two colorbar layouts) as PNG/SVG/PDF → Figures/paper_fig2/. Uncommitted change: PDF output added (2026-12-14). |
+| `plot_fig3_fano_X1X2.py` | 11.4 KB | 2026-12-14 18:07 | T | FIGURES: Fig. 3 ((a) Fano / variance cuts, (b) &lt;X1X2> map), palette CUT_SCHEME = 'inferno-D'; 'test' argument → colour tests → Figures/paper_fig3/. Uncommitted change: PDF output. |
+| `plot_fig_appendixC.py` | 26.9 KB | 2026-12-14 18:07 | T | FIGURES: Appendix C / Fig. 6 panels (a)–(e) and the assembled 2×2 (fidelity and infidelity versions) → Figures/appendixC/. Has ~280 uncommitted lines (since 2026-12-08) plus the PDF output. |
 | `plot_figure5.py` | 7.9 KB | 2026-11-02 16:28 | T | FIGURES: Fig. 5 3×2 heatmaps S, 𝒱_1, 𝒱_2 exact vs (P+AP)S (args: sign [J]) → Figures/cat/info_resources/heatmaps/. |
-| `plot_figure5_1x4.py` | 11.5 KB | 2026-12-14 18:07 | M | FIGURES: FINAL Fig. 5 layout 1×4 — maps of S, 𝒱_1, 𝒱_2 + θ cut at Λ = 3√2 with exact circles; run as 'python plot_figure5_1x4.py +1 1.0'; outputs jpg/svg/pdf. Labels use 𝒱_i (uncommitted change). |
+| `plot_figure5_1x4.py` | 11.5 KB | 2026-12-14 18:07 | T | FIGURES: FINAL Fig. 5 layout 1×4 — maps of S, 𝒱_1, 𝒱_2 + θ cut at Λ = 3√2 with exact circles; run as 'python plot_figure5_1x4.py +1 1.0'; outputs jpg/svg/pdf. Labels use 𝒱_i (uncommitted change). |
 | `plot_figure5_1x4_2cuts.py` | 11.3 KB | 2026-11-02 16:55 | T | FIGURES: Fig. 5 variant with two θ cuts (Λ = 2√2 and 3√2). |
 | `plot_information_resources_heatmap.py` | 9.9 KB | 2026-11-02 16:28 | T | FIGURES: single and paired heatmaps of the (P+AP)S resources, Λ / θ cuts and normalization checks → Figures/cat/{info_resources,checks}/. |
 | `plot_marginal_negativities_theta.py` | 5.8 KB | 2026-11-02 16:46 | T | FIGURES: θ cuts of 𝒱_1, 𝒱_2 and E_N, S (exact vs PAPS) at Λ = 2√2, 3√2 → Figures/cat/info_resources/cuts/. |
 | `plot_variational_P_AP.py` | 10.9 KB | 2026-10-28 12:26 | T | FIGURES: (P+AP)S optimal parameters per sector and J, fidelity and relative error → Figures/anstaz/. |
 | `plot_variational_P_AP_cat.py` | 41.6 KB | 2026-11-19 11:59 | T | FIGURES: all cat figures from cat_PAPS data (parameters, infidelities, p±, θ̃, overlaps, 𝒱_W, 2×2 and 1×2 summaries, Wigner stacks, joint Wigner) → Figures/cat/&lt;topic>/. |
-| `plot_wigner_cats.py` | 10.2 KB | 2026-12-14 18:07 | M | FIGURES: FINAL Fig. 4 (Wigner maps of \|Cat_−>, \|Cat_+> with cuts, and 𝒱_W vs Λ/√2) in three colour schemes (green-orange, red-blue, green-pink), PNG/SVG/PDF → Figures/paper_fig4/. Label 𝒱_W (uncommitted change). |
+| `plot_wigner_cats.py` | 10.2 KB | 2026-12-14 18:07 | T | FIGURES: FINAL Fig. 4 (Wigner maps of \|Cat_−>, \|Cat_+> with cuts, and 𝒱_W vs Λ/√2) in three colour schemes (green-orange, red-blue, green-pink), PNG/SVG/PDF → Figures/paper_fig4/. Label 𝒱_W (uncommitted change). |
 | `plot_X1X2_theta_delta.py` | 5.3 KB | 2026-11-22 16:14 | T | FIGURES: &lt;X1X2>_r maps in (θ, Δ/t), ground-state sector chosen with δE → Figures/fig_X1X2/X1X2/. |
 | `test_colors_wigner_cats.py` | 2.7 KB | 2026-11-22 19:17 | T | Colour test sheet for Fig. 4 (variants that avoid the red/blue of the parity colour code) → Figures/paper_fig4/color_tests/ (folder not present now). |
 | `variational_P_AP.py` | 27.2 KB | 2026-10-28 12:26 | T | PRODUCTION ground-state solver for the (P+AP)S ansatz: \|φ↑> = N↑[\|r↑,η↑> + κ↑\|r↓,η↓+Λ>], \|φ↓> = N↓[\|r↓,η↓> + κ↓\|r↑,η↑−Λ>]. Minimizes only the closed-form energy functional E = (A↑+A↓)/2 − √(((A↑−A↓)/2)² + T²) (6 parameters; reduced 3-parameter E(η, r, κ) at δ_α = 0 by Rabi parity). L-BFGS-B with seeds and continuation in Λ, then (if JAX is installed) damped-Newton polish and minimum-variation selection (MV_DELTA_REL = 1e-12). exact_ground = exact block diagonalization. Writes Figures/anstaz/data/sweep_{odd,even}_cv{J}.txt and runs tests_pre/tests_post. Imported as a module by X1X2/cov/fano/fig2/fig_appendixC/parity scripts. |
@@ -4951,7 +4951,7 @@ Detuned-cavity study δω = (ω1 − ω2)/2 ≠ 0 with ω0 = (ω1 + ω2)/2, δω
 | `do_states.py` | 3.9 KB | 2026-12-09 21:54 | T | Ground states and recentred cats for every (δω, Λ, θ) → data/states/dw*/row_*.npz (stays on keldysh, ~490 MB) and ground-state maps E0, s, gap, m, BB_gs, p±, loss. Args: [force]. |
 | `do_wigner4d.py` | 7.0 KB | 2026-12-09 21:46 | T | Total two-mode Wigner negativity 𝒱_W of \|Cat_±> on the full grid (maps) and two-mode Wigner cuts at Λ/√2 = 3, θ = π/4 (cut). Parallel over (δω, Λ row) with N_JOBS processes × THREADS BLAS threads (repo defaults 32 × 4; on keldysh run with 16 × 4). Args: cut \| maps [force]. |
 | `do_x1x2.py` | 3.8 KB | 2026-12-09 22:45 | T | Parity witness &lt;X1X2>_r with δω ≠ 0 in the Fig. 3(b) plane (Λ/√2 = 1, 100 × 100 in (θ, Δ/t)), exact two-cavity diagonalization (cutoff 30 per cavity) in both sectors → data/maps/x1x2/. |
-| `plot_delta_omega.py` | 21.4 KB | 2026-12-14 18:07 | M | FIGURES A–E of the δω study (PNG + PDF) from data/maps, data/cuts, data/checks; args: letters and sign (e.g. 'A C -1'); PLOT_NO_TEX=1 disables LaTeX. Labels use 𝒱 (uncommitted change). |
+| `plot_delta_omega.py` | 21.4 KB | 2026-12-14 18:07 | T | FIGURES A–E of the δω study (PNG + PDF) from data/maps, data/cuts, data/checks; args: letters and sign (e.g. 'A C -1'); PLOT_NO_TEX=1 disables LaTeX. Labels use 𝒱 (uncommitted change). |
 
 <a id="dir-variational_p_ap-delta_omega-data"></a>
 
