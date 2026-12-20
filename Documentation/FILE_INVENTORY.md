@@ -1,8 +1,8 @@
 # KitaevHolstein — File Inventory
 
-Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 11:56 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
+Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 12:01 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
 
-**Totals:** 10647 files in 221 folders, 2.3 GB (2.45 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
+**Totals:** 10633 files in 219 folders, 2.3 GB (2.44 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
 
 **Git status column:** `T` tracked and unchanged · `M` tracked with uncommitted changes · `U` untracked (not ignored) · `I` ignored by `.gitignore`.
 
@@ -60,7 +60,7 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 | `plot_entr_neg_relation.py` | file | 1 | 6.1 KB | Legacy: relations E_N, S vs δ1 and δ1 + δ2 at fixed Λ (exact nL200 vs variational nL300 root maps), coloured by \|sin 2θ\| → Resultados_aniso/. |
 | `plot_figure5.py` | file | 1 | 6.8 KB | Legacy Fig. |
 | `plot_information_resources_heatmap.py` | file | 1 | 8.5 KB | Legacy: heatmaps and θ / Λ cuts of the root information-resource maps (KIND = 'var' or exact) → Resultados_aniso/. |
-| [`QuantumNanophotonics2027/`](#dir-quantumnanophotonics2027) | folder | 14 | 1.7 MB | Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word abstract, LaTeX abstract and the final PDF (compiled from the LaTeX), and a clean copy of the manuscript. |
+| [`QuantumNanophotonics2027/`](#dir-quantumnanophotonics2027) | folder | 13 | 1.7 MB | Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word abstract, LaTeX abstract and the final PDF (compiled from the LaTeX), and a clean copy of the manuscript. |
 | [`Resultados/`](#dir-resultados) | folder | 131 | 32.2 MB | Early figures (Aug–Oct 2026) from kitaev_holstein.ipynb and isometric_kitaev_holstein.ipynb: parity splitting, variational energies/fidelities with the D·S ansatz, optimal parameters, Wigner functions at the sweet spot, cat probabilities and normalizations, cross-correlations, Fano 3D figures, energy surfaces E_o(α, r) (Superficie_Eo_*), two-mode Wigner cuts (W2mode_*), spectra, photonic observables. |
 | [`Resultados_1cav/`](#dir-resultados_1cav) | folder | 15 | 6.1 MB | Figures from single_kitaev_holstein.ipynb (one cavity only): hm_gs_* heatmaps of ground-state photonic observables in (λ, Δ), lam_* cuts, and a GIF of the parity splitting vs Δ/t. |
 | [`Resultados_aniso/`](#dir-resultados_aniso) | folder | 409 | 56.3 MB | Figures (and a few .txt data files) from anisotropic_kitaev_holstein.ipynb and the root plot_* scripts: parity maps, variational heatmaps and cuts of D·S parameters, fidelities, cat-state heatmaps (infidelity, p±, θ̃, overlaps), &lt;X1X2> maps and cuts, Wigner negativity vs Λ, marginal negativities vs θ, information-resource heatmaps/relations. |
@@ -71,8 +71,6 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 | [`Resultados_variational_trisqueezing_cat/`](#dir-resultados_variational_trisqueezing_cat) | folder | 57 | 35.6 MB | Figures of root variational_trisqueezing_cat.py (cat states with the D·S·T ansatz). |
 | `run_test.log` | file | 1 | 238 B | Log of a legacy marginal_negativities.py run (exact θ sweep at Λ = 3√2; θ = 0 gives δ1 = 0.3145). |
 | `single_kitaev_holstein.ipynb` | file | 1 | 2.1 MB | Single-cavity variant (20 cells): one cavity coupled to the dimer; electronic parity splitting (λ, Δ) and (λ1, λ2) maps, GIF vs Δ/t, photonic observables (heatmaps and cuts) → Resultados_1cav/. |
-| [`spectraldensity/`](#dir-spectraldensity) | folder | 7 | 2.2 MB | Spectral-density heatmaps vs t (t = 0, 0.5, 1, 1.5, 2, 3) and a Green-function heatmap. |
-| [`spectraldensity copy/`](#dir-spectraldensity-copy) | folder | 6 | 1.8 MB | Older renders (2026-04-26 01:40) of the six spectraldensity_t_*.png in spectraldensity/ (06:08); not byte-identical, and without green_single_heatmap.png. |
 | [`system_figures/`](#dir-system_figures) | folder | 11 | 1.1 MB | Drafts of the Fig. |
 | `test_lam1.py` | file | 1 | 641 B | Quick check: range of δ1 along fixed-λ1 lines (λ1 = 0.5…3) in the exact nL200 map. |
 | [`variational_P_AP/`](#dir-variational_p_ap) | folder | 8494 | 287.6 MB | CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). |
@@ -96,11 +94,11 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 
 Repository root. Git repository (remote https://github.com/JJMayorgaB/KitaevHolstein.git, branch main, 103 commits, first commit 2026-07-15). Contains the original Jupyter notebooks, the first-generation scripts, and many legacy output folders. The current production code is in variational_P_AP/.
 
-*20 files directly here; 10647 files / 2.3 GB in the whole subtree; subfolders: `Documentation/`, `Observables_Variacional/`, `Overleaf/`, `QuantumNanophotonics2027/`, `Resultados/`, `Resultados_1cav/`, `Resultados_aniso/`, `Resultados_conditional_displacement/`, `Resultados_variational_P_AP/`, `Resultados_variational_P_AP_cat/`, `Resultados_variational_trisqueezing/`, `Resultados_variational_trisqueezing_cat/`, `cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_32_nth_32/`, `cat_state_variational_params_omega01.0_nl1_100_nl2_100/`, `cat_state_variational_params_omega01.0_nl1_200_nl2_200/`, `cat_state_variational_params_omega01.0_nl1_300_nl2_300/`, `cat_state_variational_params_omega01.0_nl1_40_nl2_40/`, `figures/`, `output_appendix_M12_t1.0_om11.0_om21.0/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl100_nt100/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl20_nt20/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl500_nt500/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl60_nt60/`, `output_dir_M12_Delta1.0_om1.0_nx200_ny200/`, `output_dir_M12_Delta1.0_om1.0_nx20_ny20/`, `output_dir_M12_Delta1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_eps0.00_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl20_nD20/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl500_nD500/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl600_nD600/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.50_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_nx20_ny20/`, `output_dir_M12_t1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_nx60_ny60/`, `paper_figures/`, `spectraldensity/`, `spectraldensity copy/`, `system_figures/`, `variational_P_AP/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_20_nl2_20/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_300_nl2_300/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_400_nl2_400/`, `variational_params_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300/`.*
+*20 files directly here; 10633 files / 2.3 GB in the whole subtree; subfolders: `Documentation/`, `Observables_Variacional/`, `Overleaf/`, `QuantumNanophotonics2027/`, `Resultados/`, `Resultados_1cav/`, `Resultados_aniso/`, `Resultados_conditional_displacement/`, `Resultados_variational_P_AP/`, `Resultados_variational_P_AP_cat/`, `Resultados_variational_trisqueezing/`, `Resultados_variational_trisqueezing_cat/`, `cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_32_nth_32/`, `cat_state_variational_params_omega01.0_nl1_100_nl2_100/`, `cat_state_variational_params_omega01.0_nl1_200_nl2_200/`, `cat_state_variational_params_omega01.0_nl1_300_nl2_300/`, `cat_state_variational_params_omega01.0_nl1_40_nl2_40/`, `figures/`, `output_appendix_M12_t1.0_om11.0_om21.0/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl100_nt100/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl20_nt20/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl500_nt500/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl60_nt60/`, `output_dir_M12_Delta1.0_om1.0_nx200_ny200/`, `output_dir_M12_Delta1.0_om1.0_nx20_ny20/`, `output_dir_M12_Delta1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_eps0.00_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl20_nD20/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl500_nD500/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl600_nD600/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.50_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_nx20_ny20/`, `output_dir_M12_t1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_nx60_ny60/`, `paper_figures/`, `system_figures/`, `variational_P_AP/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_20_nl2_20/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_300_nl2_300/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_400_nl2_400/`, `variational_params_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `.gitignore` | 874 B | 2026-12-20 11:48 | M | Git ignore rules: __pycache__, notebooks (*.ipynb, plus the two big notebooks by name), all numerical outputs (Resultados*/, output_dir_*/, output_appendix_*/, variational_params_*/, cat_state_variational_params_*/, spectraldensity*/, Observables_Variacional/), figures/, paper_figures/, loose *.npy *.txt *.json *.png *.csv, *.log, _tmp* folders, the simulated referee reports, and the local Overleaf/ and QuantumNanophotonics2027/ copies. |
+| `.gitignore` | 874 B | 2026-12-20 11:48 | T | Git ignore rules: __pycache__, notebooks (*.ipynb, plus the two big notebooks by name), all numerical outputs (Resultados*/, output_dir_*/, output_appendix_*/, variational_params_*/, cat_state_variational_params_*/, spectraldensity*/, Observables_Variacional/), figures/, paper_figures/, loose *.npy *.txt *.json *.png *.csv, *.log, _tmp* folders, the simulated referee reports, and the local Overleaf/ and QuantumNanophotonics2027/ copies. |
 | `anisotropic_kitaev_holstein.ipynb` | 18.4 MB | 2026-10-27 11:05 | I | Main notebook for anisotropic couplings λ1 ≠ λ2 (153 cells): exact diagonalization in the relative/CoM basis, legacy D·S variational functions (anisotropic), parity maps, (δε, δλ) asymmetry maps, variational heatmaps for ε = 0.25 and ε = (1, 1.25²), &lt;X1X2> exact vs variational, legacy 2-parameter cat ansatz (heatmaps, ρ cuts, p±, θ̃, overlaps, cross-correlators), single-mode Wigner functions and negativity, two-mode cat Wigner functions, marginal negativities vs θ (variational and exact). Cell 28 = old Fig. 2 (parity_maps_2x2), cells 25–27 = parity_control_2x3. Writes Resultados_aniso/, paper_figures/, variational_params_*/, cat_state_variational_params_*/. Not tracked (in .gitignore). |
 | `conditional_displacement.py` | 20.9 KB | 2026-10-21 21:44 | T | Legacy (2026-10-22) root version: conditional displacement &lt;b†>_↑ and Var_↑(x) of one pseudospin branch, exact vs D·S, D·S·T, (P+AP)S, (P+AP)ST at δ_α = 0 → Resultados_conditional_displacement/. Superseded by variational_P_AP/conditional_displacement.py. |
 | `exact_information_resources_heatmap.py` | 11.6 KB | 2026-10-28 16:22 | T | Exact two-mode cat information resources on a (Λ, θ) grid: diagonalizes one parity sector of the Lang–Firsov Hamiltonian in the site basis at the sweet spot (sparse eigsh, QuTiP Wigner), builds the exact recentred cat, and computes E_N, S, δ1, δ2, norms, rank and gap → cat_state_information_resources_exact_sign±1_omega01.0_nL_*_nth_*/cv*/. Still the source of the exact reference maps. |
@@ -131,8 +129,8 @@ Project documentation: PROJECT_DOCUMENTATION.md (narrative documentation) and FI
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `FILE_INVENTORY.md` | 1.1 MB | 2026-12-20 11:21 | T | This file: complete file inventory (size and date of this file are from the previous generation pass). |
-| `PROJECT_DOCUMENTATION.md` | 68.8 KB | 2026-12-20 11:49 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
+| `FILE_INVENTORY.md` | 1.0 MB | 2026-12-20 11:56 | T | This file: complete file inventory (size and date of this file are from the previous generation pass). |
+| `PROJECT_DOCUMENTATION.md` | 68.7 KB | 2026-12-20 12:00 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
 
 <a id="dir-observables_variacional"></a>
 
@@ -392,7 +390,7 @@ Trisqueezing-ansatz figures included in main.tex (fidelity with/without τ, cat 
 
 Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word abstract, LaTeX abstract and the final PDF (compiled from the LaTeX), and a clean copy of the manuscript. Abstract deadline 8 Jan 2027 (registration required first). Ignored by git (.gitignore).
 
-*3 files directly here; 14 files / 1.7 MB in the whole subtree; subfolders: `Parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_Kitaev_dimer/`, `QN2027_abstract_LaTeX/`.*
+*3 files directly here; 13 files / 1.7 MB in the whole subtree; subfolders: `Parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_Kitaev_dimer/`, `QN2027_abstract_LaTeX/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
@@ -406,11 +404,10 @@ Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 
 
 Clean copy of the manuscript (no red highlighting), last modified 2026-12-20: main.tex (RevTeX 4.2, PRB), PaperReferences.bib, Figures/. Identical in content to Overleaf/Dimero_Kitaev_Cavidades_paper/paper_3rdver.tex except that the \textcolor{red}{…} wrappers are removed and figures are read from Figures/ instead of Paper_figures/.
 
-*3 files directly here; 9 files / 1.3 MB in the whole subtree; subfolders: `Figures/`.*
+*2 files directly here; 8 files / 1.3 MB in the whole subtree; subfolders: `Figures/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `abstract_QN2027.tex` | 5.5 KB | 2026-12-20 16:30 | I | Stale copy of QN2027_abstract_LaTeX/abstract_QN2027.tex from before the 2026-12-20 edit (P4 still says 'analytically'). Candidate for deletion. |
 | `main.tex` | 68.1 KB | 2026-12-20 16:30 | I | Clean manuscript (red highlighting removed), the most up-to-date clean version. App. C displacement sentence corrected on 2026-12-20 (D_{a_i}(λ_i(1/2 − n_i)), signs following each site's occupation). |
 | `PaperReferences.bib` | 94.2 KB | 2026-12-20 16:30 | I | Bibliography of the manuscript (identical to the Overleaf copy). |
 
@@ -3149,41 +3146,6 @@ Figures of the earlier manuscript drafts (paper.tex, paper_working_draft.tex), p
 | `wigner_pair_plus_negativity.svg` | 12.2 MB | 2026-07-15 12:00 | I | Old Fig. 4: pair of Wigner functions (exact/variational) + negativity. |
 | `xcorr_radial_angular_even_Lam2.5_cv1.0.png` | 166.4 KB | 2026-07-15 18:56 | I | &lt;X1X2>: radial cut vs Λ and angular cuts (old figure) — J/ω0 = 1.0, Λ = 2.5, even sector. |
 | `xcorr_radial_angular_even_Lam2.5_cv1.0.svg` | 45.0 KB | 2026-07-15 14:27 | I | &lt;X1X2>: radial cut vs Λ and angular cuts (old figure) — J/ω0 = 1.0, Λ = 2.5, even sector. |
-
-<a id="dir-spectraldensity"></a>
-
-### `spectraldensity/`
-
-Spectral-density heatmaps vs t (t = 0, 0.5, 1, 1.5, 2, 3) and a Green-function heatmap. No script or notebook in this folder references these files (produced outside the current code). Ignored by git.
-
-*7 files directly here; 7 files / 2.2 MB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `green_single_heatmap.png` | 458.8 KB | 2026-04-25 23:23 | I | Green-function heatmap (single). |
-| `spectraldensity_t_0p0.png` | 266.3 KB | 2026-04-26 01:08 | I | Spectral density, t = 0.0. |
-| `spectraldensity_t_0p5.png` | 297.2 KB | 2026-04-26 01:08 | I | Spectral density, t = 0.5. |
-| `spectraldensity_t_1p0.png` | 311.7 KB | 2026-04-26 01:09 | I | Spectral density, t = 1.0. |
-| `spectraldensity_t_1p5.png` | 313.9 KB | 2026-04-26 01:09 | I | Spectral density, t = 1.5. |
-| `spectraldensity_t_2p0.png` | 311.9 KB | 2026-04-26 01:09 | I | Spectral density, t = 2.0. |
-| `spectraldensity_t_3p0.png` | 289.9 KB | 2026-04-26 01:10 | I | Spectral density, t = 3.0. |
-
-<a id="dir-spectraldensity-copy"></a>
-
-### `spectraldensity copy/`
-
-Older renders (2026-04-26 01:40) of the six spectraldensity_t_*.png in spectraldensity/ (06:08); not byte-identical, and without green_single_heatmap.png. Candidate for deletion (Juan decides).
-
-*6 files directly here; 6 files / 1.8 MB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `spectraldensity_t_0p0.png` | 280.3 KB | 2026-04-25 20:40 | I | Spectral density, t = 0.0. |
-| `spectraldensity_t_0p5.png` | 308.2 KB | 2026-04-25 20:40 | I | Spectral density, t = 0.5. |
-| `spectraldensity_t_1p0.png` | 324.8 KB | 2026-04-25 20:40 | I | Spectral density, t = 1.0. |
-| `spectraldensity_t_1p5.png` | 328.3 KB | 2026-04-25 20:40 | I | Spectral density, t = 1.5. |
-| `spectraldensity_t_2p0.png` | 320.6 KB | 2026-04-25 20:40 | I | Spectral density, t = 2.0. |
-| `spectraldensity_t_3p0.png` | 295.1 KB | 2026-04-25 20:40 | I | Spectral density, t = 3.0. |
 
 <a id="dir-system_figures"></a>
 

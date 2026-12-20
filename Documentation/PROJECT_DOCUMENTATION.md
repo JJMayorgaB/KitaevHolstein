@@ -2,7 +2,7 @@
 
 **Project:** two-site (minimal) Kitaev chain with one photonic cavity per site — parity-selected collective cavity modes, optical parity signatures, and measurement-generated two-mode cat states.
 **Repository / folder:** `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein` (git, remote `https://github.com/JJMayorgaB/KitaevHolstein.git`, branch `main`).
-**Documentation written:** 2026-12-20. Folder snapshot (updated after the clean-up): 10 647 files, 221 folders, ≈2.45 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
+**Documentation written:** 2026-12-20. Folder snapshot (updated after the clean-up): 10 633 files, 219 folders, ≈2.44 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
 **Companion file:** `FILE_INVENTORY.md` (same folder) lists every file with size, date, git status and a description. This document explains the project; the inventory documents each file.
 
 ---
@@ -315,14 +315,14 @@ KitaevHolstein/
 ├── cat_state_information_resources_*/   exact and legacy maps (Λ, θ)
 ├── cat_state_variational_params_*/, variational_params_*/   legacy notebook data
 ├── output_dir_M12_*/, output_appendix_*/                    notebook ED data
-├── Resultados*/, Observables_Variacional/, paper_figures/, figures/, spectraldensity*/   legacy figures
+├── Resultados*/, Observables_Variacional/, paper_figures/, figures/   legacy figures
 ├── writing-block-legible.md, writting_report2.md            simulated referee reports
 └── .gitignore
 ```
 
 ### 5.3 Git state (2026-12-20)
 
-- 103 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English) and `6c420ad` (documentation update), all 2026-12-20. Branch `main` is in sync with `origin/main`.
+- 104 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English), `6c420ad` and `0b10bbf` (documentation updates, `.gitignore`, clean-up), all 2026-12-20. Branch `main` is in sync with `origin/main`.
 - 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
 - No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
 - Untracked, not ignored: none. `Documentation/` and `system_figures/fig1_mw.pdf` are tracked; `Overleaf/`, `QuantumNanophotonics2027/` and the referee reports `writing-block-legible.md`, `writting_report2.md` are ignored.
@@ -672,7 +672,7 @@ Then copy `data/maps`, `data/cuts`, `data/checks` to the PC and run `plot_delta_
 Described folder by folder in `FILE_INVENTORY.md`.
 
 - `output_dir_M12_*` (ED maps), `output_appendix_*` (~750 MiB), `variational_params_*`, `cat_state_variational_params_*`, `cat_state_information_resources_*` (32/200/300 grids; exact and legacy variational).
-- `Resultados*`, `Observables_Variacional`, `paper_figures`, `figures`, `spectraldensity` (origin outside the current code).
+- `Resultados*`, `Observables_Variacional`, `paper_figures`, `figures`.
 
 ---
 
@@ -841,8 +841,7 @@ None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω stu
 
 **Clean-up candidates** (Juan decides; ask before deleting)
 
-- Deleted 2026-12-20: Word lock files `QuantumNanophotonics2027/~$*`, `anisotropic_kitaev_holstein_backup.ipynb`, `variational_P_AP/Figures/cat/_old_flat/`, `variational_P_AP/_tmp_test/`.
-- `spectraldensity copy/`: *not* a byte-identical duplicate; older renders (2026-04-26 01:40) of the six `spectraldensity_t_*.png` in `spectraldensity/` (06:08), without `green_single_heatmap.png`.
+- Deleted 2026-12-20: Word lock files `QuantumNanophotonics2027/~$*`, `anisotropic_kitaev_holstein_backup.ipynb`, `variational_P_AP/Figures/cat/_old_flat/`, `variational_P_AP/_tmp_test/`, `spectraldensity/`, `spectraldensity copy/`, and a stale copy of the QN abstract in `QuantumNanophotonics2027/<paper>/abstract_QN2027.tex`.
 - `Resultados_variational_*` and root legacy scripts: superseded but keep for history unless space matters.
 - Large legacy data: `output_appendix_*` (~750 MiB), `output_dir_*_nx500_ny500` (~150 MiB each), `output_dir_*_nl600_nD600`.
 
@@ -850,7 +849,6 @@ None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω stu
 
 - `checks_summary.txt` reports 46.9 min because it predates the BLAS fix.
 - `test_colors_wigner_cats.py` and `plot_fig3_fano_X1X2.py test` write to `color_tests/` folders that currently do not exist (they were removed or never kept).
-- `spectraldensity/` figures are not produced by any script or notebook in the folder.
 
 ---
 
@@ -882,7 +880,7 @@ None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω stu
 
 **Before starting**
 
-- Read §4 and this section, then the relevant part of §7–§13. Check `git status` (read-only commands; use `git --no-optional-locks` if working through the device bridge).
+- Read §4 and this section, then the relevant part of §7–§13. Check `git status` (read-only commands). Through the device bridge (Linux) use `git --no-optional-locks -c core.autocrlf=true status`: `--no-optional-locks` keeps git from writing lock files into `.git/`, and without `core.autocrlf=true` the Linux git sees the Windows line endings (CRLF) of the working files as changes and reports many unchanged tracked files as modified (≈80 on 2026-12-20). Juan's git on Windows is not affected.
 - The production code is `variational_P_AP/`. Don't edit legacy root scripts unless asked.
 
 **Editing rules**
