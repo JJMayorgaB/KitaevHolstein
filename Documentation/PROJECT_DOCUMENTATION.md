@@ -322,7 +322,7 @@ KitaevHolstein/
 
 ### 5.3 Git state (2026-12-20)
 
-- 104 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English), `6c420ad` and `0b10bbf` (documentation updates, `.gitignore`, clean-up), all 2026-12-20. Branch `main` is in sync with `origin/main`.
+- 105 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English), `6c420ad`, `0b10bbf` and `5ca0232` (documentation updates, `.gitignore`, clean-up, file inventory), all 2026-12-20. Branch `main` is in sync with `origin/main`.
 - 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
 - No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
 - Untracked, not ignored: none. `Documentation/` and `system_figures/fig1_mw.pdf` are tracked; `Overleaf/`, `QuantumNanophotonics2027/` and the referee reports `writing-block-legible.md`, `writting_report2.md` are ignored.
@@ -731,6 +731,7 @@ All were drafted in conversation and applied by Juan. They are red in `paper_3rd
 
 - **Fig. 4 / 6(c) caption colours:** Fig. 4 in the paper *is* the red-blue variant, so "Cat_+ (red), Cat_− (blue)" is correct. Re-check only if another variant is chosen.
 - **arXiv:** the paper is not on arXiv yet. It must not be cited as "in preparation" in abstracts.
+- **No text trims (decision 2026-12-20):** the optional cuts suggested in an earlier review (last sentence of L152, the quantum-nondemolition caveat at L242, sentences of the Fig. 5 paragraph at L310) were rejected. Don't propose them again.
 
 ---
 
