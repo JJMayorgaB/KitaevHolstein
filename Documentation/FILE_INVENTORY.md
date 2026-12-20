@@ -1,8 +1,8 @@
 # KitaevHolstein — File Inventory
 
-Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 11:21 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
+Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 11:56 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
 
-**Totals:** 10848 files in 228 folders, 2.3 GB (2.52 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
+**Totals:** 10647 files in 221 folders, 2.3 GB (2.45 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
 
 **Git status column:** `T` tracked and unchanged · `M` tracked with uncommitted changes · `U` untracked (not ignored) · `I` ignored by `.gitignore`.
 
@@ -14,9 +14,8 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 
 | Entry | Type | Files | Size | Description |
 |---|---|---:|---:|---|
-| `.gitignore` | file | 1 | 655 B | Git ignore rules: __pycache__, notebooks (*.ipynb, plus the two big notebooks by name), all numerical outputs (Resultados*/, output_dir_*/, output_appendix_*/, variational_params_*/, cat_state_variational_params_*/, spectraldensity*/, Observables_Variacional/), figures/, paper_figures/, loose *.npy *.txt *.json *.png *.csv, *.log and _tmp* folders. |
+| `.gitignore` | file | 1 | 874 B | Git ignore rules: __pycache__, notebooks (*.ipynb, plus the two big notebooks by name), all numerical outputs (Resultados*/, output_dir_*/, output_appendix_*/, variational_params_*/, cat_state_variational_params_*/, spectraldensity*/, Observables_Variacional/), figures/, paper_figures/, loose *.npy *.txt *.json *.png *.csv, *.log, _tmp* folders, the simulated referee reports, and the local Overleaf/ and QuantumNanophotonics2027/ copies. |
 | `anisotropic_kitaev_holstein.ipynb` | file | 1 | 18.4 MB | Main notebook for anisotropic couplings λ1 ≠ λ2 (153 cells): exact diagonalization in the relative/CoM basis, legacy D·S variational functions (anisotropic), parity maps, (δε, δλ) asymmetry maps, variational heatmaps for ε = 0.25 and ε = (1, 1.25²), &lt;X1X2> exact vs variational, legacy 2-parameter cat ansatz (heatmaps, ρ cuts, p±, θ̃, overlaps, cross-correlators), single-mode Wigner functions and negativity, two-mode cat Wigner functions, marginal negativities vs θ (variational and exact). |
-| `anisotropic_kitaev_holstein_backup.ipynb` | file | 1 | 19.7 MB | Older backup of anisotropic_kitaev_holstein.ipynb (152 cells). |
 | [`cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`](#dir-cat_state_information_resources_exact_omega010_nl_200_nth_200) | folder | 10 | 4.6 MB | Exact-diagonalization information-resource maps of the two-mode cat state on a (Λ, θ) grid with nL × nθ = 200 × 200 points, ω0 = 1.0 (older run, before the ± cat branches were stored separately). |
 | [`cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`](#dir-cat_state_information_resources_exact_omega010_nl_32_nth_32) | folder | 9 | 107.1 KB | Exact-diagonalization information-resource maps of the two-mode cat state on a (Λ, θ) grid with nL × nθ = 32 × 32 points, ω0 = 1.0 (older run, before the ± cat branches were stored separately). |
 | [`cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`](#dir-cat_state_information_resources_exact_sign1_omega010_nl_200_nth_200) | folder | 10 | 4.6 MB | Exact-diagonalization information-resource maps of the two-mode cat state on a (Λ, θ) grid with nL × nθ = 200 × 200 points, ω0 = 1.0, branch sign = +1 (sign=+1 → \|Cat_+>, sign=−1 → \|Cat_−>), sector odd; one subfolder per J/ω0 (cv0.5, cv1.0, cv1.5). |
@@ -56,12 +55,12 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 | [`output_dir_M12_t1.0_om1.0_nx20_ny20/`](#dir-output_dir_m12_t10_om10_nx20_ny20) | folder | 48 | 257.2 KB | '4 extra heatmaps' (kitaev_holstein.ipynb cells 141–142), 20 × 20 grids, M = 12, t = 1: three planes — ε_eff/t vs Δ/t at λ = 0.5, ε/t vs Δ/t at λ = 0.5, ε/ω0 vs λ/t at Δ = 1. |
 | [`output_dir_M12_t1.0_om1.0_nx500_ny500/`](#dir-output_dir_m12_t10_om10_nx500_ny500) | folder | 48 | 150.9 MB | '4 extra heatmaps' (kitaev_holstein.ipynb cells 141–142), 500 × 500 grids, M = 12, t = 1: three planes — ε_eff/t vs Δ/t at λ = 0.5, ε/t vs Δ/t at λ = 0.5, ε/ω0 vs λ/t at Δ = 1. |
 | [`output_dir_M12_t1.0_om1.0_nx60_ny60/`](#dir-output_dir_m12_t10_om10_nx60_ny60) | folder | 48 | 2.2 MB | '4 extra heatmaps' (kitaev_holstein.ipynb cells 141–142), 60 × 60 grids, M = 12, t = 1: three planes — ε_eff/t vs Δ/t at λ = 0.5, ε/t vs Δ/t at λ = 0.5, ε/ω0 vs λ/t at Δ = 1. |
-| [`Overleaf/`](#dir-overleaf) | folder | 164 | 35.0 MB | Local copies of the Overleaf LaTeX project (copied 2026-12-20). |
+| [`Overleaf/`](#dir-overleaf) | folder | 82 | 17.5 MB | Local copies of the Overleaf LaTeX project (copied 2026-12-20). |
 | [`paper_figures/`](#dir-paper_figures) | folder | 26 | 32.7 MB | Figures of the earlier manuscript drafts (paper.tex, paper_working_draft.tex), produced by anisotropic_kitaev_holstein.ipynb, kitaev_holstein.ipynb and root plot_figure5.py. |
 | `plot_entr_neg_relation.py` | file | 1 | 6.1 KB | Legacy: relations E_N, S vs δ1 and δ1 + δ2 at fixed Λ (exact nL200 vs variational nL300 root maps), coloured by \|sin 2θ\| → Resultados_aniso/. |
 | `plot_figure5.py` | file | 1 | 6.8 KB | Legacy Fig. |
 | `plot_information_resources_heatmap.py` | file | 1 | 8.5 KB | Legacy: heatmaps and θ / Λ cuts of the root information-resource maps (KIND = 'var' or exact) → Resultados_aniso/. |
-| [`QuantumNanophotonics2027/`](#dir-quantumnanophotonics2027) | folder | 15 | 1.7 MB | Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word and PDF abstract, LaTeX abstract, and a clean copy of the manuscript. |
+| [`QuantumNanophotonics2027/`](#dir-quantumnanophotonics2027) | folder | 14 | 1.7 MB | Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word abstract, LaTeX abstract and the final PDF (compiled from the LaTeX), and a clean copy of the manuscript. |
 | [`Resultados/`](#dir-resultados) | folder | 131 | 32.2 MB | Early figures (Aug–Oct 2026) from kitaev_holstein.ipynb and isometric_kitaev_holstein.ipynb: parity splitting, variational energies/fidelities with the D·S ansatz, optimal parameters, Wigner functions at the sweet spot, cat probabilities and normalizations, cross-correlations, Fano 3D figures, energy surfaces E_o(α, r) (Superficie_Eo_*), two-mode Wigner cuts (W2mode_*), spectra, photonic observables. |
 | [`Resultados_1cav/`](#dir-resultados_1cav) | folder | 15 | 6.1 MB | Figures from single_kitaev_holstein.ipynb (one cavity only): hm_gs_* heatmaps of ground-state photonic observables in (λ, Δ), lam_* cuts, and a GIF of the parity splitting vs Δ/t. |
 | [`Resultados_aniso/`](#dir-resultados_aniso) | folder | 409 | 56.3 MB | Figures (and a few .txt data files) from anisotropic_kitaev_holstein.ipynb and the root plot_* scripts: parity maps, variational heatmaps and cuts of D·S parameters, fidelities, cat-state heatmaps (infidelity, p±, θ̃, overlaps), &lt;X1X2> maps and cuts, Wigner negativity vs Λ, marginal negativities vs θ, information-resource heatmaps/relations. |
@@ -73,10 +72,10 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 | `run_test.log` | file | 1 | 238 B | Log of a legacy marginal_negativities.py run (exact θ sweep at Λ = 3√2; θ = 0 gives δ1 = 0.3145). |
 | `single_kitaev_holstein.ipynb` | file | 1 | 2.1 MB | Single-cavity variant (20 cells): one cavity coupled to the dimer; electronic parity splitting (λ, Δ) and (λ1, λ2) maps, GIF vs Δ/t, photonic observables (heatmaps and cuts) → Resultados_1cav/. |
 | [`spectraldensity/`](#dir-spectraldensity) | folder | 7 | 2.2 MB | Spectral-density heatmaps vs t (t = 0, 0.5, 1, 1.5, 2, 3) and a Green-function heatmap. |
-| [`spectraldensity copy/`](#dir-spectraldensity-copy) | folder | 6 | 1.8 MB | Duplicate of spectraldensity/ (same six spectraldensity_t_*.png, without green_single_heatmap.png). |
+| [`spectraldensity copy/`](#dir-spectraldensity-copy) | folder | 6 | 1.8 MB | Older renders (2026-04-26 01:40) of the six spectraldensity_t_*.png in spectraldensity/ (06:08); not byte-identical, and without green_single_heatmap.png. |
 | [`system_figures/`](#dir-system_figures) | folder | 11 | 1.1 MB | Drafts of the Fig. |
 | `test_lam1.py` | file | 1 | 641 B | Quick check: range of δ1 along fixed-λ1 lines (λ1 = 0.5…3) in the exact nL200 map. |
-| [`variational_P_AP/`](#dir-variational_p_ap) | folder | 8611 | 318.6 MB | CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). |
+| [`variational_P_AP/`](#dir-variational_p_ap) | folder | 8494 | 287.6 MB | CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). |
 | `variational_P_AP.py` | file | 1 | 43.0 KB | Legacy (2026-10-22) first implementation of the polaron + antipolaron ansatz with optional trisqueezing ((P+AP)S and (P+AP)ST; Fock-space exponentiation of D, S, T; convergence in the Fock cutoff) → Resultados_variational_P_AP/. |
 | `variational_P_AP_cat.py` | file | 1 | 69.7 KB | Legacy first cat-state implementation with (P+AP)S / (P+AP)ST (cats, fidelities, negativities, Wigner stacks, joint Wigner) → Resultados_variational_P_AP_cat/. |
 | [`variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`](#dir-variational_params_omega010_eps1025_eps2025_nl1_200_nl2_200) | folder | 54 | 28.6 MB | Legacy displaced–squeezed (D·S) ground-state variational sweep on a 200 × 200 (λ1, λ2) grid, ε1 = 0.25, ε2 = 0.25, ω0 = 1, from anisotropic_kitaev_holstein.ipynb (cells 33 / 39, 'evaluación DIRECTA de cada nodo cartesiano'). |
@@ -95,15 +94,14 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 
 ### `(repository root)`
 
-Repository root. Git repository (remote https://github.com/JJMayorgaB/KitaevHolstein.git, branch main, 100 commits, first commit 2026-07-15). Contains the original Jupyter notebooks, the first-generation scripts, and many legacy output folders. The current production code is in variational_P_AP/.
+Repository root. Git repository (remote https://github.com/JJMayorgaB/KitaevHolstein.git, branch main, 103 commits, first commit 2026-07-15). Contains the original Jupyter notebooks, the first-generation scripts, and many legacy output folders. The current production code is in variational_P_AP/.
 
-*21 files directly here; 10848 files / 2.3 GB in the whole subtree; subfolders: `Documentation/`, `Observables_Variacional/`, `Overleaf/`, `QuantumNanophotonics2027/`, `Resultados/`, `Resultados_1cav/`, `Resultados_aniso/`, `Resultados_conditional_displacement/`, `Resultados_variational_P_AP/`, `Resultados_variational_P_AP_cat/`, `Resultados_variational_trisqueezing/`, `Resultados_variational_trisqueezing_cat/`, `cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_32_nth_32/`, `cat_state_variational_params_omega01.0_nl1_100_nl2_100/`, `cat_state_variational_params_omega01.0_nl1_200_nl2_200/`, `cat_state_variational_params_omega01.0_nl1_300_nl2_300/`, `cat_state_variational_params_omega01.0_nl1_40_nl2_40/`, `figures/`, `output_appendix_M12_t1.0_om11.0_om21.0/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl100_nt100/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl20_nt20/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl500_nt500/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl60_nt60/`, `output_dir_M12_Delta1.0_om1.0_nx200_ny200/`, `output_dir_M12_Delta1.0_om1.0_nx20_ny20/`, `output_dir_M12_Delta1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_eps0.00_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl20_nD20/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl500_nD500/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl600_nD600/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.50_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_nx20_ny20/`, `output_dir_M12_t1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_nx60_ny60/`, `paper_figures/`, `spectraldensity/`, `spectraldensity copy/`, `system_figures/`, `variational_P_AP/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_20_nl2_20/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_300_nl2_300/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_400_nl2_400/`, `variational_params_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300/`.*
+*20 files directly here; 10647 files / 2.3 GB in the whole subtree; subfolders: `Documentation/`, `Observables_Variacional/`, `Overleaf/`, `QuantumNanophotonics2027/`, `Resultados/`, `Resultados_1cav/`, `Resultados_aniso/`, `Resultados_conditional_displacement/`, `Resultados_variational_P_AP/`, `Resultados_variational_P_AP_cat/`, `Resultados_variational_trisqueezing/`, `Resultados_variational_trisqueezing_cat/`, `cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_32_nth_32/`, `cat_state_variational_params_omega01.0_nl1_100_nl2_100/`, `cat_state_variational_params_omega01.0_nl1_200_nl2_200/`, `cat_state_variational_params_omega01.0_nl1_300_nl2_300/`, `cat_state_variational_params_omega01.0_nl1_40_nl2_40/`, `figures/`, `output_appendix_M12_t1.0_om11.0_om21.0/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl100_nt100/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl20_nt20/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl500_nt500/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl60_nt60/`, `output_dir_M12_Delta1.0_om1.0_nx200_ny200/`, `output_dir_M12_Delta1.0_om1.0_nx20_ny20/`, `output_dir_M12_Delta1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_eps0.00_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl20_nD20/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl500_nD500/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl600_nD600/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.50_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_nx20_ny20/`, `output_dir_M12_t1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_nx60_ny60/`, `paper_figures/`, `spectraldensity/`, `spectraldensity copy/`, `system_figures/`, `variational_P_AP/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_20_nl2_20/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_300_nl2_300/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_400_nl2_400/`, `variational_params_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `.gitignore` | 655 B | 2026-10-27 12:04 | T | Git ignore rules: __pycache__, notebooks (*.ipynb, plus the two big notebooks by name), all numerical outputs (Resultados*/, output_dir_*/, output_appendix_*/, variational_params_*/, cat_state_variational_params_*/, spectraldensity*/, Observables_Variacional/), figures/, paper_figures/, loose *.npy *.txt *.json *.png *.csv, *.log and _tmp* folders. |
+| `.gitignore` | 874 B | 2026-12-20 11:48 | M | Git ignore rules: __pycache__, notebooks (*.ipynb, plus the two big notebooks by name), all numerical outputs (Resultados*/, output_dir_*/, output_appendix_*/, variational_params_*/, cat_state_variational_params_*/, spectraldensity*/, Observables_Variacional/), figures/, paper_figures/, loose *.npy *.txt *.json *.png *.csv, *.log, _tmp* folders, the simulated referee reports, and the local Overleaf/ and QuantumNanophotonics2027/ copies. |
 | `anisotropic_kitaev_holstein.ipynb` | 18.4 MB | 2026-10-27 11:05 | I | Main notebook for anisotropic couplings λ1 ≠ λ2 (153 cells): exact diagonalization in the relative/CoM basis, legacy D·S variational functions (anisotropic), parity maps, (δε, δλ) asymmetry maps, variational heatmaps for ε = 0.25 and ε = (1, 1.25²), &lt;X1X2> exact vs variational, legacy 2-parameter cat ansatz (heatmaps, ρ cuts, p±, θ̃, overlaps, cross-correlators), single-mode Wigner functions and negativity, two-mode cat Wigner functions, marginal negativities vs θ (variational and exact). Cell 28 = old Fig. 2 (parity_maps_2x2), cells 25–27 = parity_control_2x3. Writes Resultados_aniso/, paper_figures/, variational_params_*/, cat_state_variational_params_*/. Not tracked (in .gitignore). |
-| `anisotropic_kitaev_holstein_backup.ipynb` | 19.7 MB | 2026-10-27 10:07 | I | Older backup of anisotropic_kitaev_holstein.ipynb (152 cells). Differs in 8–9 cells (e.g. even-sector instead of odd-sector two-mode cat at Λ = 3√2, older MofLam_sweet_exact, different cat grid cell). Candidate for deletion. |
 | `conditional_displacement.py` | 20.9 KB | 2026-10-21 21:44 | T | Legacy (2026-10-22) root version: conditional displacement &lt;b†>_↑ and Var_↑(x) of one pseudospin branch, exact vs D·S, D·S·T, (P+AP)S, (P+AP)ST at δ_α = 0 → Resultados_conditional_displacement/. Superseded by variational_P_AP/conditional_displacement.py. |
 | `exact_information_resources_heatmap.py` | 11.6 KB | 2026-10-28 16:22 | T | Exact two-mode cat information resources on a (Λ, θ) grid: diagonalizes one parity sector of the Lang–Firsov Hamiltonian in the site basis at the sweet spot (sparse eigsh, QuTiP Wigner), builds the exact recentred cat, and computes E_N, S, δ1, δ2, norms, rank and gap → cat_state_information_resources_exact_sign±1_omega01.0_nL_*_nth_*/cv*/. Still the source of the exact reference maps. |
 | `information_resources_heatmap.py` | 6.5 KB | 2026-10-27 10:02 | T | Legacy variational version (2-parameter D·S cat) of the information-resource maps → cat_state_information_resources_omega01.0_nL_*_nth_*/. Superseded by variational_P_AP/information_resources_heatmap.py ((P+AP)S). |
@@ -133,8 +131,8 @@ Project documentation: PROJECT_DOCUMENTATION.md (narrative documentation) and FI
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `FILE_INVENTORY.md` | 1.1 MB | 2026-12-20 11:21 | M | This file: complete file inventory (size and date of this file are from the previous generation pass). |
-| `PROJECT_DOCUMENTATION.md` | 69.8 KB | 2026-12-20 11:21 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
+| `FILE_INVENTORY.md` | 1.1 MB | 2026-12-20 11:21 | T | This file: complete file inventory (size and date of this file are from the previous generation pass). |
+| `PROJECT_DOCUMENTATION.md` | 68.8 KB | 2026-12-20 11:49 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
 
 <a id="dir-observables_variacional"></a>
 
@@ -214,33 +212,26 @@ Figures of the analytic variational photonic observables for isotropic couplings
 
 ### `Overleaf/`
 
-Local copies of the Overleaf LaTeX project (copied 2026-12-20). The two subfolders are byte-identical (checked with diff -rq). Not tracked in git.
+Local copy of the Overleaf LaTeX project, split on 2026-12-20 into Dimero_Kitaev_Cavidades_paper/ (manuscript versions and their figures) and Kitaev_Holstein/ (Spanish working notes, topical notes and their figures). Ignored by git (.gitignore).
 
-*0 files directly here; 164 files / 35.0 MB in the whole subtree; subfolders: `Dimero_Kitaev_Cavidades_paper/`, `Kitaev_Holstein/`.*
+*0 files directly here; 82 files / 17.5 MB in the whole subtree; subfolders: `Dimero_Kitaev_Cavidades_paper/`, `Kitaev_Holstein/`.*
 
 <a id="dir-overleaf-dimero_kitaev_cavidades_paper"></a>
 
 ### `Overleaf/Dimero_Kitaev_Cavidades_paper/`
 
-Overleaf project root (identical to the other copy in Overleaf/). main.tex = long Spanish working notes; paper.tex → paper_working_draft.tex → paper_2ndver.tex → paper_3rdver.tex = successive manuscript versions (paper_3rdver.tex is the current one, with the referee-response changes highlighted in red); letter.tex = letter-format adaptation; gates/gato/observables/rabi/wigner.tex = topical notes; PaperReferences.bib = bibliography.
+Manuscript part of the Overleaf project: paper.tex → paper_working_draft.tex → paper_2ndver.tex → paper_3rdver.tex = successive manuscript versions (paper_3rdver.tex is the current one, with the referee-response changes highlighted in red); letter.tex = legacy letter-format draft (abandoned); PaperReferences.bib = bibliography.
 
-*13 files directly here; 82 files / 17.5 MB in the whole subtree; subfolders: `Figures/`, `Paper_figures/`, `escudos/`, `imagenes/`, `variational_P_AP/`, `variational_trisqueezing/`.*
+*6 files directly here; 41 files / 9.7 MB in the whole subtree; subfolders: `Figures/`, `Paper_figures/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `gates.tex` | 10.8 KB | 2026-12-20 05:55 | U | Notes: optical tunability of the parity sweet spot (rigid electronic sweet spot, shift by the light–matter coupling, controllability vs robustness) and parity-qubit analogue single-qubit operations (photonic encoding, analogue Z readout, analogue X via anisotropy, limitations). |
-| `gato.tex` | 26.0 KB | 2026-12-20 05:55 | U | Notes (Spanish): cat-state generation from ground-state readout (symmetry point, odd/even squeezed cats, recentring, photonic parity readout, parity-blind protocol, Fano factors) and an experimental generation protocol (platform, common stage, mode A = measure the electron, mode B = measure the photon, diagnostics, time window, dynamic amplification). |
-| `letter.tex` | 23.3 KB | 2026-12-20 05:55 | U | Letter-format adaptation of the manuscript (short abstract, 11 equations, no figures yet); appendices meant to move to a Supplemental Material. |
-| `main.tex` | 320.1 KB | 2026-12-20 05:55 | U | Long working notes in Spanish (5065 lines, 562 equation environments): Holstein model, electronic sector and Green functions, mean field, Lang–Firsov frame for λ1 = λ2 and λ1 ≠ λ2, variational eigenfunctions and energy functional, cat-state generation protocols, photonic observables, review of the variational method (discontinuities, trisqueezing, polaron + antipolaron), parity readout, Wigner function, entropy from local photon-parity measurements, single-cavity model, appendices (displaced oscillator, Fano factor, Lang–Firsov observables, squeezed coherent ansatz, site-basis matrix elements). |
-| `observables.tex` | 21.4 KB | 2026-12-20 05:55 | U | Notes (Spanish): closed-form photonic observables and correlations in terms of the variational parameters (photon numbers, quadrature variances, number–quadrature and inter-mode correlations, second moments, summary table). |
-| `paper.tex` | 66.6 KB | 2026-12-20 05:55 | U | First PRB manuscript draft (revtex4-2 twocolumn): 'A two-site Kitaev chain with on-site photonic cavities: fermion-parity readout and nonclassical-state generation' — spin-boson mapping, Gaussian approximation, parity encoding, logical qubit operations, cats, entanglement, non-locality. |
-| `paper_2ndver.tex` | 39.7 KB | 2026-12-20 05:55 | U | Second version of the manuscript (prb reprint), appendices A–E in their earlier form; only Fig. 1 included. |
-| `paper_3rdver.tex` | 68.2 KB | 2026-12-20 05:55 | U | CURRENT manuscript version (602 lines): 'Parity-selected collective cavity modes and two-mode cat states in a Kitaev dimer'. Referee-response edits are wrapped in \textcolor{red}{…}. Figures from Paper_figures/fig1–fig6.pdf. The clean copy is QuantumNanophotonics2027/&lt;paper>/main.tex. |
-| `paper_working_draft.tex` | 46.9 KB | 2026-12-20 05:55 | U | Working draft (pra class) with the current title; includes sections later removed (toward coherent logical operations, phase-space CHSH test). |
-| `PaperReferences.bib` | 94.2 KB | 2026-12-20 05:55 | U | Bibliography of the manuscript (BibTeX, Zotero/Better-BibTeX keys). |
-| `rabi.tex` | 31.2 KB | 2026-12-20 05:55 | U | Notes (Spanish): exact representation of each sector ground state as a superposition of coherent states on the segment joining the two polaron centres, \|φ_s> ∝ ∫ w_s(x)\|x> dx (Bargmann space, Laplace transform, edge exponents ρ_s = (E_pol,s − E_0)/ω0 − 1, connection problem, numerical check). Open line of work. |
-| `repbib.bib` | 1.8 KB | 2026-12-20 05:55 | U | Small auxiliary BibTeX file. |
-| `wigner.tex` | 35.9 KB | 2026-12-20 05:55 | U | Notes (Spanish): detailed proofs for Appendix E — marginal Wigner functions and the pure-loss bound (partial trace as a pure-loss channel, s = 1 − 1/τ, 𝒱_i = 0 for τ ≤ 1/2, symmetries, numerical check, proposed appendix text). |
+| `letter.tex` | 23.3 KB | 2026-12-20 16:28 | I | Legacy letter-format draft (pre-revision: D·S ansatz, δ_W notation, old figures, short abstract); abandoned, not maintained. |
+| `paper.tex` | 66.6 KB | 2026-12-20 16:28 | I | First PRB manuscript draft (revtex4-2 twocolumn): 'A two-site Kitaev chain with on-site photonic cavities: fermion-parity readout and nonclassical-state generation' — spin-boson mapping, Gaussian approximation, parity encoding, logical qubit operations, cats, entanglement, non-locality. |
+| `paper_2ndver.tex` | 39.7 KB | 2026-12-20 16:28 | I | Second version of the manuscript (prb reprint), appendices A–E in their earlier form; only Fig. 1 included. |
+| `paper_3rdver.tex` | 68.3 KB | 2026-12-20 16:28 | I | CURRENT manuscript version (602 lines): 'Parity-selected collective cavity modes and two-mode cat states in a Kitaev dimer'. Referee-response edits are wrapped in \textcolor{red}{…}. Figures from Paper_figures/fig1–fig6.pdf. App. C displacement sentence corrected on 2026-12-20. The clean copy is QuantumNanophotonics2027/&lt;paper>/main.tex. |
+| `paper_working_draft.tex` | 46.9 KB | 2026-12-20 16:28 | I | Working draft (pra class) with the current title; includes sections later removed (toward coherent logical operations, phase-space CHSH test). |
+| `PaperReferences.bib` | 94.2 KB | 2026-12-20 16:28 | I | Bibliography of the manuscript (BibTeX, Zotero/Better-BibTeX keys). |
 
 <a id="dir-overleaf-dimero_kitaev_cavidades_paper-figures"></a>
 
@@ -252,35 +243,35 @@ Figures used by paper.tex, paper_working_draft.tex and paper_2ndver.tex (PNG/SVG
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `appC_2x2_infidelity_PAPS.svg` | 107.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 6 assembled 2×2 (infidelity version) — (P+AP)S. |
-| `combined_parity_tanhenergy.png` | 270.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: combined parity map tanh(δE) + energies (old Fig. 2). |
-| `Fano_F1_DX1_3D_y_cortes.png` | 530.0 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fano factor F1: 3D map in (λ1, λ2) + cuts with (ΔX1)². |
-| `Fano_F1_DX1_3D_y_cortes.svg` | 686.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fano factor F1: 3D map in (λ1, λ2) + cuts with (ΔX1)². |
-| `fig1_mw.svg` | 100.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 1 sketch draft. |
-| `fig3_fano_X1X2_PAPS.png` | 296.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 3: Fano / variance cuts + &lt;X1X2> map — (P+AP)S. |
-| `fig3_fano_X1X2_PAPS.svg` | 88.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 3: Fano / variance cuts + &lt;X1X2> map — (P+AP)S. |
-| `figure5_1x4_nLvar300_PAPS_sign+1_cv1.0.svg` | 291.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 5 (1×4): S, 𝒱_1, 𝒱_2 maps in (θ, Λ/√2) + θ cut at Λ = 3√2 — (P+AP)S, J/ω0 = 1.0, branch sign +1. |
-| `heatmap_S_delta_compare_nLex200_nLvar300.jpg` | 450.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — exact grid 200, variational grid 300. |
-| `heatmap_S_delta_compare_nLex200_nLvar300.svg` | 634.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — exact grid 200, variational grid 300. |
-| `heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign+1.svg` | 762.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — (P+AP)S, branch sign +1, exact grid 200, variational grid 300. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.png` | 306.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.svg` | 83.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_threepanel_vertical_rho1.0_cv1.0.png` | 206.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: three stacked panels: cat infidelity, β̃, p± — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_neg_1x2_rho1.0_cv1.0_PAPS.svg` | 71.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 1×2 cat summary: infidelity and 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `marginal_negativity_vs_theta_var_Lam3sqrt2.png` | 76.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 𝒱_1, 𝒱_2 vs θ (variational) — Λ = 3. |
-| `parity_asymmetry_variational.png` | 474.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity map tanh(δE) in the asymmetry plane (δε, δλ), variational. |
-| `parity_control_2x3.png` | 359.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old 2×3 'cavity-controlled parity' figure. |
-| `parity_control_2x3.svg` | 203.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old 2×3 'cavity-controlled parity' figure. |
-| `parity_maps_2x2.png` | 273.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2). |
-| `parity_maps_2x2.svg` | 177.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2). |
-| `parity_maps_2x2_PAPS.svg` | 123.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2) — (P+AP)S. |
-| `parity_space_l1l2.png` | 92.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity map in the (λ1, λ2) plane (old figure). |
-| `system.png` | 845.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old system sketch (Fig. 1 of the first drafts). |
-| `wigner_cats_PAPS.svg` | 126.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 4 Wigner-cat figure — (P+AP)S. |
-| `wigner_cats_PAPS_red-blue.svg` | 126.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 4 Wigner-cat figure — (P+AP)S. |
-| `wigner_joint_even_minus_Lam4.243.png` | 149.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: two-mode joint Wigner cuts (Re–Re and Im–Im planes) of the even-sector cat, branch − — Λ = 4.243. |
-| `wigner_pair_plus_negativity.png` | 368.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old Fig. 4: pair of Wigner functions (exact/variational) + negativity. |
-| `xcorr_radial_angular_even_Lam2.5_cv1.0.png` | 166.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: &lt;X1X2>: radial cut vs Λ and angular cuts (old figure) — J/ω0 = 1.0, Λ = 2.5, even sector. |
+| `appC_2x2_infidelity_PAPS.svg` | 107.3 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 6 assembled 2×2 (infidelity version) — (P+AP)S. |
+| `combined_parity_tanhenergy.png` | 270.8 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: combined parity map tanh(δE) + energies (old Fig. 2). |
+| `Fano_F1_DX1_3D_y_cortes.png` | 530.0 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fano factor F1: 3D map in (λ1, λ2) + cuts with (ΔX1)². |
+| `Fano_F1_DX1_3D_y_cortes.svg` | 686.7 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fano factor F1: 3D map in (λ1, λ2) + cuts with (ΔX1)². |
+| `fig1_mw.svg` | 100.1 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 1 sketch draft. |
+| `fig3_fano_X1X2_PAPS.png` | 296.2 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 3: Fano / variance cuts + &lt;X1X2> map — (P+AP)S. |
+| `fig3_fano_X1X2_PAPS.svg` | 88.1 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 3: Fano / variance cuts + &lt;X1X2> map — (P+AP)S. |
+| `figure5_1x4_nLvar300_PAPS_sign+1_cv1.0.svg` | 291.4 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 5 (1×4): S, 𝒱_1, 𝒱_2 maps in (θ, Λ/√2) + θ cut at Λ = 3√2 — (P+AP)S, J/ω0 = 1.0, branch sign +1. |
+| `heatmap_S_delta_compare_nLex200_nLvar300.jpg` | 450.1 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — exact grid 200, variational grid 300. |
+| `heatmap_S_delta_compare_nLex200_nLvar300.svg` | 634.2 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — exact grid 200, variational grid 300. |
+| `heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign+1.svg` | 762.8 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — (P+AP)S, branch sign +1, exact grid 200, variational grid 300. |
+| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.png` | 306.5 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.svg` | 83.6 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `infid_beta_prob_threepanel_vertical_rho1.0_cv1.0.png` | 206.9 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: three stacked panels: cat infidelity, β̃, p± — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `infid_neg_1x2_rho1.0_cv1.0_PAPS.svg` | 71.9 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: 1×2 cat summary: infidelity and 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `marginal_negativity_vs_theta_var_Lam3sqrt2.png` | 76.3 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: 𝒱_1, 𝒱_2 vs θ (variational) — Λ = 3. |
+| `parity_asymmetry_variational.png` | 474.1 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: parity map tanh(δE) in the asymmetry plane (δε, δλ), variational. |
+| `parity_control_2x3.png` | 359.5 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: old 2×3 'cavity-controlled parity' figure. |
+| `parity_control_2x3.svg` | 203.9 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: old 2×3 'cavity-controlled parity' figure. |
+| `parity_maps_2x2.png` | 273.6 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2). |
+| `parity_maps_2x2.svg` | 177.6 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2). |
+| `parity_maps_2x2_PAPS.svg` | 123.7 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2) — (P+AP)S. |
+| `parity_space_l1l2.png` | 92.5 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: parity map in the (λ1, λ2) plane (old figure). |
+| `system.png` | 845.9 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: old system sketch (Fig. 1 of the first drafts). |
+| `wigner_cats_PAPS.svg` | 126.3 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 4 Wigner-cat figure — (P+AP)S. |
+| `wigner_cats_PAPS_red-blue.svg` | 126.6 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: fig. 4 Wigner-cat figure — (P+AP)S. |
+| `wigner_joint_even_minus_Lam4.243.png` | 149.7 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: two-mode joint Wigner cuts (Re–Re and Im–Im planes) of the even-sector cat, branch − — Λ = 4.243. |
+| `wigner_pair_plus_negativity.png` | 368.7 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: old Fig. 4: pair of Wigner functions (exact/variational) + negativity. |
+| `xcorr_radial_angular_even_Lam2.5_cv1.0.png` | 166.5 KB | 2026-12-20 16:28 | I | Copy included in the LaTeX notes/drafts: &lt;X1X2>: radial cut vs Λ and angular cuts (old figure) — J/ω0 = 1.0, Λ = 2.5, even sector. |
 
 <a id="dir-overleaf-dimero_kitaev_cavidades_paper-paper_figures"></a>
 
@@ -292,171 +283,30 @@ Final manuscript figures fig1–fig6 (PDF) used by paper_3rdver.tex; byte-identi
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-20 05:55 | I | Fig. 1: system sketch (two quantum dots, local microwave cavities) and parity-selected collective modes. |
-| `fig2_parity_maps.pdf` | 149.9 KB | 2026-12-20 05:55 | I | Fig. 2: cavity-controlled parity maps tanh(δE/t) — (a) (g/t, Δ/t) isotropic, (b)–(d) (g1, g2) for Δ/t = 0.5, 1, 1.5. |
-| `fig3_fano_X1X2.pdf` | 178.6 KB | 2026-12-20 05:55 | I | Fig. 3: (a) F1 and (ΔX1)² cuts vs λ2; (b) recentred &lt;X1X2> in (θ, Δ/t) with the parity boundary. |
-| `fig4_wigner_cats.pdf` | 178.0 KB | 2026-12-20 05:55 | I | Fig. 4: Wigner functions of \|Cat_−> (Λ/√2 = 2) and \|Cat_+> (Λ/√2 = 3) in the collective mode, and 𝒱_W vs Λ/√2. |
-| `fig5_information_resources.pdf` | 267.9 KB | 2026-12-20 05:55 | I | Fig. 5: S, 𝒱_1, 𝒱_2 maps in (θ, Λ/√2) and the cut at Λ/√2 = 3 (exact circles vs variational lines). |
-| `fig6_appendixC.pdf` | 332.2 KB | 2026-12-20 05:55 | I | Fig. 6 (Appendix C): benchmark — ground-state fidelity with off-resonance inset, energy error, cat infidelity, variational parameters. |
-
-<a id="dir-overleaf-dimero_kitaev_cavidades_paper-escudos"></a>
-
-### `Overleaf/Dimero_Kitaev_Cavidades_paper/escudos/`
-
-University logo used on the title page of main.tex.
-
-*1 files directly here; 1 files / 865.3 KB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `fcunam.png` | 865.3 KB | 2026-12-20 05:55 | I | University logo. |
-
-<a id="dir-overleaf-dimero_kitaev_cavidades_paper-imagenes"></a>
-
-### `Overleaf/Dimero_Kitaev_Cavidades_paper/imagenes/`
-
-Figures included in main.tex (working notes): energies, fidelities, optimal parameters, Wigner functions, spectra, photon weights, energy surfaces E_o.
-
-*25 files directly here; 25 files / 4.5 MB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `combined_parity_energy.png` | 290.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: combined parity and energy figure. |
-| `conditional_displacement.png` | 274.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: conditional displacement &lt;b†>_↑ of the ↑ branch, exact vs variational. |
-| `Displacement_beta_sweet_spot.png` | 139.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: displacement β at the sweet spot vs λ. |
-| `espectrodeg.png` | 56.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: energy spectrum per sector coloured by photon weights. |
-| `Fidelidad_y_error_relativo_por_sector.png` | 415.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact). |
-| `Optimal_parameters_0.5.png` | 186.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
-| `Optimal_parameters_1.0.png` | 176.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
-| `Optimal_parameters_1.5.png` | 174.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
-| `Paneles_prob_correlacion_sweet_spot_t0.5.png` | 159.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
-| `Paneles_prob_correlacion_sweet_spot_t1.0.png` | 157.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
-| `Paneles_prob_correlacion_sweet_spot_t1.5.png` | 150.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
-| `Parity_Splitting.png` | 103.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity splitting δE = E_e − E_o map. |
-| `pesos00.png` | 51.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
-| `pesos00_primero.png` | 41.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
-| `pesos00_segundo.png` | 40.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
-| `Probabilidades_medida_sweet_spot_Delta0.5.png` | 93.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
-| `Probabilidades_medida_sweet_spot_Delta1.0.png` | 91.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
-| `Probabilidades_medida_sweet_spot_Delta1.5.png` | 86.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
-| `Superficie_Eo_lam0.5t1.5.png` | 459.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 0.5. |
-| `Superficie_Eo_lam2.35t1.5.png` | 311.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 2.35. |
-| `Superficie_Eo_lam2.4t1.5.png` | 306.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 2.4. |
-| `Superficie_Eo_lam3.0t1.5.png` | 301.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 3.0. |
-| `Wigner_Cat_$-$.png` | 176.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced). |
-| `Wigner_Centered_$-$.png` | 107.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced). |
-| `Wigner_odd_sector.png` | 214.0 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced) — odd sector. |
-
-<a id="dir-overleaf-dimero_kitaev_cavidades_paper-variational_p_ap"></a>
-
-### `Overleaf/Dimero_Kitaev_Cavidades_paper/variational_P_AP/`
-
-(P+AP)S figures included in main.tex (conditional displacement, cat 2×2 benchmark, cat parameters).
-
-*3 files directly here; 3 files / 637.2 KB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `conditional_displacement.png` | 201.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: conditional displacement &lt;b†>_↑ of the ↑ branch, exact vs variational. |
-| `cut_cat_params_rho1.0_cv1.0_PAPS.png` | 131.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: cat variational parameters (η/2, −r, κ) vs Λ — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS.png` | 304.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-
-<a id="dir-overleaf-dimero_kitaev_cavidades_paper-variational_trisqueezing"></a>
-
-### `Overleaf/Dimero_Kitaev_Cavidades_paper/variational_trisqueezing/`
-
-Trisqueezing-ansatz figures included in main.tex (fidelity with/without τ, cat 2×2).
-
-*5 files directly here; 5 files / 1.4 MB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `Fidelidad_y_error_relativo_por_sector.png` | 376.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact). |
-| `Fidelidad_y_error_relativo_por_sector_tau0.png` | 376.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact) — τ = 0 run. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.png` | 314.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.svg` | 79.9 KB | 2026-12-20 05:55 | U | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0_tau0.png` | 308.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — τ = 0 run, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-20 16:28 | I | Fig. 1: system sketch (two quantum dots, local microwave cavities) and parity-selected collective modes. |
+| `fig2_parity_maps.pdf` | 149.9 KB | 2026-12-20 16:28 | I | Fig. 2: cavity-controlled parity maps tanh(δE/t) — (a) (g/t, Δ/t) isotropic, (b)–(d) (g1, g2) for Δ/t = 0.5, 1, 1.5. |
+| `fig3_fano_X1X2.pdf` | 178.6 KB | 2026-12-20 16:28 | I | Fig. 3: (a) F1 and (ΔX1)² cuts vs λ2; (b) recentred &lt;X1X2> in (θ, Δ/t) with the parity boundary. |
+| `fig4_wigner_cats.pdf` | 178.0 KB | 2026-12-20 16:28 | I | Fig. 4: Wigner functions of \|Cat_−> (Λ/√2 = 2) and \|Cat_+> (Λ/√2 = 3) in the collective mode, and 𝒱_W vs Λ/√2. |
+| `fig5_information_resources.pdf` | 267.9 KB | 2026-12-20 16:28 | I | Fig. 5: S, 𝒱_1, 𝒱_2 maps in (θ, Λ/√2) and the cut at Λ/√2 = 3 (exact circles vs variational lines). |
+| `fig6_appendixC.pdf` | 332.2 KB | 2026-12-20 16:28 | I | Fig. 6 (Appendix C): benchmark — ground-state fidelity with off-resonance inset, energy error, cat infidelity, variational parameters. |
 
 <a id="dir-overleaf-kitaev_holstein"></a>
 
 ### `Overleaf/Kitaev_Holstein/`
 
-Overleaf project root (identical to the other copy in Overleaf/). main.tex = long Spanish working notes; paper.tex → paper_working_draft.tex → paper_2ndver.tex → paper_3rdver.tex = successive manuscript versions (paper_3rdver.tex is the current one, with the referee-response changes highlighted in red); letter.tex = letter-format adaptation; gates/gato/observables/rabi/wigner.tex = topical notes; PaperReferences.bib = bibliography.
+Notes part of the Overleaf project: main.tex = long Spanish working notes (the derivation reference); gates/gato/observables/rabi/wigner.tex = topical notes; repbib.bib = small auxiliary bibliography; escudos/, imagenes/, variational_P_AP/, variational_trisqueezing/ = figures used by the notes.
 
-*13 files directly here; 82 files / 17.5 MB in the whole subtree; subfolders: `Figures/`, `Paper_figures/`, `escudos/`, `imagenes/`, `variational_P_AP/`, `variational_trisqueezing/`.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `gates.tex` | 10.8 KB | 2026-12-20 05:55 | U | Notes: optical tunability of the parity sweet spot (rigid electronic sweet spot, shift by the light–matter coupling, controllability vs robustness) and parity-qubit analogue single-qubit operations (photonic encoding, analogue Z readout, analogue X via anisotropy, limitations). |
-| `gato.tex` | 26.0 KB | 2026-12-20 05:55 | U | Notes (Spanish): cat-state generation from ground-state readout (symmetry point, odd/even squeezed cats, recentring, photonic parity readout, parity-blind protocol, Fano factors) and an experimental generation protocol (platform, common stage, mode A = measure the electron, mode B = measure the photon, diagnostics, time window, dynamic amplification). |
-| `letter.tex` | 23.3 KB | 2026-12-20 05:55 | U | Letter-format adaptation of the manuscript (short abstract, 11 equations, no figures yet); appendices meant to move to a Supplemental Material. |
-| `main.tex` | 320.1 KB | 2026-12-20 05:55 | U | Long working notes in Spanish (5065 lines, 562 equation environments): Holstein model, electronic sector and Green functions, mean field, Lang–Firsov frame for λ1 = λ2 and λ1 ≠ λ2, variational eigenfunctions and energy functional, cat-state generation protocols, photonic observables, review of the variational method (discontinuities, trisqueezing, polaron + antipolaron), parity readout, Wigner function, entropy from local photon-parity measurements, single-cavity model, appendices (displaced oscillator, Fano factor, Lang–Firsov observables, squeezed coherent ansatz, site-basis matrix elements). |
-| `observables.tex` | 21.4 KB | 2026-12-20 05:55 | U | Notes (Spanish): closed-form photonic observables and correlations in terms of the variational parameters (photon numbers, quadrature variances, number–quadrature and inter-mode correlations, second moments, summary table). |
-| `paper.tex` | 66.6 KB | 2026-12-20 05:55 | U | First PRB manuscript draft (revtex4-2 twocolumn): 'A two-site Kitaev chain with on-site photonic cavities: fermion-parity readout and nonclassical-state generation' — spin-boson mapping, Gaussian approximation, parity encoding, logical qubit operations, cats, entanglement, non-locality. |
-| `paper_2ndver.tex` | 39.7 KB | 2026-12-20 05:55 | U | Second version of the manuscript (prb reprint), appendices A–E in their earlier form; only Fig. 1 included. |
-| `paper_3rdver.tex` | 68.2 KB | 2026-12-20 05:55 | U | CURRENT manuscript version (602 lines): 'Parity-selected collective cavity modes and two-mode cat states in a Kitaev dimer'. Referee-response edits are wrapped in \textcolor{red}{…}. Figures from Paper_figures/fig1–fig6.pdf. The clean copy is QuantumNanophotonics2027/&lt;paper>/main.tex. |
-| `paper_working_draft.tex` | 46.9 KB | 2026-12-20 05:55 | U | Working draft (pra class) with the current title; includes sections later removed (toward coherent logical operations, phase-space CHSH test). |
-| `PaperReferences.bib` | 94.2 KB | 2026-12-20 05:55 | U | Bibliography of the manuscript (BibTeX, Zotero/Better-BibTeX keys). |
-| `rabi.tex` | 31.2 KB | 2026-12-20 05:55 | U | Notes (Spanish): exact representation of each sector ground state as a superposition of coherent states on the segment joining the two polaron centres, \|φ_s> ∝ ∫ w_s(x)\|x> dx (Bargmann space, Laplace transform, edge exponents ρ_s = (E_pol,s − E_0)/ω0 − 1, connection problem, numerical check). Open line of work. |
-| `repbib.bib` | 1.8 KB | 2026-12-20 05:55 | U | Small auxiliary BibTeX file. |
-| `wigner.tex` | 35.9 KB | 2026-12-20 05:55 | U | Notes (Spanish): detailed proofs for Appendix E — marginal Wigner functions and the pure-loss bound (partial trace as a pure-loss channel, s = 1 − 1/τ, 𝒱_i = 0 for τ ≤ 1/2, symmetries, numerical check, proposed appendix text). |
-
-<a id="dir-overleaf-kitaev_holstein-figures"></a>
-
-### `Overleaf/Kitaev_Holstein/Figures/`
-
-Figures used by paper.tex, paper_working_draft.tex and paper_2ndver.tex (PNG/SVG copies of paper_figures/ and Resultados* outputs, plus system.png).
-
-*29 files directly here; 29 files / 8.3 MB in the whole subtree.*
+*7 files directly here; 41 files / 7.8 MB in the whole subtree; subfolders: `escudos/`, `imagenes/`, `variational_P_AP/`, `variational_trisqueezing/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `appC_2x2_infidelity_PAPS.svg` | 107.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 6 assembled 2×2 (infidelity version) — (P+AP)S. |
-| `combined_parity_tanhenergy.png` | 270.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: combined parity map tanh(δE) + energies (old Fig. 2). |
-| `Fano_F1_DX1_3D_y_cortes.png` | 530.0 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fano factor F1: 3D map in (λ1, λ2) + cuts with (ΔX1)². |
-| `Fano_F1_DX1_3D_y_cortes.svg` | 686.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fano factor F1: 3D map in (λ1, λ2) + cuts with (ΔX1)². |
-| `fig1_mw.svg` | 100.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 1 sketch draft. |
-| `fig3_fano_X1X2_PAPS.png` | 296.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 3: Fano / variance cuts + &lt;X1X2> map — (P+AP)S. |
-| `fig3_fano_X1X2_PAPS.svg` | 88.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 3: Fano / variance cuts + &lt;X1X2> map — (P+AP)S. |
-| `figure5_1x4_nLvar300_PAPS_sign+1_cv1.0.svg` | 291.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 5 (1×4): S, 𝒱_1, 𝒱_2 maps in (θ, Λ/√2) + θ cut at Λ = 3√2 — (P+AP)S, J/ω0 = 1.0, branch sign +1. |
-| `heatmap_S_delta_compare_nLex200_nLvar300.jpg` | 450.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — exact grid 200, variational grid 300. |
-| `heatmap_S_delta_compare_nLex200_nLvar300.svg` | 634.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — exact grid 200, variational grid 300. |
-| `heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign+1.svg` | 762.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — (P+AP)S, branch sign +1, exact grid 200, variational grid 300. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.png` | 306.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.svg` | 83.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_threepanel_vertical_rho1.0_cv1.0.png` | 206.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: three stacked panels: cat infidelity, β̃, p± — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_neg_1x2_rho1.0_cv1.0_PAPS.svg` | 71.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 1×2 cat summary: infidelity and 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `marginal_negativity_vs_theta_var_Lam3sqrt2.png` | 76.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 𝒱_1, 𝒱_2 vs θ (variational) — Λ = 3. |
-| `parity_asymmetry_variational.png` | 474.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity map tanh(δE) in the asymmetry plane (δε, δλ), variational. |
-| `parity_control_2x3.png` | 359.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old 2×3 'cavity-controlled parity' figure. |
-| `parity_control_2x3.svg` | 203.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old 2×3 'cavity-controlled parity' figure. |
-| `parity_maps_2x2.png` | 273.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2). |
-| `parity_maps_2x2.svg` | 177.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2). |
-| `parity_maps_2x2_PAPS.svg` | 123.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity maps 2×2 (old Fig. 2) — (P+AP)S. |
-| `parity_space_l1l2.png` | 92.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity map in the (λ1, λ2) plane (old figure). |
-| `system.png` | 845.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old system sketch (Fig. 1 of the first drafts). |
-| `wigner_cats_PAPS.svg` | 126.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 4 Wigner-cat figure — (P+AP)S. |
-| `wigner_cats_PAPS_red-blue.svg` | 126.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: fig. 4 Wigner-cat figure — (P+AP)S. |
-| `wigner_joint_even_minus_Lam4.243.png` | 149.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: two-mode joint Wigner cuts (Re–Re and Im–Im planes) of the even-sector cat, branch − — Λ = 4.243. |
-| `wigner_pair_plus_negativity.png` | 368.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: old Fig. 4: pair of Wigner functions (exact/variational) + negativity. |
-| `xcorr_radial_angular_even_Lam2.5_cv1.0.png` | 166.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: &lt;X1X2>: radial cut vs Λ and angular cuts (old figure) — J/ω0 = 1.0, Λ = 2.5, even sector. |
-
-<a id="dir-overleaf-kitaev_holstein-paper_figures"></a>
-
-### `Overleaf/Kitaev_Holstein/Paper_figures/`
-
-Final manuscript figures fig1–fig6 (PDF) used by paper_3rdver.tex; byte-identical to QuantumNanophotonics2027/&lt;paper>/Figures/.
-
-*6 files directly here; 6 files / 1.1 MB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-20 05:55 | I | Fig. 1: system sketch (two quantum dots, local microwave cavities) and parity-selected collective modes. |
-| `fig2_parity_maps.pdf` | 149.9 KB | 2026-12-20 05:55 | I | Fig. 2: cavity-controlled parity maps tanh(δE/t) — (a) (g/t, Δ/t) isotropic, (b)–(d) (g1, g2) for Δ/t = 0.5, 1, 1.5. |
-| `fig3_fano_X1X2.pdf` | 178.6 KB | 2026-12-20 05:55 | I | Fig. 3: (a) F1 and (ΔX1)² cuts vs λ2; (b) recentred &lt;X1X2> in (θ, Δ/t) with the parity boundary. |
-| `fig4_wigner_cats.pdf` | 178.0 KB | 2026-12-20 05:55 | I | Fig. 4: Wigner functions of \|Cat_−> (Λ/√2 = 2) and \|Cat_+> (Λ/√2 = 3) in the collective mode, and 𝒱_W vs Λ/√2. |
-| `fig5_information_resources.pdf` | 267.9 KB | 2026-12-20 05:55 | I | Fig. 5: S, 𝒱_1, 𝒱_2 maps in (θ, Λ/√2) and the cut at Λ/√2 = 3 (exact circles vs variational lines). |
-| `fig6_appendixC.pdf` | 332.2 KB | 2026-12-20 05:55 | I | Fig. 6 (Appendix C): benchmark — ground-state fidelity with off-resonance inset, energy error, cat infidelity, variational parameters. |
+| `gates.tex` | 10.8 KB | 2026-12-20 16:29 | I | Notes: optical tunability of the parity sweet spot (rigid electronic sweet spot, shift by the light–matter coupling, controllability vs robustness) and parity-qubit analogue single-qubit operations (photonic encoding, analogue Z readout, analogue X via anisotropy, limitations). |
+| `gato.tex` | 26.0 KB | 2026-12-20 16:29 | I | Notes (Spanish): cat-state generation from ground-state readout (symmetry point, odd/even squeezed cats, recentring, photonic parity readout, parity-blind protocol, Fano factors) and an experimental generation protocol (platform, common stage, mode A = measure the electron, mode B = measure the photon, diagnostics, time window, dynamic amplification). |
+| `main.tex` | 320.1 KB | 2026-12-20 16:29 | I | Long working notes in Spanish (5065 lines, 562 equation environments): Holstein model, electronic sector and Green functions, mean field, Lang–Firsov frame for λ1 = λ2 and λ1 ≠ λ2, variational eigenfunctions and energy functional, cat-state generation protocols, photonic observables, review of the variational method (discontinuities, trisqueezing, polaron + antipolaron), parity readout, Wigner function, entropy from local photon-parity measurements, single-cavity model, appendices (displaced oscillator, Fano factor, Lang–Firsov observables, squeezed coherent ansatz, site-basis matrix elements). |
+| `observables.tex` | 21.4 KB | 2026-12-20 16:29 | I | Notes (Spanish): closed-form photonic observables and correlations in terms of the variational parameters (photon numbers, quadrature variances, number–quadrature and inter-mode correlations, second moments, summary table). |
+| `rabi.tex` | 31.2 KB | 2026-12-20 16:29 | I | Notes (Spanish): exact representation of each sector ground state as a superposition of coherent states on the segment joining the two polaron centres, \|φ_s> ∝ ∫ w_s(x)\|x> dx (Bargmann space, Laplace transform, edge exponents ρ_s = (E_pol,s − E_0)/ω0 − 1, connection problem, numerical check). Open line of work. |
+| `repbib.bib` | 1.8 KB | 2026-12-20 16:29 | I | Small auxiliary BibTeX file. |
+| `wigner.tex` | 35.9 KB | 2026-12-20 16:29 | I | Notes (Spanish): detailed proofs for Appendix E — marginal Wigner functions and the pure-loss bound (partial trace as a pure-loss channel, s = 1 − 1/τ, 𝒱_i = 0 for τ ≤ 1/2, symmetries, numerical check, proposed appendix text). |
 
 <a id="dir-overleaf-kitaev_holstein-escudos"></a>
 
@@ -468,7 +318,7 @@ University logo used on the title page of main.tex.
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `fcunam.png` | 865.3 KB | 2026-12-20 05:55 | I | University logo. |
+| `fcunam.png` | 865.3 KB | 2026-12-20 16:29 | I | University logo. |
 
 <a id="dir-overleaf-kitaev_holstein-imagenes"></a>
 
@@ -480,31 +330,31 @@ Figures included in main.tex (working notes): energies, fidelities, optimal para
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `combined_parity_energy.png` | 290.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: combined parity and energy figure. |
-| `conditional_displacement.png` | 274.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: conditional displacement &lt;b†>_↑ of the ↑ branch, exact vs variational. |
-| `Displacement_beta_sweet_spot.png` | 139.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: displacement β at the sweet spot vs λ. |
-| `espectrodeg.png` | 56.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: energy spectrum per sector coloured by photon weights. |
-| `Fidelidad_y_error_relativo_por_sector.png` | 415.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact). |
-| `Optimal_parameters_0.5.png` | 186.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
-| `Optimal_parameters_1.0.png` | 176.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
-| `Optimal_parameters_1.5.png` | 174.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
-| `Paneles_prob_correlacion_sweet_spot_t0.5.png` | 159.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
-| `Paneles_prob_correlacion_sweet_spot_t1.0.png` | 157.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
-| `Paneles_prob_correlacion_sweet_spot_t1.5.png` | 150.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
-| `Parity_Splitting.png` | 103.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: parity splitting δE = E_e − E_o map. |
-| `pesos00.png` | 51.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
-| `pesos00_primero.png` | 41.7 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
-| `pesos00_segundo.png` | 40.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
-| `Probabilidades_medida_sweet_spot_Delta0.5.png` | 93.3 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
-| `Probabilidades_medida_sweet_spot_Delta1.0.png` | 91.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
-| `Probabilidades_medida_sweet_spot_Delta1.5.png` | 86.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
-| `Superficie_Eo_lam0.5t1.5.png` | 459.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 0.5. |
-| `Superficie_Eo_lam2.35t1.5.png` | 311.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 2.35. |
-| `Superficie_Eo_lam2.4t1.5.png` | 306.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 2.4. |
-| `Superficie_Eo_lam3.0t1.5.png` | 301.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 3.0. |
-| `Wigner_Cat_$-$.png` | 176.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced). |
-| `Wigner_Centered_$-$.png` | 107.9 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced). |
-| `Wigner_odd_sector.png` | 214.0 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced) — odd sector. |
+| `combined_parity_energy.png` | 290.1 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: combined parity and energy figure. |
+| `conditional_displacement.png` | 274.2 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: conditional displacement &lt;b†>_↑ of the ↑ branch, exact vs variational. |
+| `Displacement_beta_sweet_spot.png` | 139.5 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: displacement β at the sweet spot vs λ. |
+| `espectrodeg.png` | 56.7 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: energy spectrum per sector coloured by photon weights. |
+| `Fidelidad_y_error_relativo_por_sector.png` | 415.3 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact). |
+| `Optimal_parameters_0.5.png` | 186.4 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
+| `Optimal_parameters_1.0.png` | 176.5 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
+| `Optimal_parameters_1.5.png` | 174.2 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: optimal variational parameters vs coupling. |
+| `Paneles_prob_correlacion_sweet_spot_t0.5.png` | 159.9 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
+| `Paneles_prob_correlacion_sweet_spot_t1.0.png` | 157.8 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
+| `Paneles_prob_correlacion_sweet_spot_t1.5.png` | 150.5 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: panels: cat probabilities and cross-correlation at the sweet spot. |
+| `Parity_Splitting.png` | 103.7 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: parity splitting δE = E_e − E_o map. |
+| `pesos00.png` | 51.7 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
+| `pesos00_primero.png` | 41.7 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
+| `pesos00_segundo.png` | 40.9 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: vacuum photon weight \|&lt;0,0\|ψ>\|² map. |
+| `Probabilidades_medida_sweet_spot_Delta0.5.png` | 93.3 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
+| `Probabilidades_medida_sweet_spot_Delta1.0.png` | 91.1 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
+| `Probabilidades_medida_sweet_spot_Delta1.5.png` | 86.2 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: measurement probabilities p± along the sweet spot. |
+| `Superficie_Eo_lam0.5t1.5.png` | 459.1 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 0.5. |
+| `Superficie_Eo_lam2.35t1.5.png` | 311.5 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 2.35. |
+| `Superficie_Eo_lam2.4t1.5.png` | 306.4 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 2.4. |
+| `Superficie_Eo_lam3.0t1.5.png` | 301.6 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: variational energy surface E_o(α, r) (odd sector), showing the two competing minima — λ = 3.0. |
+| `Wigner_Cat_$-$.png` | 176.9 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced). |
+| `Wigner_Centered_$-$.png` | 107.9 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced). |
+| `Wigner_odd_sector.png` | 214.0 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: wigner function (sweet spot) of the indicated state (cat, centred/uncentred, post-measurement, reduced) — odd sector. |
 
 <a id="dir-overleaf-kitaev_holstein-variational_p_ap"></a>
 
@@ -516,9 +366,9 @@ Figures included in main.tex (working notes): energies, fidelities, optimal para
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `conditional_displacement.png` | 201.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: conditional displacement &lt;b†>_↑ of the ↑ branch, exact vs variational. |
-| `cut_cat_params_rho1.0_cv1.0_PAPS.png` | 131.1 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: cat variational parameters (η/2, −r, κ) vs Λ — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS.png` | 304.6 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `conditional_displacement.png` | 201.5 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: conditional displacement &lt;b†>_↑ of the ↑ branch, exact vs variational. |
+| `cut_cat_params_rho1.0_cv1.0_PAPS.png` | 131.1 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: cat variational parameters (η/2, −r, κ) vs Λ — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS.png` | 304.6 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
 
 <a id="dir-overleaf-kitaev_holstein-variational_trisqueezing"></a>
 
@@ -530,70 +380,80 @@ Trisqueezing-ansatz figures included in main.tex (fidelity with/without τ, cat 
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `Fidelidad_y_error_relativo_por_sector.png` | 376.5 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact). |
-| `Fidelidad_y_error_relativo_por_sector_tau0.png` | 376.2 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact) — τ = 0 run. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.png` | 314.4 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.svg` | 79.9 KB | 2026-12-20 05:55 | U | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
-| `infid_beta_prob_neg_2x2_rho1.0_cv1.0_tau0.png` | 308.8 KB | 2026-12-20 05:55 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — τ = 0 run, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `Fidelidad_y_error_relativo_por_sector.png` | 376.5 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact). |
+| `Fidelidad_y_error_relativo_por_sector_tau0.png` | 376.2 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: ground-state fidelity and relative energy error per sector (variational vs exact) — τ = 0 run. |
+| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.png` | 314.4 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `infid_beta_prob_neg_2x2_rho1.0_cv1.0.svg` | 79.9 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
+| `infid_beta_prob_neg_2x2_rho1.0_cv1.0_tau0.png` | 308.8 KB | 2026-12-20 16:29 | I | Copy included in the LaTeX notes/drafts: 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — τ = 0 run, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0. |
 
 <a id="dir-quantumnanophotonics2027"></a>
 
 ### `QuantumNanophotonics2027/`
 
-Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word and PDF abstract, LaTeX abstract, and a clean copy of the manuscript. Abstract deadline 8 Jan 2027 (registration required first). Not tracked in git.
+Materials for the Quantum Nanophotonics 2027 conference (Benasque, 28 Mar – 2 Apr 2027): official Word template, Word abstract, LaTeX abstract and the final PDF (compiled from the LaTeX), and a clean copy of the manuscript. Abstract deadline 8 Jan 2027 (registration required first). Ignored by git (.gitignore).
 
-*5 files directly here; 15 files / 1.7 MB in the whole subtree; subfolders: `Parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_Kitaev_dimer/`, `QN2027_abstract_LaTeX/`.*
+*3 files directly here; 14 files / 1.7 MB in the whole subtree; subfolders: `Parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_Kitaev_dimer/`, `QN2027_abstract_LaTeX/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `AbstractTemplate.doc` | 24.5 KB | 2026-12-17 20:43 | U | Official QN 2027 abstract template (Word 97–2003). |
-| `QN2027_abstract_MayorgaBonilla.docx` | 225.6 KB | 2026-12-18 15:38 | U | QN 2027 abstract, Word version (v1). The improved v2 was delivered separately as QN2027_abstract_MayorgaBonilla_v2.docx and is not in this folder. |
-| `QN2027_abstract_MayorgaBonilla.pdf` | 102.0 KB | 2026-12-18 15:39 | U | PDF export of the Word abstract. |
-| `~$2027_abstract_MayorgaBonilla.docx` | 162 B | 2026-12-18 15:17 | U | Microsoft Word owner/lock file (created while the document is open). Safe to delete when Word is closed. |
-| `~$stractTemplate.doc` | 162 B | 2026-12-18 15:17 | U | Microsoft Word owner/lock file (created while the document is open). Safe to delete when Word is closed. |
+| `AbstractTemplate.doc` | 24.5 KB | 2026-12-17 20:43 | I | Official QN 2027 abstract template (Word 97–2003). |
+| `QN2027_abstract_MayorgaBonilla.docx` | 225.6 KB | 2026-12-18 15:38 | I | QN 2027 abstract, Word version (v1); last sentence of paragraph 4 identical to the LaTeX version (rest not compared). The v2 was delivered separately as QN2027_abstract_MayorgaBonilla_v2.docx and is not in this folder. |
+| `QN2027_abstract_MayorgaBonilla.pdf` | 102.0 KB | 2026-12-20 11:37 | I | Final abstract PDF, compiled from QN2027_abstract_LaTeX/abstract_QN2027.tex on 2026-12-20 (XeLaTeX, Arial embedded, one US Letter page). |
 
 <a id="dir-quantumnanophotonics2027-parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_kitaev_dimer"></a>
 
 ### `QuantumNanophotonics2027/Parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_Kitaev_dimer/`
 
-Clean copy of the manuscript (no red highlighting), last modified 2026-12-19: main.tex (RevTeX 4.2, PRB), PaperReferences.bib, Figures/. Identical in content to Overleaf/*/paper_3rdver.tex except that the \textcolor{red}{…} wrappers are removed and figures are read from Figures/ instead of Paper_figures/.
+Clean copy of the manuscript (no red highlighting), last modified 2026-12-20: main.tex (RevTeX 4.2, PRB), PaperReferences.bib, Figures/. Identical in content to Overleaf/Dimero_Kitaev_Cavidades_paper/paper_3rdver.tex except that the \textcolor{red}{…} wrappers are removed and figures are read from Figures/ instead of Paper_figures/.
 
-*2 files directly here; 8 files / 1.3 MB in the whole subtree; subfolders: `Figures/`.*
+*3 files directly here; 9 files / 1.3 MB in the whole subtree; subfolders: `Figures/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `main.tex` | 68.0 KB | 2026-12-18 19:40 | U | Clean manuscript (red highlighting removed), the most up-to-date clean version (2026-12-19). Pending items: empty acknowledgments; App. C sentence with D_{a1}(±λ1/2)D_{a2}(±λ2/2); Fig. 4 caption colours (red/blue). |
-| `PaperReferences.bib` | 94.2 KB | 2026-12-18 19:40 | U | Bibliography of the manuscript (identical to the Overleaf copy). |
+| `abstract_QN2027.tex` | 5.5 KB | 2026-12-20 16:30 | I | Stale copy of QN2027_abstract_LaTeX/abstract_QN2027.tex from before the 2026-12-20 edit (P4 still says 'analytically'). Candidate for deletion. |
+| `main.tex` | 68.1 KB | 2026-12-20 16:30 | I | Clean manuscript (red highlighting removed), the most up-to-date clean version. App. C displacement sentence corrected on 2026-12-20 (D_{a_i}(λ_i(1/2 − n_i)), signs following each site's occupation). |
+| `PaperReferences.bib` | 94.2 KB | 2026-12-20 16:30 | I | Bibliography of the manuscript (identical to the Overleaf copy). |
 
 <a id="dir-quantumnanophotonics2027-parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_kitaev_dimer-figures"></a>
 
 ### `QuantumNanophotonics2027/Parity_selected_collective_cavity_modes_and_two_mode_cat_states_in_a_Kitaev_dimer/Figures/`
 
-Final manuscript figures fig1–fig6 (PDF), identical to Overleaf/*/Paper_figures/.
+Final manuscript figures fig1–fig6 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/.
 
 *6 files directly here; 6 files / 1.1 MB in the whole subtree.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-18 19:40 | I | Paper Fig. 1 (PDF), identical to Overleaf/*/Paper_figures/. |
-| `fig2_parity_maps.pdf` | 149.9 KB | 2026-12-18 19:40 | I | Paper Fig. 2 (PDF), identical to Overleaf/*/Paper_figures/. |
-| `fig3_fano_X1X2.pdf` | 178.6 KB | 2026-12-18 19:40 | I | Paper Fig. 3 (PDF), identical to Overleaf/*/Paper_figures/. |
-| `fig4_wigner_cats.pdf` | 178.0 KB | 2026-12-18 19:40 | I | Paper Fig. 4 (PDF), identical to Overleaf/*/Paper_figures/. |
-| `fig5_information_resources.pdf` | 267.9 KB | 2026-12-18 19:40 | I | Paper Fig. 5 (PDF), identical to Overleaf/*/Paper_figures/. |
-| `fig6_appendixC.pdf` | 332.2 KB | 2026-12-18 19:40 | I | Paper Fig. 6 (PDF), identical to Overleaf/*/Paper_figures/. |
+| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-20 16:30 | I | Paper Fig. 1 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/. |
+| `fig2_parity_maps.pdf` | 149.9 KB | 2026-12-20 16:30 | I | Paper Fig. 2 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/. |
+| `fig3_fano_X1X2.pdf` | 178.6 KB | 2026-12-20 16:30 | I | Paper Fig. 3 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/. |
+| `fig4_wigner_cats.pdf` | 178.0 KB | 2026-12-20 16:30 | I | Paper Fig. 4 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/. |
+| `fig5_information_resources.pdf` | 267.9 KB | 2026-12-20 16:30 | I | Paper Fig. 5 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/. |
+| `fig6_appendixC.pdf` | 332.2 KB | 2026-12-20 16:30 | I | Paper Fig. 6 (PDF), identical to Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/. |
 
 <a id="dir-quantumnanophotonics2027-qn2027_abstract_latex"></a>
 
 ### `QuantumNanophotonics2027/QN2027_abstract_LaTeX/`
 
-XeLaTeX version of the QN 2027 abstract (one page, Arial 10 pt, US Letter, 0.8 in margins) with the Fig. 1 sketch.
+XeLaTeX version of the QN 2027 abstract (one page, Arial 10 pt, US Letter, 0.8 in margins), source of the final PDF; the Fig. 1 sketch is in Figures/.
 
-*2 files directly here; 2 files / 43.6 KB in the whole subtree.*
+*1 files directly here; 2 files / 43.6 KB in the whole subtree; subfolders: `Figures/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-18 15:10 | U | Fig. 1 sketch used by the LaTeX abstract (same as the paper Fig. 1). |
-| `QN2027_abstract_MayorgaBonilla.tex` | 5.5 KB | 2026-12-18 15:35 | U | QN 2027 abstract in LaTeX (XeLaTeX, fontspec Arial). Differs from the Word version in the last sentence of paragraph 4 (polaron–antipolaron ansatz describes weak and strong coupling analytically, deviations confined to intermediate coupling). |
+| `abstract_QN2027.tex` | 5.5 KB | 2026-12-20 11:35 | I | QN 2027 abstract in LaTeX (XeLaTeX, fontspec Arial with Liberation Sans fallback); source of the final PDF. Last sentence of paragraph 4 synced with the Word version on 2026-12-20 ('analytically' removed). |
+
+<a id="dir-quantumnanophotonics2027-qn2027_abstract_latex-figures"></a>
+
+### `QuantumNanophotonics2027/QN2027_abstract_LaTeX/Figures/`
+
+Figure used by the LaTeX abstract.
+
+*1 files directly here; 1 files / 38.1 KB in the whole subtree.*
+
+| File | Size | Modified | Git | Description |
+|---|---:|---|:-:|---|
+| `fig1_systemsketch.pdf` | 38.1 KB | 2026-12-18 15:10 | I | Fig. 1 sketch used by the LaTeX abstract (same as the paper Fig. 1). |
 
 <a id="dir-resultados"></a>
 
@@ -3312,7 +3172,7 @@ Spectral-density heatmaps vs t (t = 0, 0.5, 1, 1.5, 2, 3) and a Green-function h
 
 ### `spectraldensity copy/`
 
-Duplicate of spectraldensity/ (same six spectraldensity_t_*.png, without green_single_heatmap.png). Candidate for deletion.
+Older renders (2026-04-26 01:40) of the six spectraldensity_t_*.png in spectraldensity/ (06:08); not byte-identical, and without green_single_heatmap.png. Candidate for deletion (Juan decides).
 
 *6 files directly here; 6 files / 1.8 MB in the whole subtree.*
 
@@ -3353,7 +3213,7 @@ Drafts of the Fig. 1 system sketch (SVG variants: 3D, mirrors, microwave, pillbo
 
 CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Computation scripts (run on the keldysh cluster) write .txt data into Figures/&lt;topic>/data/; plot_* scripts (run on the PC) read them and write figures. Sub-studies: delta_omega/ (detuned cavities) and variational_tests/ (optimizer test battery).
 
-*32 files directly here; 8611 files / 318.6 MB in the whole subtree; subfolders: `Figures/`, `_tmp_test/`, `delta_omega/`, `variational_tests/`.*
+*32 files directly here; 8494 files / 287.6 MB in the whole subtree; subfolders: `Figures/`, `delta_omega/`, `variational_tests/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
@@ -3366,7 +3226,7 @@ CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Comput
 | `information_resources_heatmap.py` | 8.9 KB | 2026-10-28 16:22 | T | DATA for Fig. 5(a–c): (P+AP)S two-mode cat information-resource maps on a 300 × 300 (Λ, θ) grid (E_N, S, δ1, δ2, norms, paps_params) per sign and J → Figures/cat/data/cat_state_information_resources_PAPS_*/cv*/. |
 | `marginal_negativities.py` | 18.8 KB | 2026-10-28 16:22 | T | DATA: exact θ cuts of δ1, δ2, E_N, S, rank at fixed Λ (2√2, 3√2) per sign and J (site-basis sweet-spot diagonalization, fast Wigner) → Figures/cat/data/marginal_negativity_vs_theta_exact_*.txt (exact circles of Fig. 5(d)). |
 | `marginal_negativities_variational.py` | 7.8 KB | 2026-10-28 16:22 | T | DATA: the same θ cuts for the (P+AP)S cat → Figures/cat/data/marginal_negativity_vs_theta_PAPS_*.txt (lines of Fig. 5(d)). |
-| `migrar_cv1.py` | 3.2 KB | 2026-10-28 16:22 | T | One-off migration script (2026-10-28): renamed data to include _cv1.0 and moved loose Figures/cat images to _old_flat/. Already applied; kept for the record. |
+| `migrar_cv1.py` | 3.2 KB | 2026-10-28 16:22 | T | One-off migration script (2026-10-28): renamed data to include _cv1.0 and moved loose Figures/cat images to _old_flat/ (deleted 2026-12-20). Already applied; kept for the record. |
 | `parity_maps_eps_1x3.py` | 6.7 KB | 2026-11-09 21:18 | T | Parity maps δE(λ, Δ) for ε = 0, 0.5 t, t (isotropic), 250 × 250, data + figure → Figures/parity/. |
 | `plot_cov_theta_delta.py` | 5.2 KB | 2026-11-22 16:14 | T | FIGURES: Cov(X1, X2) maps → Figures/fig_X1X2/CovX1X2/. |
 | `plot_dE_theta_delta.py` | 4.4 KB | 2026-11-22 16:14 | T | FIGURES: tanh(δE/t) maps in (θ, Δ/t) → Figures/fig_X1X2/dE/. |
@@ -3396,7 +3256,7 @@ CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Comput
 
 Output tree of the production scripts. Each topic folder holds figures and a data/ subfolder with the .txt data (data and figures are not in git).
 
-*0 files directly here; 905 files / 267.7 MB in the whole subtree; subfolders: `anstaz/`, `appendixC/`, `cat/`, `conditional/`, `fig_X1X2/`, `fig_fano/`, `paper_fig2/`, `paper_fig3/`, `paper_fig4/`, `parity/`.*
+*0 files directly here; 790 files / 237.2 MB in the whole subtree; subfolders: `anstaz/`, `appendixC/`, `cat/`, `conditional/`, `fig_X1X2/`, `fig_fano/`, `paper_fig2/`, `paper_fig3/`, `paper_fig4/`, `parity/`.*
 
 <a id="dir-variational_p_ap-figures-anstaz"></a>
 
@@ -3486,205 +3346,7 @@ fig_appendixC.py output: sweep_delta{δ_α}_cv{J}.txt = off-resonance sweeps (δ
 
 Cat-state results with (P+AP)S, organized by topic (layout created by migrar_cv1.py on 2026-10-28).
 
-*0 files directly here; 561 files / 202.2 MB in the whole subtree; subfolders: `_old_flat/`, `cat_params/`, `checks/`, `data/`, `fidelity/`, `info_resources/`, `negativity/`, `wigner/`.*
-
-<a id="dir-variational_p_ap-figures-cat-_old_flat"></a>
-
-### `variational_P_AP/Figures/cat/_old_flat/`
-
-Archive of the old flat Figures/cat/ layout, moved here by migrar_cv1.py. Superseded; candidate for deletion.
-
-*115 files directly here; 115 files / 30.5 MB in the whole subtree.*
-
-```text
-cat_infid_1D_rho1.0_PAPS.png  ·  134.8 KB  ·  2026-10-28 15:58  ·  I
-cat_infid_1D_twin_rho1.0_PAPS.png  ·  228.2 KB  ·  2026-10-28 15:58  ·  I
-cut_cat_params_rho1.0_cv0.5_PAPS.png  ·  73.1 KB  ·  2026-10-28 15:58  ·  I
-cut_cat_params_rho1.0_cv1.0_PAPS.png  ·  71.4 KB  ·  2026-10-28 15:58  ·  I
-cut_cat_params_rho1.0_cv1.5_PAPS.png  ·  73.0 KB  ·  2026-10-28 15:58  ·  I
-cut_entanglement_theta_pi4_var_nL300_nth300_PAPS_sign+1.jpg  ·  86.4 KB  ·  2026-10-28 09:32  ·  I
-cut_entanglement_theta_pi4_var_nL300_nth300_PAPS_sign+1.svg  ·  25.2 KB  ·  2026-10-28 09:32  ·  I
-cut_entanglement_theta_pi4_var_nL300_nth300_PAPS_sign-1.jpg  ·  87.3 KB  ·  2026-10-28 09:33  ·  I
-cut_entanglement_theta_pi4_var_nL300_nth300_PAPS_sign-1.svg  ·  26.2 KB  ·  2026-10-28 09:33  ·  I
-cut_marginal_theta_pi_var_nL300_nth300_PAPS_sign+1.jpg  ·  65.6 KB  ·  2026-10-28 09:32  ·  I
-cut_marginal_theta_pi_var_nL300_nth300_PAPS_sign+1.svg  ·  16.7 KB  ·  2026-10-28 09:32  ·  I
-cut_marginal_theta_pi_var_nL300_nth300_PAPS_sign-1.jpg  ·  63.6 KB  ·  2026-10-28 09:33  ·  I
-cut_marginal_theta_pi_var_nL300_nth300_PAPS_sign-1.svg  ·  16.2 KB  ·  2026-10-28 09:33  ·  I
-cut_theta_marginal_entanglement_PAPS_sign+1.jpg  ·  544.8 KB  ·  2026-10-28 15:45  ·  I
-cut_theta_marginal_entanglement_PAPS_sign+1.svg  ·  148.9 KB  ·  2026-10-28 15:45  ·  I
-cut_theta_marginal_entanglement_PAPS_sign-1.jpg  ·  552.0 KB  ·  2026-10-28 15:46  ·  I
-cut_theta_marginal_entanglement_PAPS_sign-1.svg  ·  149.6 KB  ·  2026-10-28 15:46  ·  I
-diag_norm_check_PAPS.png  ·  164.7 KB  ·  2026-10-28 15:58  ·  I
-diag_norm_check_variational_PAPS.png  ·  129.9 KB  ·  2026-10-28 15:58  ·  I
-EN_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign+1.jpg  ·  114.0 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign+1.svg  ·  107.5 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign-1.jpg  ·  114.2 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign-1.svg  ·  106.3 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign+1.jpg  ·  109.1 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign+1.svg  ·  107.8 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign-1.jpg  ·  109.1 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign-1.svg  ·  107.8 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign+1.jpg  ·  106.3 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign+1.svg  ·  107.8 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign-1.jpg  ·  106.4 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign-1.svg  ·  107.8 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign+1.jpg  ·  109.7 KB  ·  2026-10-28 12:00  ·  I
-EN_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign+1.svg  ·  108.4 KB  ·  2026-10-28 12:00  ·  I
-EN_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign-1.jpg  ·  113.0 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign-1.svg  ·  107.3 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign+1.jpg  ·  106.8 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign+1.svg  ·  108.7 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign-1.jpg  ·  105.7 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign-1.svg  ·  108.7 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign+1.jpg  ·  104.7 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign+1.svg  ·  108.6 KB  ·  2026-10-28 12:01  ·  I
-EN_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign-1.jpg  ·  105.1 KB  ·  2026-10-28 12:02  ·  I
-EN_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign-1.svg  ·  108.6 KB  ·  2026-10-28 12:02  ·  I
-heatmap_log_negativity_var_nL300_nth300_PAPS_sign+1.jpg  ·  141.4 KB  ·  2026-10-28 09:31  ·  I
-heatmap_log_negativity_var_nL300_nth300_PAPS_sign+1.svg  ·  132.5 KB  ·  2026-10-28 09:31  ·  I
-heatmap_log_negativity_var_nL300_nth300_PAPS_sign-1.jpg  ·  156.3 KB  ·  2026-10-28 09:32  ·  I
-heatmap_log_negativity_var_nL300_nth300_PAPS_sign-1.svg  ·  99.9 KB  ·  2026-10-28 09:32  ·  I
-heatmap_marginal_negativity_var_nL300_nth300_PAPS_sign+1.jpg  ·  203.6 KB  ·  2026-10-28 09:31  ·  I
-heatmap_marginal_negativity_var_nL300_nth300_PAPS_sign+1.svg  ·  143.8 KB  ·  2026-10-28 09:31  ·  I
-heatmap_marginal_negativity_var_nL300_nth300_PAPS_sign-1.jpg  ·  231.4 KB  ·  2026-10-28 09:32  ·  I
-heatmap_marginal_negativity_var_nL300_nth300_PAPS_sign-1.svg  ·  131.1 KB  ·  2026-10-28 09:32  ·  I
-heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign+1.jpg  ·  440.8 KB  ·  2026-10-28 11:59  ·  I
-heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign+1.svg  ·  762.8 KB  ·  2026-10-28 11:59  ·  I
-heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign-1.jpg  ·  512.5 KB  ·  2026-10-28 12:00  ·  I
-heatmap_S_delta_compare_nLex200_nLvar300_PAPS_sign-1.svg  ·  592.7 KB  ·  2026-10-28 12:00  ·  I
-heatmap_vn_entropy_var_nL300_nth300_PAPS_sign+1.jpg  ·  136.3 KB  ·  2026-10-28 09:31  ·  I
-heatmap_vn_entropy_var_nL300_nth300_PAPS_sign+1.svg  ·  128.2 KB  ·  2026-10-28 09:31  ·  I
-heatmap_vn_entropy_var_nL300_nth300_PAPS_sign-1.jpg  ·  162.7 KB  ·  2026-10-28 09:33  ·  I
-heatmap_vn_entropy_var_nL300_nth300_PAPS_sign-1.svg  ·  104.3 KB  ·  2026-10-28 09:33  ·  I
-heatmap_wigner_norm_var_nL300_nth300_PAPS_sign+1.jpg  ·  253.1 KB  ·  2026-10-28 09:31  ·  I
-heatmap_wigner_norm_var_nL300_nth300_PAPS_sign+1.svg  ·  141.3 KB  ·  2026-10-28 09:31  ·  I
-heatmap_wigner_norm_var_nL300_nth300_PAPS_sign-1.jpg  ·  202.3 KB  ·  2026-10-28 09:33  ·  I
-heatmap_wigner_norm_var_nL300_nth300_PAPS_sign-1.svg  ·  166.5 KB  ·  2026-10-28 09:33  ·  I
-infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS.png  ·  311.1 KB  ·  2026-10-28 15:58  ·  I
-infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS.svg  ·  84.1 KB  ·  2026-10-28 15:58  ·  I
-infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS_CHECKFORMULA.png  ·  345.1 KB  ·  2026-10-28 15:58  ·  I
-infid_beta_prob_neg_2x2_rho1.0_cv1.0_PAPS_CHECKFORMULA.svg  ·  100.0 KB  ·  2026-10-28 15:58  ·  I
-infid_neg_1x2_rho1.0_cv1.0_PAPS.png  ·  213.7 KB  ·  2026-10-28 15:58  ·  I
-infid_neg_1x2_rho1.0_cv1.0_PAPS.svg  ·  73.3 KB  ·  2026-10-28 15:58  ·  I
-negativity_exact_vs_variational_PAPS.png  ·  67.4 KB  ·  2026-10-28 15:58  ·  I
-negativity_variational_vs_Lambda_PAPS.png  ·  51.9 KB  ·  2026-10-28 15:58  ·  I
-negativity_vs_Lambda_PAPS.png  ·  55.9 KB  ·  2026-10-28 15:58  ·  I
-overlap_cat_rho1.0_cv0.5_PAPS.png  ·  85.4 KB  ·  2026-10-28 15:58  ·  I
-overlap_cat_rho1.0_cv1.0_PAPS.png  ·  87.7 KB  ·  2026-10-28 15:58  ·  I
-overlap_cat_rho1.0_cv1.5_PAPS.png  ·  89.7 KB  ·  2026-10-28 15:58  ·  I
-prob_cat_rho1.0_cv0.5_PAPS.png  ·  88.2 KB  ·  2026-10-28 15:58  ·  I
-prob_cat_rho1.0_cv0.5_PAPS_CHECKFORMULA.png  ·  97.3 KB  ·  2026-10-28 15:58  ·  I
-prob_cat_rho1.0_cv1.0_PAPS.png  ·  88.9 KB  ·  2026-10-28 15:58  ·  I
-prob_cat_rho1.0_cv1.0_PAPS_CHECKFORMULA.png  ·  98.0 KB  ·  2026-10-28 15:58  ·  I
-prob_cat_rho1.0_cv1.5_PAPS.png  ·  91.1 KB  ·  2026-10-28 15:58  ·  I
-prob_cat_rho1.0_cv1.5_PAPS_CHECKFORMULA.png  ·  99.9 KB  ·  2026-10-28 15:58  ·  I
-S_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign+1.jpg  ·  107.6 KB  ·  2026-10-28 12:01  ·  I
-S_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign+1.svg  ·  105.5 KB  ·  2026-10-28 12:01  ·  I
-S_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign-1.jpg  ·  111.1 KB  ·  2026-10-28 12:03  ·  I
-S_vs_delta1_Lam2.828_nLex200_nLvar300_PAPS_sign-1.svg  ·  105.0 KB  ·  2026-10-28 12:03  ·  I
-S_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign+1.jpg  ·  108.9 KB  ·  2026-10-28 12:02  ·  I
-S_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign+1.svg  ·  106.6 KB  ·  2026-10-28 12:02  ·  I
-S_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign-1.jpg  ·  108.8 KB  ·  2026-10-28 12:03  ·  I
-S_vs_delta1_Lam4.243_nLex200_nLvar300_PAPS_sign-1.svg  ·  106.5 KB  ·  2026-10-28 12:03  ·  I
-S_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign+1.jpg  ·  106.9 KB  ·  2026-10-28 12:02  ·  I
-S_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign+1.svg  ·  106.5 KB  ·  2026-10-28 12:02  ·  I
-S_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign-1.jpg  ·  107.0 KB  ·  2026-10-28 12:03  ·  I
-S_vs_delta1_Lam5.657_nLex200_nLvar300_PAPS_sign-1.svg  ·  106.5 KB  ·  2026-10-28 12:03  ·  I
-S_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign+1.jpg  ·  105.2 KB  ·  2026-10-28 12:01  ·  I
-S_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign+1.svg  ·  106.3 KB  ·  2026-10-28 12:01  ·  I
-S_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign-1.jpg  ·  111.3 KB  ·  2026-10-28 12:02  ·  I
-S_vs_deltasum_Lam2.828_nLex200_nLvar300_PAPS_sign-1.svg  ·  106.0 KB  ·  2026-10-28 12:02  ·  I
-S_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign+1.jpg  ·  105.0 KB  ·  2026-10-28 12:01  ·  I
-S_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign+1.svg  ·  107.5 KB  ·  2026-10-28 12:01  ·  I
-S_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign-1.jpg  ·  104.5 KB  ·  2026-10-28 12:03  ·  I
-S_vs_deltasum_Lam4.243_nLex200_nLvar300_PAPS_sign-1.svg  ·  107.5 KB  ·  2026-10-28 12:03  ·  I
-S_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign+1.jpg  ·  104.5 KB  ·  2026-10-28 12:01  ·  I
-S_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign+1.svg  ·  107.3 KB  ·  2026-10-28 12:01  ·  I
-S_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign-1.jpg  ·  104.7 KB  ·  2026-10-28 12:03  ·  I
-S_vs_deltasum_Lam5.657_nLex200_nLvar300_PAPS_sign-1.svg  ·  107.3 KB  ·  2026-10-28 12:03  ·  I
-theta_tilde_rho1.0_cv0.5_PAPS.png  ·  68.8 KB  ·  2026-10-28 15:58  ·  I
-theta_tilde_rho1.0_cv0.5_PAPS_CHECKFORMULA.png  ·  79.5 KB  ·  2026-10-28 15:58  ·  I
-theta_tilde_rho1.0_cv1.0_PAPS.png  ·  70.4 KB  ·  2026-10-28 15:58  ·  I
-theta_tilde_rho1.0_cv1.0_PAPS_CHECKFORMULA.png  ·  80.8 KB  ·  2026-10-28 15:58  ·  I
-theta_tilde_rho1.0_cv1.5_PAPS.png  ·  72.5 KB  ·  2026-10-28 15:58  ·  I
-theta_tilde_rho1.0_cv1.5_PAPS_CHECKFORMULA.png  ·  81.5 KB  ·  2026-10-28 15:58  ·  I
-wigner_cat_exact_vs_var_lam2.0_PAPS.png  ·  200.6 KB  ·  2026-10-28 15:58  ·  I
-wigner_cat_exact_vs_var_lam3.0_PAPS.png  ·  198.2 KB  ·  2026-10-28 15:58  ·  I
-wigner_joint_even_minus_Lam4.243_PAPS.png  ·  159.7 KB  ·  2026-10-28 15:58  ·  I
-wigner_joint_even_minus_Lam4.243_PAPS.svg  ·  15.1 MB  ·  2026-10-28 15:59  ·  I
-```
-
-Recurring file meanings in this folder:
-
-- (4 files) Cut (legacy anisotropic notebook) — (P+AP)S, branch sign +1, grid 300 × 300.
-- (4 files) Cut (legacy anisotropic notebook) — (P+AP)S, branch sign -1, grid 300 × 300.
-- (2 files) Cut (legacy anisotropic notebook) — (P+AP)S, branch sign +1.
-- (2 files) Cut (legacy anisotropic notebook) — (P+AP)S, branch sign -1.
-- (2 files) Relation E_N vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Relation E_N vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Heatmap of E_N in (θ, Λ) — (P+AP)S, branch sign +1, grid 300 × 300.
-- (2 files) Heatmap of E_N in (θ, Λ) — (P+AP)S, branch sign -1, grid 300 × 300.
-- (2 files) Heatmaps of 𝒱_1, 𝒱_2 in (θ, Λ) — (P+AP)S, branch sign +1, grid 300 × 300.
-- (2 files) Heatmaps of 𝒱_1, 𝒱_2 in (θ, Λ) — (P+AP)S, branch sign -1, grid 300 × 300.
-- (2 files) Heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — (P+AP)S, branch sign +1, exact grid 200, variational grid 300.
-- (2 files) Heatmaps of S, 𝒱_1, 𝒱_2: exact vs variational — (P+AP)S, branch sign -1, exact grid 200, variational grid 300.
-- (2 files) Heatmap of S(ρ1) in (θ, Λ) — (P+AP)S, branch sign +1, grid 300 × 300.
-- (2 files) Heatmap of S(ρ1) in (θ, Λ) — (P+AP)S, branch sign -1, grid 300 × 300.
-- (2 files) Heatmap of ∫W_i (normalization check) — (P+AP)S, branch sign +1, grid 300 × 300.
-- (2 files) Heatmap of ∫W_i (normalization check) — (P+AP)S, branch sign -1, grid 300 × 300.
-- (2 files) 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (2 files) 2×2 cat summary: (a) infidelity, (b) β̃, (c) probabilities p±, (d) Wigner negativity 𝒱_W — (P+AP)S, closed-form check version, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (2 files) 1×2 cat summary: infidelity and 𝒱_W — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (2 files) Relation S vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 2.828, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 4.243, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign +1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Relation S vs 𝒱_1 + 𝒱_2 at fixed Λ, coloured by |sin 2θ| — (P+AP)S, branch sign -1, Λ = 5.657, exact grid 200, variational grid 300.
-- (2 files) Two-mode joint Wigner cuts (Re–Re and Im–Im planes) of the even-sector cat, branch − — (P+AP)S, Λ = 4.243.
-- (1 files) Cat infidelity 1 − F vs Λ — (P+AP)S, ρ = λ2/λ1 = 1.0.
-- (1 files) Cat infidelity 1 − F vs Λ (twin grid, both branches) — (P+AP)S, ρ = λ2/λ1 = 1.0.
-- (1 files) Cat variational parameters (η/2, −r, κ) vs Λ — (P+AP)S, J/ω0 = 0.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Cat variational parameters (η/2, −r, κ) vs Λ — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (1 files) Cat variational parameters (η/2, −r, κ) vs Λ — (P+AP)S, J/ω0 = 1.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Diagnostic: ∫W of the exact cats vs Λ — (P+AP)S.
-- (1 files) Diagnostic: ∫W of the variational cats vs Λ — (P+AP)S.
-- (1 files) 𝒱_W vs Λ, exact vs variational — (P+AP)S.
-- (1 files) 𝒱_W vs Λ, variational — (P+AP)S.
-- (1 files) 𝒱_W vs Λ, exact — (P+AP)S.
-- (1 files) Overlap o = &lt;φ↑|D(Λ)|φ↓>, exact vs variational — (P+AP)S, J/ω0 = 0.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Overlap o = &lt;φ↑|D(Λ)|φ↓>, exact vs variational — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (1 files) Overlap o = &lt;φ↑|D(Λ)|φ↓>, exact vs variational — (P+AP)S, J/ω0 = 1.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Measurement probabilities p± = (1 ± o)/2 — (P+AP)S, J/ω0 = 0.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Measurement probabilities p± = (1 ± o)/2 — (P+AP)S, closed-form check version, J/ω0 = 0.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Measurement probabilities p± = (1 ± o)/2 — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (1 files) Measurement probabilities p± = (1 ± o)/2 — (P+AP)S, closed-form check version, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (1 files) Measurement probabilities p± = (1 ± o)/2 — (P+AP)S, J/ω0 = 1.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Measurement probabilities p± = (1 ± o)/2 — (P+AP)S, closed-form check version, J/ω0 = 1.5, ρ = λ2/λ1 = 1.0.
-- (1 files) θ̃ (angle derived from the branch overlap), exact vs variational — (P+AP)S, J/ω0 = 0.5, ρ = λ2/λ1 = 1.0.
-- (1 files) θ̃ (angle derived from the branch overlap), exact vs variational — (P+AP)S, closed-form check version, J/ω0 = 0.5, ρ = λ2/λ1 = 1.0.
-- (1 files) θ̃ (angle derived from the branch overlap), exact vs variational — (P+AP)S, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (1 files) θ̃ (angle derived from the branch overlap), exact vs variational — (P+AP)S, closed-form check version, J/ω0 = 1.0, ρ = λ2/λ1 = 1.0.
-- (1 files) θ̃ (angle derived from the branch overlap), exact vs variational — (P+AP)S, J/ω0 = 1.5, ρ = λ2/λ1 = 1.0.
-- (1 files) θ̃ (angle derived from the branch overlap), exact vs variational — (P+AP)S, closed-form check version, J/ω0 = 1.5, ρ = λ2/λ1 = 1.0.
-- (1 files) Single-mode cat Wigner functions, exact vs variational (map + cuts) — (P+AP)S, λ = 2.0.
-- (1 files) Single-mode cat Wigner functions, exact vs variational (map + cuts) — (P+AP)S, λ = 3.0.
+*0 files directly here; 446 files / 171.6 MB in the whole subtree; subfolders: `cat_params/`, `checks/`, `data/`, `fidelity/`, `info_resources/`, `negativity/`, `wigner/`.*
 
 <a id="dir-variational_p_ap-figures-cat-cat_params"></a>
 
@@ -4920,19 +4582,6 @@ parity_dE_iso_eps{ε}_t1.0_nL250_nD250_PAPS.txt: δE maps (rows = Δ, columns = 
 | `parity_dE_iso_eps0.0_t1.0_nL250_nD250_PAPS.txt` | 1.1 MB | 2026-11-10 10:46 | I | δE(λ, Δ) map for ε = 0.0. |
 | `parity_dE_iso_eps0.5_t1.0_nL250_nD250_PAPS.txt` | 1.0 MB | 2026-11-10 10:46 | I | δE(λ, Δ) map for ε = 0.5. |
 | `parity_dE_iso_eps1.0_t1.0_nL250_nD250_PAPS.txt` | 1.1 MB | 2026-11-10 10:46 | I | δE(λ, Δ) map for ε = 1.0. |
-
-<a id="dir-variational_p_ap-_tmp_test"></a>
-
-### `variational_P_AP/_tmp_test/`
-
-Temporary test images (colorbar layout tests). Candidate for deletion.
-
-*2 files directly here; 2 files / 477.9 KB in the whole subtree.*
-
-| File | Size | Modified | Git | Description |
-|---|---:|---|:-:|---|
-| `test.png` | 186.3 KB | 2026-11-21 22:00 | I | Temporary test image. |
-| `test_cbtop.png` | 291.6 KB | 2026-11-22 18:26 | I | Temporary test image. |
 
 <a id="dir-variational_p_ap-delta_omega"></a>
 
@@ -13676,4 +13325,3 @@ Legacy displaced–squeezed (D·S) ground-state variational sweep on a 300 × 30
 | `r2_odd_1.5_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300.txt` | 1.4 MB | 2026-07-09 05:50 | I | Optimal parameter r2, odd sector. |
 | `relative_error_even_1.5_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300.txt` | 1.3 MB | 2026-07-09 05:50 | I | Relative energy error, even sector. |
 | `relative_error_odd_1.5_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300.txt` | 1.3 MB | 2026-07-09 05:50 | I | Relative energy error, odd sector. |
-

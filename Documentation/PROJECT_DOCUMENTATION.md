@@ -2,7 +2,7 @@
 
 **Project:** two-site (minimal) Kitaev chain with one photonic cavity per site — parity-selected collective cavity modes, optical parity signatures, and measurement-generated two-mode cat states.
 **Repository / folder:** `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein` (git, remote `https://github.com/JJMayorgaB/KitaevHolstein.git`, branch `main`).
-**Documentation written:** 2026-12-20. Folder snapshot: 10 846 files, 228 folders, ≈2.5 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
+**Documentation written:** 2026-12-20. Folder snapshot (updated after the clean-up): 10 647 files, 221 folders, ≈2.45 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
 **Companion file:** `FILE_INVENTORY.md` (same folder) lists every file with size, date, git status and a description. This document explains the project; the inventory documents each file.
 
 ---
@@ -54,7 +54,7 @@ How to keep it useful:
 | Manuscript title | *Parity-selected collective cavity modes and two-mode cat states in a Kitaev dimer* |
 | Authors | Juan J. Mayorga-Bonilla (first author), Ferney J. Rodríguez, Luis Quiroga, Carlos Tejedor |
 | Affiliations | Juan: Universidad Nacional de Colombia (110911 Bogotá). F. J. Rodríguez and L. Quiroga: Universidad de los Andes (Bogotá). C. Tejedor: Universidad Autónoma de Madrid |
-| Target journal | Physical Review B (RevTeX 4.2, `aps,prb,reprint`); a letter-format version (`letter.tex`) is being prepared |
+| Target journal | Physical Review B (RevTeX 4.2, `aps,prb,reprint`) |
 | Status (2026-12-20) | Manuscript complete (6 figures, 5 appendices); referee-style revision applied (red text in `paper_3rdver.tex`, clean in `QuantumNanophotonics2027/<paper>/main.tex`); not yet on arXiv |
 | Main methods | Exact Lang–Firsov transformation, exact parity-block reduction to displaced quantum-Rabi models, polaron + antipolaron squeezed variational ansatz **(P+AP)S**, exact diagonalization benchmarks, Wigner functions, entanglement measures |
 | Languages / tools | Python (NumPy, SciPy, Matplotlib, joblib, QuTiP, JAX), Jupyter, LaTeX (RevTeX, XeLaTeX), git, a 128-core cluster (keldysh) |
@@ -306,7 +306,6 @@ KitaevHolstein/
 │   ├── Figures/<topic>/[data/]  outputs (not in git)
 │   ├── delta_omega/             detuned-cavity study (§11)
 │   ├── variational_tests/       optimizer test battery (§10.1)
-│   └── _tmp_test/               scratch images
 ├── QuantumNanophotonics2027/    QN 2027 abstract + clean manuscript copy (§13, §14)
 ├── Overleaf/                    paper versions (Dimero_Kitaev_Cavidades_paper/) and Spanish notes (Kitaev_Holstein/) (§13)
 ├── Documentation/               this file + FILE_INVENTORY.md
@@ -323,11 +322,11 @@ KitaevHolstein/
 
 ### 5.3 Git state (2026-12-20)
 
-- 102 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored) and `342b1b1` (documentation language set to English), both 2026-12-20. Branch `main` is in sync with `origin/main`.
+- 103 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English) and `6c420ad` (documentation update), all 2026-12-20. Branch `main` is in sync with `origin/main`.
 - 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
 - No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
-- Untracked, not ignored: `Overleaf/`, `QuantumNanophotonics2027/`. `Documentation/` and `system_figures/fig1_mw.pdf` are tracked; the referee reports `writing-block-legible.md` and `writting_report2.md` are ignored.
-- `.gitignore` ignores all data/figure outputs, `*.ipynb` (with the big notebooks named explicitly), `*.txt *.json *.png *.csv *.npy *.log` and `_tmp*`. `variational_P_AP/delta_omega/.gitignore` ignores `data/` and `data_test/`.
+- Untracked, not ignored: none. `Documentation/` and `system_figures/fig1_mw.pdf` are tracked; `Overleaf/`, `QuantumNanophotonics2027/` and the referee reports `writing-block-legible.md`, `writting_report2.md` are ignored.
+- `.gitignore` ignores all data/figure outputs, `*.ipynb` (with the big notebooks named explicitly), `*.txt *.json *.png *.csv *.npy *.log` and `_tmp*`, plus the referee reports, `Overleaf/` and `QuantumNanophotonics2027/` (local copies, not in the repo). `variational_P_AP/delta_omega/.gitignore` ignores `data/` and `data_test/`.
 - Notable commits:
   - `e4c65d2` primer commit (07-15)
   - `4558c78` .gitignore for outputs (08-20)
@@ -642,10 +641,8 @@ Then copy `data/maps`, `data/cuts`, `data/checks` to the PC and run `plot_delta_
 
 ### 11.4 Status
 
-- Data and figures A–E are on the PC.
-- Fig. C was reviewed (Cat_+ and Cat_−). Moving the (d)-panel legend to `center left` for Cat_+ was offered but not answered.
-- Figs. A, B, D, E are not reviewed yet. An optional $W_b$ panel and an exact θ = 0, π/2 check are unconfirmed.
-- A δω appendix for the paper has been offered, not drafted.
+- **Extra work, not included in the final paper** (decision 2026-12-20). Kept in case a referee asks about detuned cavities; §11.3 then supports a short reply or appendix.
+- Data and figures A–E are on the PC. Fig. C was reviewed (Cat_+ and Cat_−); Figs. A, B, D, E were not. Not done: optional $W_b$ panel, exact θ = 0, π/2 check, spline refinement for the marginal $\mathcal V_i$, legend position in Fig. C.
 
 ---
 
@@ -658,7 +655,6 @@ Then copy `data/maps`, `data/cuts`, `data/checks` to the PC and run `plot_delta_
 | `kitaev_holstein.ipynb` (86 MB, untracked) | 276 | Lang–Firsov ED (M = 12), λ sweeps for many parameter sets, theory vs numerics, sweet-spot robustness, δE/photon-weight maps on many planes, convergence in M, appendix maps, photonic observables, GS Wigner functions, squeezing attempts, Rosheng et al. comparison, Fano 3D | `output_dir_*`, `output_appendix_*`, `Resultados/`, `paper_figures/` |
 | `isometric_kitaev_holstein.ipynb` (tracked) | 114 | Isotropic λ1 = λ2: spectra, energy surfaces, photonic observables, cumulants, legacy D·S variational, block fidelity, sweet-spot Wigner functions, cat probabilities, ⟨X1X2⟩ | `Resultados/`, `Observables_Variacional/` |
 | `anisotropic_kitaev_holstein.ipynb` (untracked) | 153 | Anisotropic: parity maps, legacy D·S heatmaps, ⟨X1X2⟩, legacy cat ansatz, Wigner and two-mode cats, marginal negativities; cell 28 = old Fig. 2 | `Resultados_aniso/`, `paper_figures/`, `variational_params_*`, `cat_state_variational_params_*` |
-| `anisotropic_kitaev_holstein_backup.ipynb` | 152 | Older backup (differs in ~9 cells) | — |
 | `single_kitaev_holstein.ipynb` | 20 | One cavity only | `Resultados_1cav/` |
 
 ### 12.2 Root scripts (generation 2)
@@ -691,7 +687,7 @@ Described folder by folder in `FILE_INVENTORY.md`.
 | `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_2ndver.tex` | Second version |
 | `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_3rdver.tex` | **Current version**, revision changes in red |
 | `QuantumNanophotonics2027/<paper>/main.tex` | **Clean current version** (red removed), 2026-12-19 |
-| `Overleaf/Dimero_Kitaev_Cavidades_paper/letter.tex` | Letter-format adaptation (appendices to a Supplemental Material) |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/letter.tex` | Legacy letter-format draft (pre-revision: D·S ansatz, $\delta_W$ notation, old figures); abandoned, not maintained |
 | `Overleaf/Kitaev_Holstein/main.tex` | Spanish working notes (5065 lines), the derivation reference |
 | `gates.tex`, `gato.tex`, `observables.tex`, `rabi.tex`, `wigner.tex` | Topical notes in `Overleaf/Kitaev_Holstein/` (see the inventory) |
 
@@ -731,13 +727,9 @@ All were drafted in conversation and applied by Juan. They are red in `paper_3rd
    - Emulation platforms (Yoshihara 2017, Lv 2018, Langford 2017; Frisk Kockum 2019).
 9. **Conclusion:** the variational ansatz describes weak and strong coupling analytically; quantitative deviations are confined to intermediate coupling.
 
-### 13.4 Pending manuscript items
+### 13.4 Manuscript notes
 
-- **Acknowledgments are empty** (`\begin{acknowledgments}` … `\end{acknowledgments}`, L331–333).
 - **Fig. 4 / 6(c) caption colours:** Fig. 4 in the paper *is* the red-blue variant, so "Cat_+ (red), Cat_− (blue)" is correct. Re-check only if another variant is chosen.
-- **Optional trims** suggested in review: two redundant sentences around L311, the last sentence of L152, the QND caveat around L245.
-- **Letter version** (`letter.tex`): in progress.
-- **Possible δω appendix** (§11.4).
 - **arXiv:** the paper is not on arXiv yet. It must not be cited as "in preparation" in abstracts.
 
 ---
@@ -800,7 +792,7 @@ All were drafted in conversation and applied by Juan. They are red in `paper_3rd
 
 ## 15. Open questions and ideas
 
-### 15.1 Superradiant-like transition (discussed 2026-12-19, not verified numerically)
+### 15.1 Superradiant-like transition (exploratory discussion 2026-12-19; not pursued, not verified numerically)
 
 At $\tilde\varepsilon_i=0$ each block is an unbiased Rabi model. In code convention: $\Omega=2J$, coupling $G=\omega_0\Lambda/2$.
 
@@ -814,7 +806,6 @@ At $\tilde\varepsilon_i=0$ each block is an unbiased Rabi model. In code convent
   - Non-Gaussian entanglement is GHZ-like with the fermion; entangled coherent states appear only after the $\hat s_x$ measurement, with $p_\pm\to1/2$.
 - **Photons.** Still virtual in the ground state; the ordered phase adds a static coherent field (zero frequency).
 - **Caveats:** a bias turns the transition into a crossover; no-go theorems for photon condensation (A²/gauge) need checking; requires $J\gg\omega_0\gg k_BT$.
-- **Suggested check:** finite-size scaling with ED in $J/\omega_0$ at fixed $g$ (order parameter $\omega_0\langle b^\dagger b\rangle/J$ and gap), and $E_N(a_1{:}a_2)$ vs $g$.
 
 ### 15.2 Exact Bargmann/Laplace representation (`rabi.tex`)
 
@@ -828,12 +819,7 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 
 ## 16. Pending tasks
 
-1. Manuscript (§13.4): acknowledgments; optional trims; letter version.
-2. Decide whether to track `Overleaf/` and `QuantumNanophotonics2027/` (the plot-script changes were committed in `fc75ab8`).
-3. δω study (§11.4): review figures A, B, D, E; optional $W_b$ panel; θ = 0, π/2 exact check; spline refinement for marginal $\mathcal V_i$; legend position in Fig. C; draft a concise δω appendix if wanted.
-4. QN 2027: register (before submitting), then submit `QN2027_abstract_MayorgaBonilla.pdf` before 8 Jan 2027 (tick talk + poster). Word/LaTeX sync and PDF export done 2026-12-20.
-5. Optional clean-up (§17).
-6. Optional: superradiance finite-size study (§15.1).
+None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω study (§11) is kept for a possible referee question.
 
 ---
 
@@ -853,13 +839,10 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 - `Figures/paper_fig4/data/` files with `x401`, `x441`, `n401`, `n441`, `n45` are older resolutions. Current: `x451_p201`, cuts `n451`/`n201` (variational) and `n41`/`n25` (exact).
 - `Figures/paper_fig2/data/Eodd_2d_eps…` (without `Q1`) is the older full-plane version.
 
-**Duplicates and clean-up candidates** (deletion is disabled from Claude's side; Juan decides)
+**Clean-up candidates** (Juan decides; ask before deleting)
 
-- `spectraldensity copy/`: duplicate of `spectraldensity/`.
-- `anisotropic_kitaev_holstein_backup.ipynb`: old backup (19.7 MiB).
-- `variational_P_AP/Figures/cat/_old_flat/`: archive after the migration (32 MB).
-- `variational_P_AP/_tmp_test/`: scratch.
-- `QuantumNanophotonics2027/~$*.doc*`: Word lock files (delete when Word is closed).
+- Deleted 2026-12-20: Word lock files `QuantumNanophotonics2027/~$*`, `anisotropic_kitaev_holstein_backup.ipynb`, `variational_P_AP/Figures/cat/_old_flat/`, `variational_P_AP/_tmp_test/`.
+- `spectraldensity copy/`: *not* a byte-identical duplicate; older renders (2026-04-26 01:40) of the six `spectraldensity_t_*.png` in `spectraldensity/` (06:08), without `green_single_heatmap.png`.
 - `Resultados_variational_*` and root legacy scripts: superseded but keep for history unless space matters.
 - Large legacy data: `output_appendix_*` (~750 MiB), `output_dir_*_nx500_ny500` (~150 MiB each), `output_dir_*_nl600_nD600`.
 
