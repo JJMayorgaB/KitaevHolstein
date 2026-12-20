@@ -209,7 +209,8 @@ def main(scheme=CUT_SCHEME, fig_name=NAME, out_dir=OUT_DIR, show=True):
     os.makedirs(out_dir, exist_ok=True)
     fig.savefig(os.path.join(out_dir, f'{fig_name}.png'), bbox_inches='tight', transparent=False, dpi=300)
     fig.savefig(os.path.join(out_dir, f'{fig_name}.svg'), bbox_inches='tight', transparent=False)
-    print(f'Figura guardada en: {os.path.join(out_dir, fig_name)}.png / .svg')
+    fig.savefig(os.path.join(out_dir, f'{fig_name}.pdf'), bbox_inches='tight', transparent=False)
+    print(f'Figura guardada en: {os.path.join(out_dir, fig_name)}.png / .svg / .pdf')
     if show:
         plt.show()
     plt.close(fig)

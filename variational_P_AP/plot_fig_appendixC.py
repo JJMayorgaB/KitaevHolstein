@@ -4,9 +4,9 @@ Figuras del Apéndice C (benchmark exacto vs variacional), una por panel, para r
 separado antes de armar la 2×2. Solo lee datos (no recalcula nada) y no importa los módulos de
 cálculo: basta numpy y matplotlib.
 
-    (a) 1 − F del estado base en resonancia (δ_α = 0), J_α/ω0 = 0.5, 1.0, 1.5
+    (a) F (SHOW_F = True) o 1 − F del estado base en resonancia (δ_α = 0), J_α/ω0 = 0.5, 1.0, 1.5
           Figures/anstaz/data/sweep_odd_cv*.txt             (variational_P_AP.py; bloque impar, δ_o = 0)
-    (b) ΔE/ω0 = (E_var − E_exact)/ω0, mismos datos que (a)  (la constante ε̃_+ se cancela)
+    (b) (E_var − E_exact)/ω0, mismos datos que (a)  (la constante ε̃_+ se cancela)
     (c) 1 − F de los gatos |Cat_±> en el modo colectivo (F no depende de θ)
           Figures/cat/data/cat_PAPS/sweep_cut_cv*.txt       (variational_P_AP_cat.py)
     (d) parámetros variacionales η/2, −r, κ en resonancia, J_α/ω0 = 1.0 (los de cut_cat_params)
@@ -48,6 +48,20 @@ DELTA_INSET = 0.5               # δ_α del inset (e); el mismo de fig_appendixC
 XLIM        = (0.0, 4.0)        # en Λ/√2
 XTICKS      = [0, 1, 2, 3, 4]
 SUFFIX      = '_PAPS'
+SHOW_F      = True              # figuras sueltas (a), (c), (e): True grafica la fidelidad; False, 1 − fidelidad
+GS_BRAKET   = r'|\langle \tilde \psi _{\alpha}^{\text{exact}} | \tilde \psi _{\alpha}^{\text{var}}\rangle|^{2}'
+CAT_BRAKET  = r'|\langle \mathrm{Cat}_{\pm}^{\text{exact}} | \mathrm{Cat}_{\pm}^{\text{var}}\rangle|^{2}'
+E_LABEL     = r'$(E_{\text{var}}-E_{\text{exact}})/\omega_0$'
+INSET_RECT  = {True: [0.13, 0.18, 0.25, 0.3165],    # inset de (a) en la 2×2 [x0, y0, ancho, alto], en
+               False: [0.09, 0.36, 0.28, 0.391]}  # Λ/√2 < 1.6, donde las curvas están en 1 (o en 0)
+INSET_FILL  = {True: 0.91,      # fracción de la altura del inset que ocupan sus curvas (el resto: δ_α);
+               False: 0.975}    # alto·fracción fijo (0.40·0.72 con F, 0.53·0.72 con 1 − F): misma escala, sin el blanco
+INSET_FS    = 14                # tamaño de letra del inset
+LEG_LEN     = 16.0              # largo (pt) de las barras de las leyendas de (b), (c) y (d) en las 2×2
+LEG_FS      = 17                # tamaño de letra de esas leyendas
+LETTER_FS   = 26                # letras (a)–(d) de las 2×2: el tamaño de las de plot_fig2_paritydiagrams.py
+MULT_PAD    = 4.0               # distancia (pt) entre el borde superior de cada eje y la línea base de su ×10^e
+#                               (calibrada con matplotlib 3.9.2: ~1.5 pt de blanco visible, como en la figura de referencia)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ANS_DIR  = os.path.join(BASE_DIR, 'Figures', 'anstaz', 'data')
@@ -160,10 +174,11 @@ class SciFormatter(ticker.ScalarFormatter):
 
 
 C_A = plt.cm.seismic(0.12)      # azul
+C_ETA, C_R, C_KAP = '#E69F00', '#2CA02C', '#C51B7D'   # panel (d): η/2 naranja, −r verde, κ magenta
 C_B = plt.cm.seismic(0.88)      # rojo
 C_PLUS, C_MINUS = C_B, C_A      # Cat_+ rojo, Cat_− azul (como infid_neg_1x2)
 LS  = {0.5: '--', 1.0: '-', 1.5: ':'}
-LW  = 1.4
+LW  = 1.4                       # grosor (pt) de todas las curvas, también (d) y el inset
 
 
 #  UTILIDADES
@@ -182,23 +197,96 @@ def _argmax_in_xlim(x, y):
     return yy[k], x[k]
 
 
-def _sci(ax):
-    fmt = SciFormatter('%1.1f')
-    fmt.set_powerlimits((0, 0))
-    ax.yaxis.set_major_formatter(fmt)
-    ax.yaxis.get_offset_text().set_fontsize(22)
+def _mult(ax, s, fs, x=0.0, ha='left'):
+    """Multiplicador (×10^e o ×10^e + 1) con su línea base a MULT_PAD pt del borde superior del eje,
+    el mismo en todos los paneles e insets (con va='bottom' el blanco incluía el descenso del texto)."""
+    ax.annotate(s, (x, 1.0), xycoords='axes fraction', xytext=(0, MULT_PAD), textcoords='offset points',
+                ha=ha, va='baseline', fontsize=fs)
 
 
-def _finish(ax, ylabel, label, label_x=0.85):
+def _sci(ax, fs=22):
+    """Ticks con una cifra decimal en unidades de 10^e y el multiplicador ×10^e arriba
+    (la escala sale del techo actual del eje, como en _sig1)."""
+    e = int(np.floor(np.log10(ax.get_ylim()[1])))
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(
+        lambda v, _: r'$0.0$' if abs(v) < 0.05*10.0**e else rf'${v/10.0**e:.1f}$'))
+    _mult(ax, rf'$\times 10^{{{e}}}$', fs)
+
+
+def _ticks(ax, size=5, width=1.5, labelsize=None):
+    kw = dict(axis='both', direction='in', bottom=True, top=True, left=True, right=True,
+              size=size, width=width)
+    if labelsize:
+        kw['labelsize'] = labelsize
+    ax.tick_params(**kw)
+
+
+def _finish(ax, ylabel, label, label_x=0.85, label_y=0.95, label_va='top', xlabel=True,
+            label_ha='left', label_fs=22):
     ax.set_xlim(*XLIM)
     ax.set_xticks(XTICKS)
-    ax.set_xlabel(r'$\Lambda/\sqrt{2}$')
+    if xlabel:
+        ax.set_xlabel(r'$\Lambda/\sqrt{2}$')
     if ylabel:
         ax.set_ylabel(ylabel)
-    ax.tick_params(axis='both', direction='in', bottom=True, top=True,
-                   left=True, right=True, size=5, width=1.5)
+    _ticks(ax)
     if label:
-        ax.text(label_x, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=22)
+        ax.text(label_x, label_y, label, transform=ax.transAxes, ha=label_ha, va=label_va, fontsize=label_fs)
+
+
+def _step_sig1(span, e):
+    """Paso de ticks (1 o 2 veces 10^e) para que cada tick tenga una sola cifra significativa."""
+    return (2.0 if span/10.0**e >= 4.0 else 1.0)*10.0**e
+
+
+def _fidelity_axis(ax, pairs_infid, fs=22, mult_x=0.0, mult_ha='left', sig1=False):
+    """F en el eje y, de 1 − 1.1·máx(1 − F) a un poco más de 1: (F − 1) en unidades de 10^e,
+    con el offset '×10^e + 1' arriba. sig1: ticks con una cifra significativa (−4, −2, 0);
+    si no, con una cifra decimal (−4.0, −2.0, 0.0)."""
+    # Nota: no se usa set_useOffset(1.0): en versiones de matplotlib donde 1.0 == True cuenta
+    # como "offset automático", el offset no se aplica y todos los ticks salen como 1.0.
+    m = _vmax(pairs_infid)
+    ax.set_ylim(1.0 - 1.1*m, 1.0 + 0.05*m)
+    e = int(np.floor(np.log10(m))) if m > 0 else 0
+
+    def _tick(v, _):
+        u = (v - 1.0)/10.0**e
+        if sig1:
+            return r'$0$' if abs(u) < 0.5 else rf'${u:.0f}$'
+        return r'$0.0$' if abs(u) < 0.05 else rf'${u:.1f}$'
+
+    if sig1:
+        ax.yaxis.set_major_locator(ticker.MultipleLocator(_step_sig1(1.1*m, e)))
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(_tick))
+    _mult(ax, rf'$\times 10^{{{e}}}+1$', fs, mult_x, mult_ha)
+
+
+def _sig1(ax, fs=22):
+    """Eje y desde 0 con ticks de una sola cifra significativa y el multiplicador ×10^e arriba
+    (la escala sale del techo actual del eje)."""
+    top = ax.get_ylim()[1]
+    e = int(np.floor(np.log10(top)))
+    ax.yaxis.set_major_locator(ticker.MultipleLocator(_step_sig1(top, e)))
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(
+        lambda v, _: r'$0$' if abs(v) < 0.5*10.0**e else rf'${v/10.0**e:.0f}$'))
+    _mult(ax, rf'$\times 10^{{{e}}}$', fs)
+
+
+def _yaxis_fid(ax, pairs_infid, fid, fs=22, mult_x=0.0, mult_ha='left', sig1=False):
+    """Eje y de una fidelidad (fid = True) o de una infidelidad (fid = False).
+    sig1: ticks con una sola cifra significativa (paneles (a), (b), (d))."""
+    if fid:
+        _fidelity_axis(ax, pairs_infid, fs, mult_x, mult_ha, sig1=sig1)
+    else:
+        ax.set_ylim(0.0, 1.1*_vmax(pairs_infid))
+        if sig1:
+            _sig1(ax, fs)
+        else:
+            _sci(ax, fs)
+
+
+def _ylab(braket, fid):
+    return rf'${braket}$' if fid else rf'$1-{braket}$'
 
 
 def _J_handles():
@@ -206,90 +294,196 @@ def _J_handles():
             for cv in cv_list]
 
 
-def _legend(ax, handles, loc):
+def _catpm_handles():
+    return [mlines.Line2D([], [], color=C_PLUS,  lw=LW, label=r'$|\mathrm{Cat}_+\rangle$'),
+            mlines.Line2D([], [], color=C_MINUS, lw=LW, label=r'$|\mathrm{Cat}_-\rangle$')]
+
+
+def _cat_handles():
+    return _J_handles() + _catpm_handles()
+
+
+def _legend(ax, handles, loc, handlelength=1.2, fontsize=16, **kw):
     ax.legend(handles=handles, loc=loc, ncol=1, frameon=True, edgecolor='black', framealpha=0.0,
-              fancybox=False, borderpad=0.25, handlelength=1.2, labelspacing=0.4, fontsize=16)
+              fancybox=False, borderpad=0.25, handlelength=handlelength, labelspacing=0.4, fontsize=fontsize,
+              **kw)
 
 
-def _save(fig, name):
+PARAMS_YLABEL = 'Variational parameters'    # etiqueta del eje y del panel (d)
+
+
+def _save(fig, name, svg=False):
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, name + SUFFIX + '.png')
     fig.savefig(path, bbox_inches='tight', transparent=False, dpi=300)
+    if svg:
+        fig.savefig(os.path.join(OUT_DIR, name + SUFFIX + '.svg'), bbox_inches='tight', transparent=False)
+        fig.savefig(os.path.join(OUT_DIR, name + SUFFIX + '.pdf'), bbox_inches='tight', transparent=False)
     plt.close(fig)
-    print(f'  -> {os.path.relpath(path, BASE_DIR)}')
+    print(f'  -> {os.path.relpath(path, BASE_DIR)}' + ('  (+ .svg, .pdf)' if svg else ''))
 
 
-#  FIGURAS (una por panel)
-def fig_a(GS):
-    """(a) 1 − F del estado base en resonancia."""
-    fig, ax = plt.subplots(figsize=PANEL)
-    pairs = [(GS[cv]['x'], 1.0 - GS[cv]['fid']) for cv in cv_list]
+#  CONTENIDO DE CADA PANEL (se usa en las figuras sueltas y en las 2×2)
+def draw_gs(ax, S, fid, lw=LW):
+    """Fidelidad (fid) o infidelidad del estado base para los tres J_α/ω0 (S = GS u OFF)."""
+    pairs = [(S[cv]['x'], 1.0 - S[cv]['fid']) for cv in cv_list]
     for cv, (x, y) in zip(cv_list, pairs):
-        ax.plot(x, y, LS[cv], color='k', lw=LW)
-    ax.set_ylim(0.0, 1.1*_vmax(pairs))
-    _sci(ax)
-    _legend(ax, _J_handles(), 'upper left')
-    _finish(ax, r'$1-F$', r'(a)')
-    _save(fig, 'appC_a_gs_infidelity')
+        ax.plot(x, 1.0 - y if fid else y, LS[cv], color='k', lw=lw)
+    return pairs
 
 
-def fig_b(GS):
-    """(b) (E_var − E_exact)/ω0 del bloque en resonancia."""
-    fig, ax = plt.subplots(figsize=PANEL)
+def draw_energy(ax, GS, top_factor=1.1):
+    """(E_var − E_exact)/ω0 del bloque en resonancia; techo top_factor·máx."""
     pairs = [(GS[cv]['x'], (GS[cv]['Evar'] - GS[cv]['Eex'])/omega0) for cv in cv_list]
     for cv, (x, y) in zip(cv_list, pairs):
         ax.plot(x, y, LS[cv], color='k', lw=LW)
-    ax.set_ylim(0.0, 1.1*_vmax(pairs))
-    _sci(ax)
-    _finish(ax, r'$\Delta E/\omega_0$', r'(b)')
+    ax.set_ylim(0.0, top_factor*_vmax(pairs))
+    _sig1(ax)
+
+
+def draw_cat(ax, CAT, fid, sig1=False):
+    """Fidelidad (fid) o infidelidad de los gatos proyectados, en el modo colectivo."""
+    pairs = []
+    for cv in cv_list:
+        d = CAT[cv]
+        for key, col in (('infid_p', C_PLUS), ('infid_m', C_MINUS)):
+            ax.plot(d['x'], 1.0 - d[key] if fid else d[key], LS[cv], color=col, lw=LW)
+            pairs.append((d['x'], d[key]))
+    _yaxis_fid(ax, pairs, fid, sig1=sig1)
+
+
+def draw_params(ax, PAR, handlelength=2.2, fontsize=None, loc='upper right', bbox_to_anchor=None,
+                title=None):
+    """η/2, −r, κ en resonancia para J_α/ω0 = CV_PARAMS (datos de cut_cat_params)."""
+    d = PAR
+    # sólida, discontinua y punteada, con colores que no se usan en (a)–(c)
+    ax.plot(d['x'],  d['eta']/2, '-',  color=C_ETA, lw=LW, label=r'$\eta/2$')
+    ax.plot(d['x'], -d['r'],     '--', color=C_R,   lw=LW, label=r'$-r$')
+    ax.plot(d['x'],  d['kap'],   ':',  color=C_KAP, lw=LW, label=r'$\kappa$')
+    ax.set_ylim(0.0, 1.15*_vmax([(d['x'], d['eta']/2), (d['x'], -d['r']), (d['x'], d['kap'])]))
+    _sig1(ax)
+    ax.legend(frameon=True, edgecolor='black', framealpha=0.0, fancybox=False, loc=loc,
+              bbox_to_anchor=bbox_to_anchor, borderpad=0.6, handlelength=handlelength,
+              labelspacing=0.4, fontsize=fontsize, title=title, title_fontsize=fontsize, alignment='left')
+
+
+def draw_inset(ax, OFF, fid):
+    """Inset de (a): estado base con δ_α = DELTA_INSET. El eje y se alarga (hacia arriba con
+    1 − F, hacia abajo con F) para dejar un espacio en blanco donde va la etiqueta de δ_α."""
+    pairs = draw_gs(ax, OFF, fid)
+    _yaxis_fid(ax, pairs, fid, fs=INSET_FS, mult_x=-0.3)    # ylim y multiplicador (con fid, sobre los ticks)
+    # ticks en y con una sola cifra significativa: 2×10^e y 4×10^e con 1 − F; −2×10^e y −4×10^e (+1) con F
+    # (e: la misma del multiplicador que puso _fidelity_axis o _sci)
+    e = int(np.floor(np.log10(_vmax(pairs) if fid else ax.get_ylim()[1])))
+    ax.set_yticks([1.0 - 2.0*10.0**e, 1.0 - 4.0*10.0**e] if fid else [2.0*10.0**e, 4.0*10.0**e])
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(
+        lambda v, _: rf'${((v - 1.0) if fid else v)/10.0**e:.0f}$'))
+    lo, hi = ax.get_ylim()
+    if fid:
+        ax.set_ylim(hi - (hi - lo)/INSET_FILL[fid], hi)
+        y, va, dy = 0.0, 'bottom', 4.5
+    else:
+        ax.set_ylim(lo, lo + (hi - lo)/INSET_FILL[fid])
+        y, va, dy = 1.0, 'top', -4.5
+    # δ_α a 4.5 pt del borde, fuera de las marcas de los ticks (3 pt); con F, en INSET_FS − 4 para
+    # que quepa entre las marcas de los ticks laterales (el inset de 1 − F es más ancho)
+    ax.annotate(rf'$\delta_\alpha={DELTA_INSET}\,\omega_0$', (0.5, y), xycoords='axes fraction',
+                xytext=(0, dy), textcoords='offset points', ha='center', va=va,
+                fontsize=INSET_FS - 4 if fid else INSET_FS - 3)
+    ax.set_xlim(*XLIM)
+    ax.set_xticks([0, 2, 4])
+    _ticks(ax, size=3, width=1.0, labelsize=INSET_FS)
+
+
+#  FIGURAS SUELTAS (una por panel; SHOW_F elige F o 1 − F en (a), (c) y (e))
+def fig_a(GS):
+    fig, ax = plt.subplots(figsize=PANEL)
+    pairs = draw_gs(ax, GS, SHOW_F)
+    _yaxis_fid(ax, pairs, SHOW_F, sig1=True)
+    if SHOW_F:                      # F ≈ 1 arriba a izquierda y derecha: leyenda y letra abajo
+        _legend(ax, _J_handles(), 'lower left')
+        _finish(ax, _ylab(GS_BRAKET, True), r'(a)', label_y=0.05, label_va='bottom')
+    else:
+        _legend(ax, _J_handles(), 'upper left')
+        _finish(ax, _ylab(GS_BRAKET, False), r'(a)')
+    _save(fig, 'appC_a_gs_fidelity' if SHOW_F else 'appC_a_gs_infidelity')
+
+
+def fig_b(GS):
+    fig, ax = plt.subplots(figsize=PANEL)
+    draw_energy(ax, GS)
+    _finish(ax, E_LABEL, r'(b)')
     _save(fig, 'appC_b_energy_error')
 
 
 def fig_c(CAT):
-    """(c) 1 − F de los gatos proyectados, en el modo colectivo."""
     fig, ax = plt.subplots(figsize=PANEL)
-    pairs = []
-    for cv in cv_list:
-        d = CAT[cv]
-        ax.plot(d['x'], d['infid_p'], LS[cv], color=C_PLUS,  lw=LW)
-        ax.plot(d['x'], d['infid_m'], LS[cv], color=C_MINUS, lw=LW)
-        pairs += [(d['x'], d['infid_p']), (d['x'], d['infid_m'])]
-    ax.set_ylim(0.0, 1.1*_vmax(pairs))
-    _sci(ax)
-    handles  = _J_handles()
-    handles += [mlines.Line2D([], [], color=C_PLUS,  lw=LW, label=r'$|\mathrm{Cat}_+\rangle$'),
-                mlines.Line2D([], [], color=C_MINUS, lw=LW, label=r'$|\mathrm{Cat}_-\rangle$')]
-    _legend(ax, handles, 'upper left')
-    _finish(ax, r'$1-F$', r'(c)')
-    _save(fig, 'appC_c_cat_infidelity')
+    draw_cat(ax, CAT, SHOW_F)
+    if SHOW_F:
+        _legend(ax, _cat_handles(), 'lower right')
+        _finish(ax, _ylab(CAT_BRAKET, True), r'(c)', label_x=0.04, label_y=0.05, label_va='bottom')
+    else:
+        _legend(ax, _cat_handles(), 'upper left')
+        _finish(ax, _ylab(CAT_BRAKET, False), r'(c)')
+    _save(fig, 'appC_c_cat_fidelity' if SHOW_F else 'appC_c_cat_infidelity')
 
 
 def fig_d(PAR):
-    """(d) η/2, −r, κ en resonancia para J_α/ω0 = CV_PARAMS (datos de cut_cat_params)."""
-    d = PAR
     fig, ax = plt.subplots(figsize=PANEL)
-    ax.plot(d['x'],  d['eta']/2, '-',  color=C_B, lw=1.0, label=r'$\eta/2$')
-    ax.plot(d['x'], -d['r'],     '--', color=C_A, lw=1.0, label=r'$-r$')
-    ax.plot(d['x'],  d['kap'],   '-.', color='k', lw=1.0, label=r'$\kappa$')
-    ax.set_ylim(0.0, 1.15*_vmax([(d['x'], d['eta']/2), (d['x'], -d['r']), (d['x'], d['kap'])]))
-    ax.legend(frameon=True, edgecolor='black', framealpha=0.0, fancybox=False, loc='upper right',
-              borderpad=0.6, handlelength=2.2, labelspacing=0.4)
-    _finish(ax, None, r'(d)', label_x=0.05)        # sin etiqueta en y: la leyenda nombra cada parámetro
+    draw_params(ax, PAR)
+    _finish(ax, PARAMS_YLABEL, r'(d)', label_x=0.05)
     _save(fig, f'appC_d_params_cv{CV_PARAMS}')
 
 
 def fig_e(OFF):
-    """(e) inset de (a): 1 − F del estado base con δ_α = DELTA_INSET."""
     fig, ax = plt.subplots(figsize=PANEL)
-    pairs = [(OFF[cv]['x'], 1.0 - OFF[cv]['fid']) for cv in cv_list]
-    for cv, (x, y) in zip(cv_list, pairs):
-        ax.plot(x, y, LS[cv], color='k', lw=LW)
-    ax.set_ylim(0.0, 1.1*_vmax(pairs))
-    _sci(ax)
-    _finish(ax, r'$1-F$', None)
-    ax.text(0.95, 0.95, rf'$\delta_\alpha={DELTA_INSET}\,\omega_0$', transform=ax.transAxes,
-            ha='right', va='top', fontsize=20)
+    pairs = draw_gs(ax, OFF, SHOW_F)
+    _yaxis_fid(ax, pairs, SHOW_F)
+    _finish(ax, _ylab(GS_BRAKET, SHOW_F), None)
+    y, va = (0.05, 'bottom') if SHOW_F else (0.95, 'top')
+    ax.text(0.95, y, rf'$\delta_\alpha={DELTA_INSET}\,\omega_0$', transform=ax.transAxes,
+            ha='right', va=va, fontsize=20)
     _save(fig, f'appC_e_inset_delta{DELTA_INSET}')
+
+
+#  FIGURA 2×2 DEL APÉNDICE C
+def fig_2x2(GS, CAT, PAR, OFF, fid):
+    """(a) estado base en resonancia con el inset δ_α = DELTA_INSET; (b) (E_var − E_exact)/ω0;
+    (c) gatos; (d) parámetros. fid = True: fidelidades; fid = False: 1 − fidelidad."""
+    fig, axs = plt.subplots(2, 2, figsize=(2*PANEL[0], 2*PANEL[1]), sharex=True)
+    (ax_a, ax_b), (ax_c, ax_d) = axs
+
+    pairs = draw_gs(ax_a, GS, fid)
+    _yaxis_fid(ax_a, pairs, fid, sig1=True)
+    if OFF is not None:
+        x0, y0, w, h = INSET_RECT[fid]
+        draw_inset(ax_a.inset_axes([x0, y0, w, h]), OFF, fid)       # δ_α va dentro del inset
+    # (b): estilos de J_α/ω0, barra corta; techo un poco más alto para que la leyenda no toque el pico
+    draw_energy(ax_b, GS, top_factor=1.3)
+    _legend(ax_b, _J_handles(), 'upper left', handlelength=LEG_LEN/LEG_FS, fontsize=LEG_FS,
+            handletextpad=0.5, borderaxespad=0.3)
+    draw_cat(ax_c, CAT, fid, sig1=True)                                        # (c): ticks 0 y 1 (0 y −1 con F)
+    _legend(ax_c, _catpm_handles(), 'lower left' if fid else 'upper left',     # (c): Cat_+ y Cat_−
+            handlelength=LEG_LEN/LEG_FS, fontsize=LEG_FS)
+    draw_params(ax_d, PAR, handlelength=LEG_LEN/LEG_FS, fontsize=LEG_FS,          # (d): η/2, −r, κ,
+                loc='center right', bbox_to_anchor=(1.0, 0.56),                 # leyenda a media altura a la derecha,
+                title=rf'$J_\alpha/\omega_0={CV_PARAMS}$')                       # con el J_α/ω0 del panel de título
+
+    # (letra, posición del borde derecho): con fid las curvas tocan el borde superior a ambos lados,
+    # así que las letras de (a) y (c) van abajo a la derecha; con 1 − F, arriba a la derecha
+    lab = {ax_a: ('(a)', (0.97, 0.05, 'bottom') if fid else (0.97, 0.95, 'top')),
+           ax_b: ('(b)', (0.946, 0.95, 'top')),      # un poco a la izquierda del tick de la derecha
+           ax_c: ('(c)', (0.97, 0.05, 'bottom') if fid else (0.97, 0.95, 'top')),
+           ax_d: ('(d)', (0.946, 0.95, 'top'))}      # arriba a la derecha, como (b)
+    ylab = {ax_a: _ylab(GS_BRAKET, fid), ax_b: E_LABEL, ax_c: _ylab(CAT_BRAKET, fid), ax_d: PARAMS_YLABEL}
+    for ax in axs.flat:
+        text, (x, y, va) = lab[ax]
+        _finish(ax, ylab[ax], text, label_x=x, label_y=y, label_va=va, xlabel=ax in axs[1],
+                label_ha='right', label_fs=LETTER_FS)
+    # paneles juntos: ~6 pt de blanco entre (a)/(b) y el ×10^e de (c)/(d); ~12 pt entre la columna
+    # izquierda y la etiqueta del eje y de la derecha
+    fig.subplots_adjust(wspace=0.22, hspace=0.157)
+    _save(fig, 'appC_2x2_fidelity' if fid else 'appC_2x2_infidelity', svg=True)
 
 
 #  NÚMEROS PARA EL TEXTO Y CHEQUEOS
@@ -385,5 +579,7 @@ if __name__ == '__main__':
         fig_d(PAR)
         if OFF is not None:
             fig_e(OFF)
+        for fid in (False, True):
+            fig_2x2(GS, CAT, PAR, OFF, fid)
     report(GS, CAT, PAR, OFF)
     print(f'\nFiguras guardadas en: {OUT_DIR}')

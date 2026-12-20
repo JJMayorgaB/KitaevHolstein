@@ -218,7 +218,7 @@ def fig_A(sign):
                 cb = fig.colorbar(im, cax=cax, orientation='horizontal')
                 cax.xaxis.set_ticks_position('top')
                 cax.xaxis.set_label_position('top')
-                cb.set_label({'S': r'$S$', 'd1': r'$\delta_1$', 'd2': r'$\delta_2$'}[key], labelpad=8)
+                cb.set_label({'S': r'$S$', 'd1': r'$\mathcal{V}_1$', 'd2': r'$\mathcal{V}_2$'}[key], labelpad=8)
                 cb.locator = ticker.FixedLocator([0.0, 0.5, 1.0]) if key == 'S' else ticker.MultipleLocator(0.1)
                 cb.formatter = ticker.FuncFormatter(f1)
                 cb.update_ticks()
@@ -243,7 +243,7 @@ def fig_A(sign):
         axr.yaxis.set_major_locator(ticker.MultipleLocator(0.1))
         axr.yaxis.set_major_formatter(ticker.FuncFormatter(lambda v, _: '' if abs(v) < 1e-9 else rf'${v:.1f}$'))
         ax.set_ylabel(r'$S$', labelpad=4)
-        axr.set_ylabel(r'$\delta_{1,2}$', labelpad=6)
+        axr.set_ylabel(r'$\mathcal{V}_{1,2}$', labelpad=6)
         ax.tick_params(axis='both', direction='in', top=True, size=5, width=1.5)
         axr.tick_params(axis='y', direction='in', size=5, width=1.5)
         letter(ax, k, x=0.04, y=0.96)
@@ -251,8 +251,8 @@ def fig_A(sign):
         if r == 0:
             ax.set_title(rf'$\Lambda/\sqrt{{2}} = {y[iC]:g}$', fontsize=20, pad=10)
             ax.legend(handles=[Line2D([], [], color='black', lw=LW, label=r'$S$'),
-                               Line2D([], [], color=C1, lw=LW, label=r'$\delta_1$'),
-                               Line2D([], [], color=C2, lw=LW, label=r'$\delta_2$')],
+                               Line2D([], [], color=C1, lw=LW, label=r'$\mathcal{V}_1$'),
+                               Line2D([], [], color=C2, lw=LW, label=r'$\mathcal{V}_2$')],
                       loc='upper right', ncol=3, frameon=False, handlelength=1.2, columnspacing=0.8,
                       handletextpad=0.3)
         elif r == 1:
@@ -319,7 +319,7 @@ def fig_C(sign):
         im = map_axes(axs[i], th, y, dd[dw], i == 0, True, tick_color='black', cmap='RdBu_r', norm=norm)
         letter(axs[i], i)
         axs[i].set_title(dw_label(dw), fontsize=20, pad=8)
-    vcbar(fig, cax, im, r'$\delta_W(\delta\omega) - \delta_W(0)$', vmax=vmax, symmetric=True)
+    vcbar(fig, cax, im, r'$\mathcal{V}_W(\delta\omega) - \mathcal{V}_W(0)$', vmax=vmax, symmetric=True)
     j = idx(th, 0.25*np.pi)
     for dw in dws:
         axc.plot(y, D[dw][:, j], '-', color=DW_COL.get(dw, 'gray'), lw=LW, label=dw_label(dw))
@@ -332,7 +332,7 @@ def fig_C(sign):
     axc.set_ylim(-0.012, None)
     axc.set_xticks([0, 1, 2, 3, 4])
     axc.set_xlabel(r'$\Lambda/\sqrt{2}$')
-    axc.set_ylabel(r'$\delta_W$')
+    axc.set_ylabel(r'$\mathcal{V}_W$')
     axc.yaxis.set_major_locator(ticker.MultipleLocator(0.1))
     axc.yaxis.set_major_formatter(ticker.FuncFormatter(f1))
     right_axis(axc)

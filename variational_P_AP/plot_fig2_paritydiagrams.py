@@ -201,7 +201,9 @@ def make_figure(cbar):
                 bbox_inches='tight', transparent=False, dpi=300)
     fig.savefig(os.path.join(OUT_DIR, f'{name}.svg'),
                 bbox_inches='tight', transparent=False)
-    print(f'Figura guardada en: {os.path.join(OUT_DIR, name)}.png / .svg')
+    fig.savefig(os.path.join(OUT_DIR, f'{name}.pdf'),
+                bbox_inches='tight', transparent=False)
+    print(f'Figura guardada en: {os.path.join(OUT_DIR, name)}.png / .svg / .pdf')
     return fig
 
 

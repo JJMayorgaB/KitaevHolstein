@@ -165,8 +165,8 @@ def _hcbar(ax, im, label, locator):
 
 
 _hcbar(ax_a, IM['S'],  r'$S$',        ticker.FixedLocator([0.0, 0.5, 1.0]))
-_hcbar(ax_b, IM['d1'], r'$\delta_1$', ticker.MultipleLocator(0.1))
-_hcbar(ax_c, IM['d2'], r'$\delta_2$', ticker.MultipleLocator(0.1))
+_hcbar(ax_b, IM['d1'], r'$\mathcal{V}_1$', ticker.MultipleLocator(0.1))
+_hcbar(ax_c, IM['d2'], r'$\mathcal{V}_2$', ticker.MultipleLocator(0.1))
 
 # ── (d) corte en Λ = 3√2 ──────────────────────────────────────────
 ax_r = ax_d.twinx()
@@ -192,7 +192,7 @@ ax_r.set_yticks(np.arange(1, int(np.round(10*d_max*max(S_max, 1.0))) + 1)/10)   
 # (que termina en S = 1): no ocupan ancho extra entre (c) y (d)
 ax_d.set_ylabel(r'$S$', color=CS, rotation=0, ha='right', va='top')
 ax_d.yaxis.set_label_coords(-0.03, 1.0)
-ax_r.set_ylabel(r'$\delta_i$', rotation=0, ha='left', va='top')
+ax_r.set_ylabel(r'$\mathcal{V}_i$', rotation=0, ha='left', va='top')
 ax_r.yaxis.set_label_coords(1.03, 1.0)
 ax_d.tick_params(axis='both', direction='in', bottom=True, top=True, left=True, right=False)
 ax_r.tick_params(axis='y', direction='in', right=True)
@@ -201,8 +201,8 @@ ax_d.text(0.05, 0.95, PANEL_LABELS[3], transform=ax_d.transAxes, ha='left', va='
 # leyenda del panel (d), dentro del panel sobre S = 1:
 #   fila superior = magnitudes (color), fila inferior = método (estilo)
 h = [Line2D([], [], color=CS, lw=1.8, label=r'$S$'),
-     Line2D([], [], color=C1, lw=1.8, label=r'$\delta_1$'),
-     Line2D([], [], color=C2, lw=1.8, label=r'$\delta_2$')]
+     Line2D([], [], color=C1, lw=1.8, label=r'$\mathcal{V}_1$'),
+     Line2D([], [], color=C2, lw=1.8, label=r'$\mathcal{V}_2$')]
 leg_q = ax_d.legend(handles=h, loc='upper right', bbox_to_anchor=(1.0, 1.0), ncol=3, frameon=False,
                     handlelength=1.3, columnspacing=0.9, handletextpad=0.35, borderaxespad=0.25,
                     fontsize=20)
@@ -212,7 +212,7 @@ h = [Line2D([], [], color='gray', lw=1.8, label=r'Variational'),
 ax_d.legend(handles=h, loc='upper right', bbox_to_anchor=(1.0, 0.885), ncol=2, frameon=False,
             handlelength=1.0, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.25, fontsize=18)
 
-for ext in ('jpg', 'svg'):
+for ext in ('jpg', 'svg', 'pdf'):
     fig.savefig(os.path.join(OUT, f'figure5_1x4_{TAG}.{ext}'),
                 bbox_inches='tight', transparent=False, dpi=300)
 plt.show()

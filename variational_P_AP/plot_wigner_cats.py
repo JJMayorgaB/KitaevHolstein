@@ -175,7 +175,7 @@ def main(cmap=None, c_plus=None, c_minus=None, fig_name=NAME, out_dir=OUT_DIR, s
     axc.set_xticks([0, 1, 2, 3])
     axc.set_yticks([0.0, 0.1, 0.2, 0.3])
     axc.set_xlabel(r'$\Lambda/\sqrt{2}$')
-    axc.set_ylabel(r'$\delta_W$')
+    axc.set_ylabel(r'$\mathcal{V}_W$')
     _tick(axc)
     axc.text(0.05, 0.95, '(c)', transform=axc.transAxes, ha='left', va='top', fontsize=FS_PANEL)
     axc.text(0.05, 0.731, r'$|\mathrm{Cat}_-\rangle$', transform=axc.transAxes, color=C_MINUS,
@@ -192,7 +192,8 @@ def main(cmap=None, c_plus=None, c_minus=None, fig_name=NAME, out_dir=OUT_DIR, s
     os.makedirs(out_dir, exist_ok=True)
     fig.savefig(os.path.join(out_dir, f'{fig_name}.png'), bbox_inches='tight', dpi=300)
     fig.savefig(os.path.join(out_dir, f'{fig_name}.svg'), bbox_inches='tight')
-    print(f'Figura guardada en: {os.path.join(out_dir, fig_name)}.png / .svg')
+    fig.savefig(os.path.join(out_dir, f'{fig_name}.pdf'), bbox_inches='tight')
+    print(f'Figura guardada en: {os.path.join(out_dir, fig_name)}.png / .svg / .pdf')
     if show:
         plt.show()
     plt.close(fig)
