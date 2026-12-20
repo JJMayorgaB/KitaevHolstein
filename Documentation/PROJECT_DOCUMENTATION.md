@@ -273,7 +273,7 @@ Deviations are confined to intermediate coupling ($\Lambda/\sqrt2\approx1.8$–$
 - **APS style:** "Figure 1" at the start of a sentence, "Fig. 1" elsewhere, panels "Fig. 1(a)". Figures numbered in order of first citation.
 - **Concise appendices:** only what the main text needs.
 - **Reviews:** report only real errors and points that strengthen the main results; no filler.
-- **Language:** since 2026-12-20 the whole project is in English: manuscript, abstracts, notes, documentation, conversations with Claude and commit messages. Older working notes (`Overleaf/*/main.tex` and the topical notes) remain in Spanish.
+- **Language:** since 2026-12-20 the whole project is in English: manuscript, abstracts, notes, documentation, conversations with Claude and commit messages. Older working notes (`Overleaf/Kitaev_Holstein/main.tex` and the topical notes) remain in Spanish.
 
 ### 4.5 Workflow rules (agreed)
 
@@ -308,7 +308,7 @@ KitaevHolstein/
 │   ├── variational_tests/       optimizer test battery (§10.1)
 │   └── _tmp_test/               scratch images
 ├── QuantumNanophotonics2027/    QN 2027 abstract + clean manuscript copy (§13, §14)
-├── Overleaf/                    two identical copies of the Overleaf project (§13)
+├── Overleaf/                    paper versions (Dimero_Kitaev_Cavidades_paper/) and Spanish notes (Kitaev_Holstein/) (§13)
 ├── Documentation/               this file + FILE_INVENTORY.md
 ├── system_figures/              Fig. 1 sketch drafts; fig1_mw.pdf = Fig. 1
 ├── *.ipynb                      generation-1 notebooks (§12.1)
@@ -323,10 +323,10 @@ KitaevHolstein/
 
 ### 5.3 Git state (2026-12-20)
 
-- 100 commits; last commit `a8554bf` (2026-12-10): *"wigner4d_negativity: Re/Im de A contiguos para que matmul use BLAS (numpy < 2.3)"*. Branch `main` is in sync with `origin/main`.
-- 142 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
-- Uncommitted modifications (2026-12-14 figure regeneration: PDF output and δ→𝒱 labels): `plot_fig2_paritydiagrams.py`, `plot_fig3_fano_X1X2.py`, `plot_wigner_cats.py`, `plot_figure5_1x4.py`, `plot_fig_appendixC.py` (plus ~280 older uncommitted lines from 2026-12-08), `delta_omega/plot_delta_omega.py`.
-- Untracked, not ignored: `Overleaf/`, `QuantumNanophotonics2027/`, `system_figures/fig1_mw.pdf`, `writing-block-legible.md`, `writting_report2.md` (and now `Documentation/`).
+- 102 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored) and `342b1b1` (documentation language set to English), both 2026-12-20. Branch `main` is in sync with `origin/main`.
+- 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
+- No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
+- Untracked, not ignored: `Overleaf/`, `QuantumNanophotonics2027/`. `Documentation/` and `system_figures/fig1_mw.pdf` are tracked; the referee reports `writing-block-legible.md` and `writting_report2.md` are ignored.
 - `.gitignore` ignores all data/figure outputs, `*.ipynb` (with the big notebooks named explicitly), `*.txt *.json *.png *.csv *.npy *.log` and `_tmp*`. `variational_P_AP/delta_omega/.gitignore` ignores `data/` and `data_test/`.
 - Notable commits:
   - `e4c65d2` primer commit (07-15)
@@ -354,7 +354,7 @@ KitaevHolstein/
 - Folder on OneDrive: `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`. The shell is PowerShell.
 - Python with NumPy, SciPy, Matplotlib (LaTeX available for `usetex`), joblib, QuTiP, optionally JAX. Jupyter for the notebooks.
 - Plot scripts run here after copying data from keldysh. Heavy data scripts are run on keldysh.
-- LaTeX: the manuscript is compiled on Overleaf (copies in `Overleaf/`). The QN abstract compiles with XeLaTeX (needs Arial; Liberation Sans is a metric-compatible fallback).
+- LaTeX: the manuscript is compiled on Overleaf (local copy in `Overleaf/Dimero_Kitaev_Cavidades_paper/`). The QN abstract compiles with XeLaTeX (needs Arial; Liberation Sans is a metric-compatible fallback).
 
 ### 6.2 keldysh (cluster)
 
@@ -393,7 +393,7 @@ KitaevHolstein/
 
 ## 7. Paper figures: full production pipeline
 
-All paths relative to `variational_P_AP/` unless they start with `../`. "keldysh" = run there with `nohup … &`, then copy the `data/` folder back. Final PDFs are copied by hand into `Overleaf/*/Paper_figures/` and `QuantumNanophotonics2027/<paper>/Figures/` with the names below (byte identity verified 2026-12-20).
+All paths relative to `variational_P_AP/` unless they start with `../`. "keldysh" = run there with `nohup … &`, then copy the `data/` folder back. Final PDFs are copied by hand into `Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/` and `QuantumNanophotonics2027/<paper>/Figures/` with the names below (byte identity verified 2026-12-20).
 
 | Paper figure | Data script(s) (keldysh) | Data location | Plot script (PC) | Output used in the paper |
 |---|---|---|---|---|
@@ -686,16 +686,16 @@ Described folder by folder in `FILE_INVENTORY.md`.
 
 | File | Description |
 |---|---|
-| `Overleaf/*/paper.tex` | First draft ("A two-site Kitaev chain with on-site photonic cavities: fermion-parity readout and nonclassical-state generation") |
-| `Overleaf/*/paper_working_draft.tex` | Working draft (pra class) with the current title; had CHSH and logical-operations subsections (later removed) |
-| `Overleaf/*/paper_2ndver.tex` | Second version |
-| `Overleaf/*/paper_3rdver.tex` | **Current version**, revision changes in red |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/paper.tex` | First draft ("A two-site Kitaev chain with on-site photonic cavities: fermion-parity readout and nonclassical-state generation") |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_working_draft.tex` | Working draft (pra class) with the current title; had CHSH and logical-operations subsections (later removed) |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_2ndver.tex` | Second version |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_3rdver.tex` | **Current version**, revision changes in red |
 | `QuantumNanophotonics2027/<paper>/main.tex` | **Clean current version** (red removed), 2026-12-19 |
-| `Overleaf/*/letter.tex` | Letter-format adaptation (appendices to a Supplemental Material) |
-| `Overleaf/*/main.tex` | Spanish working notes (5065 lines), the derivation reference |
-| `gates.tex`, `gato.tex`, `observables.tex`, `rabi.tex`, `wigner.tex` | Topical notes (see the inventory) |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/letter.tex` | Letter-format adaptation (appendices to a Supplemental Material) |
+| `Overleaf/Kitaev_Holstein/main.tex` | Spanish working notes (5065 lines), the derivation reference |
+| `gates.tex`, `gato.tex`, `observables.tex`, `rabi.tex`, `wigner.tex` | Topical notes in `Overleaf/Kitaev_Holstein/` (see the inventory) |
 
-The two folders `Overleaf/Kitaev_Holstein` and `Overleaf/Dimero_Kitaev_Cavidades_paper` are byte-identical copies.
+Since 2026-12-20 the two Overleaf folders are no longer copies: `Overleaf/Dimero_Kitaev_Cavidades_paper/` holds the manuscript versions, `letter.tex`, `PaperReferences.bib`, `Figures/` and `Paper_figures/`; `Overleaf/Kitaev_Holstein/` holds the Spanish working notes, the topical notes and their figures and bibliography.
 
 ### 13.2 Structure of the current manuscript
 
@@ -734,7 +734,6 @@ All were drafted in conversation and applied by Juan. They are red in `paper_3rd
 ### 13.4 Pending manuscript items
 
 - **Acknowledgments are empty** (`\begin{acknowledgments}` … `\end{acknowledgments}`, L331–333).
-- **App. C, L461:** "the branch-dependent displacements $\hat D_{a_1}(\pm\lambda_1/2)\hat D_{a_2}(\pm\lambda_2/2)$" should read $\hat D_{a_1}(\lambda_1(\tfrac12-\hat n_1))\hat D_{a_2}(\lambda_2(\tfrac12-\hat n_2))$ ($\hat n_i$ fermion occupations), so the signs follow each site's occupation. Still unchanged in both copies.
 - **Fig. 4 / 6(c) caption colours:** Fig. 4 in the paper *is* the red-blue variant, so "Cat_+ (red), Cat_− (blue)" is correct. Re-check only if another variant is chosen.
 - **Optional trims** suggested in review: two redundant sentences around L311, the last sentence of L152, the QND caveat around L245.
 - **Letter version** (`letter.tex`): in progress.
@@ -779,17 +778,12 @@ All were drafted in conversation and applied by Juan. They are red in `paper_3rd
 
 **Files:**
 
-- `QuantumNanophotonics2027/QN2027_abstract_MayorgaBonilla.docx` (v1) and its PDF.
+- `QuantumNanophotonics2027/QN2027_abstract_MayorgaBonilla.docx` (v1, 2026-12-18) and `QN2027_abstract_MayorgaBonilla.pdf` (rebuilt from the LaTeX version on 2026-12-20: one US Letter page, Arial embedded).
 - **v2** (`QN2027_abstract_MayorgaBonilla_v2.docx`) was delivered separately and is not in this folder now.
-- `QN2027_abstract_LaTeX/QN2027_abstract_MayorgaBonilla.tex` + `fig1_systemsketch.pdf`: one page with ~1.6 lines spare, no overfull boxes.
+- `QN2027_abstract_LaTeX/abstract_QN2027.tex` + `Figures/fig1_systemsketch.pdf`: one page, no overfull boxes.
 - `AbstractTemplate.doc` (official template); `~$…` files are Word lock files.
 
-⚠ **The Word and LaTeX versions differ in the last sentence of P4.**
-
-- LaTeX: *"A polaron–antipolaron ansatz describes the weak- and strong-coupling regimes analytically, with deviations from exact diagonalization confined to intermediate coupling."*
-- Word: *"A benchmarked polaron–antipolaron ansatz captures the conditional displacement and squeezing."*
-
-Sync them if both will be used.
+**Last sentence of P4**, identical in the `.tex`, the `.docx` and the PDF since 2026-12-20 ("analytically" removed): *"A polaron–antipolaron ansatz describes the weak- and strong-coupling regimes, with deviations from exact diagonalization confined to intermediate coupling."* The rest of the `.docx` has not been compared with the `.tex`.
 
 ### 14.2 Other events and communications
 
@@ -834,10 +828,10 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 
 ## 16. Pending tasks
 
-1. Manuscript (§13.4): acknowledgments; App. C L461 displacement operators; optional trims; letter version.
-2. Commit the uncommitted plot-script changes (PDF output, 𝒱 labels, Appendix C work). Decide whether to track `Overleaf/`, `QuantumNanophotonics2027/`, `system_figures/fig1_mw.pdf`, the referee reports and `Documentation/`.
+1. Manuscript (§13.4): acknowledgments; optional trims; letter version.
+2. Decide whether to track `Overleaf/` and `QuantumNanophotonics2027/` (the plot-script changes were committed in `fc75ab8`).
 3. δω study (§11.4): review figures A, B, D, E; optional $W_b$ panel; θ = 0, π/2 exact check; spline refinement for marginal $\mathcal V_i$; legend position in Fig. C; draft a concise δω appendix if wanted.
-4. QN 2027: register (before submitting); sync the Word and LaTeX abstracts (last sentence of P4); export the final PDF; submit before 8 Jan 2027 (tick talk + poster).
+4. QN 2027: register (before submitting), then submit `QN2027_abstract_MayorgaBonilla.pdf` before 8 Jan 2027 (tick talk + poster). Word/LaTeX sync and PDF export done 2026-12-20.
 5. Optional clean-up (§17).
 6. Optional: superradiance finite-size study (§15.1).
 
@@ -861,7 +855,6 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 
 **Duplicates and clean-up candidates** (deletion is disabled from Claude's side; Juan decides)
 
-- `Overleaf/Kitaev_Holstein` vs `Overleaf/Dimero_Kitaev_Cavidades_paper`: byte-identical.
 - `spectraldensity copy/`: duplicate of `spectraldensity/`.
 - `anisotropic_kitaev_holstein_backup.ipynb`: old backup (19.7 MiB).
 - `variational_P_AP/Figures/cat/_old_flat/`: archive after the migration (32 MB).
