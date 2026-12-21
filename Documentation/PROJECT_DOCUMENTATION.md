@@ -2,8 +2,8 @@
 
 **Project:** two-site (minimal) Kitaev chain with one photonic cavity per site — parity-selected collective cavity modes, optical parity signatures, and measurement-generated two-mode cat states.
 **Repository / folder:** `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein` (git, remote `https://github.com/JJMayorgaB/KitaevHolstein.git`, branch `main`).
-**Documentation written:** 2026-12-20. Folder snapshot (updated after the clean-up): 10 633 files, 219 folders, ≈2.44 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
-**Last update:** 2026-12-20, second session (analysis of the V13 analytic note, Fig. 6 analytic variant, writing pass on the manuscript).
+**Documentation written:** 2026-12-20. Folder snapshot (2026-12-20, third session): 10 636 files, 219 folders, ≈2.44 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
+**Last update:** 2026-12-20, third session (git state, pending tasks, `Claude outputs/` removed, file inventory regenerated). Second session: analysis of the V13 analytic note, Fig. 6 analytic variant, writing pass on the manuscript.
 **Companion file:** `FILE_INVENTORY.md` (same folder) lists every file with size, date, git status and a description. This document explains the project; the inventory documents each file.
 
 ---
@@ -324,7 +324,7 @@ KitaevHolstein/
 
 ### 5.3 Git state (2026-12-20)
 
-- **End of the second 2026-12-20 session:** HEAD `eaf1569`, in sync with `origin/main`. Uncommitted: `variational_P_AP/plot_fig_appendixC.py` (Fig. 6 with LW = 2.0 and the analytic-band variant, §7). Untracked, not ignored: `Claude outputs/` (deliverables of that session, see §16). The bullets below describe the state before that session.
+- **End of the 2026-12-20 sessions:** HEAD `4ff1210` (Fig. 6 with LW = 2.0 and the analytic-band variant, §7; documentation), 107 commits, working tree clean, in sync with `origin/main` at the last fetch. `Claude outputs/` was deleted. The bullets below describe the state before the second session.
 - 105 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English), `6c420ad`, `0b10bbf` and `5ca0232` (documentation updates, `.gitignore`, clean-up, file inventory), all 2026-12-20. Branch `main` is in sync with `origin/main`.
 - 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
 - No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
@@ -484,7 +484,7 @@ Don't launch all of these at once on a shared machine. Each one uses `N_JOBS = -
 
 | Script | Grid / parameters | Notes |
 |---|---|---|
-| `fig2_paritydiagrams.py` | (a) g, Δ ∈ [0, 2], 200×200, ε = 0.25 t, isotropic; (b–d) g1, g2 ∈ [0, 2] first quadrant, 200×200, ε1 = t, ε2 = 1.25² t, Δ/t = 0.5, 1, 1.5 | Odd sector computed once per panel (independent of Δ); continuation along rows; mirror reconstruction available (`MIRROR`) |
+| `fig2_paritydiagrams.py` | (a) g, Δ ∈ [0, 2], 300×300, ε = 0.25 t, isotropic; (b–d) g1, g2 ∈ [0, 2] first quadrant, 300×300, ε1 = t, ε2 = 1.25² t, Δ/t = 0.5, 1, 1.5 | Odd sector computed once per panel (independent of Δ); continuation along rows; mirror reconstruction available (`MIRROR`) |
 | `fano_lam1lam2.py` | λ1, λ2 ∈ [0, 2], 100×100 maps; cuts at λ1 = 0.6, 1.0, 1.25 with 400 points; `EPS_SETS` = (±0.25, ±0.25); Δ = t = ω0 = 1 | Sector chosen with δE; for \|δE\| ≤ `TOL_DEG` = 1e-9 the odd sector is taken (exact degeneracy on ε̃_i = 0 lines); cuts on a degenerate line use the left limit (`CUT_SHIFT`); args `eps1 eps2 [map\|val]` |
 | `X1X2_theta_delta.py` | θ ∈ [0, π/2] × Δ/t ∈ [0, 2], 300×300; `SWEEP` = (0.25, 0.25, L) and (1, 1, L) for L = Λ/√2 = 1.0, 1.5, 3.0 | Saves both sectors and δE; validation (`VAL_THETA × VAL_DELTA`) vs exact lab-frame diagonalization (`lab_ground`, N 30–160); args `eps1 eps2 L [map\|val]` |
 | `cov_theta_delta.py` | same as above | Lab-frame covariance; files prefixed `cov_` |
@@ -608,7 +608,7 @@ Fock vectors are built only at the optimum, to check $E_{\rm closed}=E_{\rm Fock
 
 ### 10.5 Analytic approximations: the V13 note and asymptotic parameters (2026-12-20)
 
-An analytic note by the advisor (Spanish, "Derivación completa y auditoría de la aproximación analítica V13"; a copy of the attachment is `Claude outputs/derivacion_V13.txt`) proposes three approximations for one Rabi block. In (P+AP)S language: the polaron Φ2 is η = r = κ = 0; K2-coh is (P+AP) with η = r = 0 and κ free (closed form through a Löwdin basis, checked against a 4×4 Ritz diagonalization to 5.6e-15); V13 is the D·S state with first-order weak-coupling parameters (κ = 0, squeezing replaced by a coherent pair), followed by a Ritz step and one Krylov (residual) step, which regenerates the antipolaron. All formulas and the note's table were reproduced; no errors. Verdict (Juan): no improvement for the paper. A Spanish reply in third person was written (`Claude outputs/respuesta_V13.tex`).
+An analytic note by the advisor (Spanish, "Derivación completa y auditoría de la aproximación analítica V13"; received as an attachment, no local copy kept) proposes three approximations for one Rabi block. In (P+AP)S language: the polaron Φ2 is η = r = κ = 0; K2-coh is (P+AP) with η = r = 0 and κ free (closed form through a Löwdin basis, checked against a 4×4 Ritz diagonalization to 5.6e-15); V13 is the D·S state with first-order weak-coupling parameters (κ = 0, squeezing replaced by a coherent pair), followed by a Ritz step and one Krylov (residual) step, which regenerates the antipolaron. All formulas and the note's table were reproduced; no errors. Verdict (Juan): no improvement for the paper. A Spanish reply in third person was written; it is on Overleaf and was sent to the advisor.
 
 Resonant ladder, 46 points, Λ/√2 ∈ [0.1, 4]:
 
@@ -877,13 +877,11 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 
 ## 16. Pending tasks
 
-As of the end of the second 2026-12-20 session:
+As of the end of the third 2026-12-20 session:
 
-1. Sync the local `main.tex` and `paper_3rdver.tex` with Juan's working copy after the writing pass (§13.5).
-2. Fig. 6: if LW = 2.0 is adopted, copy `variational_P_AP/Figures/appendixC/appC_2x2_infidelity_PAPS.pdf` to `Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/fig6_appendixC.pdf` and to the QN `Figures/` folder (the current copies predate it).
-3. Commit `variational_P_AP/plot_fig_appendixC.py` and this documentation (Juan).
-4. `Claude outputs/` (untracked, repository root): move `respuesta_V13.tex` where Juan wants it; the PNG previews and `derivacion_V13.txt` can then be deleted (ask first). Don't commit the folder.
-5. Writing-rule additions to the two project skills (paper-structure guide; new §10 of the TDNEGF skill) were proposed as skill cards: check that they were saved.
+1. Sync the local `main.tex` and `paper_3rdver.tex` with Juan's working copy after the writing pass (§13.5). Both local copies still contain `eq:Hel`, `eq:Hph`, `eq:Hint` and no `sec:implementation` (checked 2026-12-20).
+2. Fig. 6: if LW = 2.0 is adopted, copy `variational_P_AP/Figures/appendixC/appC_2x2_infidelity_PAPS.pdf` to `Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/fig6_appendixC.pdf` and to the QN `Figures/` folder (the current copies predate it; both differ from the regenerated PDF, checked with `cmp`).
+3. Quantum Nanophotonics 2027: register, then submit the abstract PDF by 8 Jan 2027 (Juan; §14.1).
 
 Optional clean-up candidates remain in §17; the δω study (§11) is kept for a possible referee question.
 
@@ -914,7 +912,7 @@ Optional clean-up candidates remain in §17; the δω study (§11) is kept for a
 **Other**
 
 - `checks_summary.txt` reports 46.9 min because it predates the BLAS fix.
-- §8.2 lists 200×200 grids for `fig2_paritydiagrams.py`, but the script uses `n_grid = 300` (its docstring also says 200×200); the paper data are `_n300_PAPS`.
+- The docstring of `fig2_paritydiagrams.py` says 200×200 grids, but the script uses `n_grid = 300`; the paper data are `_n300_PAPS` (§8.2 corrected 2026-12-20).
 - `_Mof_Lam` caps the Fock cutoff at 170, `min(170, max(50, ⌈4Λ²⌉+25))`, while App. C states $M=\max(50,\lceil4\Lambda^2\rceil+25)$. The cap is inactive for Λ/√2 ≤ 4.26, which covers the paper figures (Fig. 6 up to 4, Fig. 4(c) up to 3.5; Figs. 2–3 have Λ ≤ 2√2).
 - `test_colors_wigner_cats.py` and `plot_fig3_fano_X1X2.py test` write to `color_tests/` folders that currently do not exist (they were removed or never kept).
 

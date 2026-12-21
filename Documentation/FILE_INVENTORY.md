@@ -1,8 +1,8 @@
 # KitaevHolstein — File Inventory
 
-Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 12:01 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
+Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, generated 2026-12-20 21:56 (UTC−5) by walking the folder. Every file is listed with its size, last-modification time (UTC−5) and git status. `.git/` and `__pycache__/` folders are excluded.
 
-**Totals:** 10633 files in 219 folders, 2.3 GB (2.44 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
+**Totals:** 10636 files in 219 folders, 2.3 GB (2.44 GB decimal). Sizes in this file use binary units (1 KB = 1024 B, 1 MB = 1024 KB).
 
 **Git status column:** `T` tracked and unchanged · `M` tracked with uncommitted changes · `U` untracked (not ignored) · `I` ignored by `.gitignore`.
 
@@ -73,7 +73,7 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 | `single_kitaev_holstein.ipynb` | file | 1 | 2.1 MB | Single-cavity variant (20 cells): one cavity coupled to the dimer; electronic parity splitting (λ, Δ) and (λ1, λ2) maps, GIF vs Δ/t, photonic observables (heatmaps and cuts) → Resultados_1cav/. |
 | [`system_figures/`](#dir-system_figures) | folder | 11 | 1.1 MB | Drafts of the Fig. |
 | `test_lam1.py` | file | 1 | 641 B | Quick check: range of δ1 along fixed-λ1 lines (λ1 = 0.5…3) in the exact nL200 map. |
-| [`variational_P_AP/`](#dir-variational_p_ap) | folder | 8494 | 287.6 MB | CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). |
+| [`variational_P_AP/`](#dir-variational_p_ap) | folder | 8497 | 288.4 MB | CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). |
 | `variational_P_AP.py` | file | 1 | 43.0 KB | Legacy (2026-10-22) first implementation of the polaron + antipolaron ansatz with optional trisqueezing ((P+AP)S and (P+AP)ST; Fock-space exponentiation of D, S, T; convergence in the Fock cutoff) → Resultados_variational_P_AP/. |
 | `variational_P_AP_cat.py` | file | 1 | 69.7 KB | Legacy first cat-state implementation with (P+AP)S / (P+AP)ST (cats, fidelities, negativities, Wigner stacks, joint Wigner) → Resultados_variational_P_AP_cat/. |
 | [`variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`](#dir-variational_params_omega010_eps1025_eps2025_nl1_200_nl2_200) | folder | 54 | 28.6 MB | Legacy displaced–squeezed (D·S) ground-state variational sweep on a 200 × 200 (λ1, λ2) grid, ε1 = 0.25, ε2 = 0.25, ω0 = 1, from anisotropic_kitaev_holstein.ipynb (cells 33 / 39, 'evaluación DIRECTA de cada nodo cartesiano'). |
@@ -92,9 +92,9 @@ Complete inventory of `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein`, gener
 
 ### `(repository root)`
 
-Repository root. Git repository (remote https://github.com/JJMayorgaB/KitaevHolstein.git, branch main, 103 commits, first commit 2026-07-15). Contains the original Jupyter notebooks, the first-generation scripts, and many legacy output folders. The current production code is in variational_P_AP/.
+Repository root. Git repository (remote https://github.com/JJMayorgaB/KitaevHolstein.git, branch main, 107 commits, first commit 2026-07-15). Contains the original Jupyter notebooks, the first-generation scripts, and many legacy output folders. The current production code is in variational_P_AP/.
 
-*20 files directly here; 10633 files / 2.3 GB in the whole subtree; subfolders: `Documentation/`, `Observables_Variacional/`, `Overleaf/`, `QuantumNanophotonics2027/`, `Resultados/`, `Resultados_1cav/`, `Resultados_aniso/`, `Resultados_conditional_displacement/`, `Resultados_variational_P_AP/`, `Resultados_variational_P_AP_cat/`, `Resultados_variational_trisqueezing/`, `Resultados_variational_trisqueezing_cat/`, `cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_32_nth_32/`, `cat_state_variational_params_omega01.0_nl1_100_nl2_100/`, `cat_state_variational_params_omega01.0_nl1_200_nl2_200/`, `cat_state_variational_params_omega01.0_nl1_300_nl2_300/`, `cat_state_variational_params_omega01.0_nl1_40_nl2_40/`, `figures/`, `output_appendix_M12_t1.0_om11.0_om21.0/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl100_nt100/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl20_nt20/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl500_nt500/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl60_nt60/`, `output_dir_M12_Delta1.0_om1.0_nx200_ny200/`, `output_dir_M12_Delta1.0_om1.0_nx20_ny20/`, `output_dir_M12_Delta1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_eps0.00_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl20_nD20/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl500_nD500/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl600_nD600/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.50_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_nx20_ny20/`, `output_dir_M12_t1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_nx60_ny60/`, `paper_figures/`, `system_figures/`, `variational_P_AP/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_20_nl2_20/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_300_nl2_300/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_400_nl2_400/`, `variational_params_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300/`.*
+*20 files directly here; 10636 files / 2.3 GB in the whole subtree; subfolders: `Documentation/`, `Observables_Variacional/`, `Overleaf/`, `QuantumNanophotonics2027/`, `Resultados/`, `Resultados_1cav/`, `Resultados_aniso/`, `Resultados_conditional_displacement/`, `Resultados_variational_P_AP/`, `Resultados_variational_P_AP_cat/`, `Resultados_variational_trisqueezing/`, `Resultados_variational_trisqueezing_cat/`, `cat_state_information_resources_exact_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_omega01.0_nL_32_nth_32/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign+1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_exact_sign-1_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_200_nth_200/`, `cat_state_information_resources_omega01.0_nL_300_nth_300/`, `cat_state_information_resources_omega01.0_nL_32_nth_32/`, `cat_state_variational_params_omega01.0_nl1_100_nl2_100/`, `cat_state_variational_params_omega01.0_nl1_200_nl2_200/`, `cat_state_variational_params_omega01.0_nl1_300_nl2_300/`, `cat_state_variational_params_omega01.0_nl1_40_nl2_40/`, `figures/`, `output_appendix_M12_t1.0_om11.0_om21.0/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl100_nt100/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl20_nt20/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl500_nt500/`, `output_dir_M12_Delta1.0_om1.0_eps0.25_nl60_nt60/`, `output_dir_M12_Delta1.0_om1.0_nx200_ny200/`, `output_dir_M12_Delta1.0_om1.0_nx20_ny20/`, `output_dir_M12_Delta1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_eps0.00_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl20_nD20/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl500_nD500/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl600_nD600/`, `output_dir_M12_t1.0_om1.0_eps0.25_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_eps0.50_nl60_nD60/`, `output_dir_M12_t1.0_om1.0_nx20_ny20/`, `output_dir_M12_t1.0_om1.0_nx500_ny500/`, `output_dir_M12_t1.0_om1.0_nx60_ny60/`, `paper_figures/`, `system_figures/`, `variational_P_AP/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_200_nl2_200/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_20_nl2_20/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_300_nl2_300/`, `variational_params_omega01.0_eps10.25_eps20.25_nl1_400_nl2_400/`, `variational_params_omega01.0_eps11.00_eps20.56_nl1_300_nl2_300/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
@@ -129,8 +129,8 @@ Project documentation: PROJECT_DOCUMENTATION.md (narrative documentation) and FI
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `FILE_INVENTORY.md` | 1.0 MB | 2026-12-20 11:56 | T | This file: complete file inventory (size and date of this file are from the previous generation pass). |
-| `PROJECT_DOCUMENTATION.md` | 68.7 KB | 2026-12-20 12:00 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
+| `FILE_INVENTORY.md` | 1.0 MB | 2026-12-20 12:01 | T | This file: complete file inventory (size and date of this file are from the previous generation pass). |
+| `PROJECT_DOCUMENTATION.md` | 77.9 KB | 2026-12-20 21:54 | M | Narrative project documentation: physics, conventions, repository map, computing environment, figure pipeline, code reference, numerical methods, validation, δω study, manuscript status, conferences, open questions, pending tasks, known issues, glossary, notes for future Claude sessions. |
 
 <a id="dir-observables_variacional"></a>
 
@@ -3175,7 +3175,7 @@ Drafts of the Fig. 1 system sketch (SVG variants: 3D, mirrors, microwave, pillbo
 
 CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Computation scripts (run on the keldysh cluster) write .txt data into Figures/&lt;topic>/data/; plot_* scripts (run on the PC) read them and write figures. Sub-studies: delta_omega/ (detuned cavities) and variational_tests/ (optimizer test battery).
 
-*32 files directly here; 8494 files / 287.6 MB in the whole subtree; subfolders: `Figures/`, `delta_omega/`, `variational_tests/`.*
+*32 files directly here; 8497 files / 288.4 MB in the whole subtree; subfolders: `Figures/`, `delta_omega/`, `variational_tests/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
@@ -3196,7 +3196,7 @@ CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Comput
 | `plot_fano_lam1lam2.py` | 10.8 KB | 2026-11-29 20:20 | T | FIGURES: Fano 3D map + cuts (PAPS, exact) and difference heatmaps → Figures/fig_fano/{PAPS,exact,diff}/. |
 | `plot_fig2_paritydiagrams.py` | 11.0 KB | 2026-12-14 18:07 | T | FIGURES: Fig. 2 (2×2 parity maps, two colorbar layouts) as PNG/SVG/PDF → Figures/paper_fig2/. Uncommitted change: PDF output added (2026-12-14). |
 | `plot_fig3_fano_X1X2.py` | 11.4 KB | 2026-12-14 18:07 | T | FIGURES: Fig. 3 ((a) Fano / variance cuts, (b) &lt;X1X2> map), palette CUT_SCHEME = 'inferno-D'; 'test' argument → colour tests → Figures/paper_fig3/. Uncommitted change: PDF output. |
-| `plot_fig_appendixC.py` | 26.9 KB | 2026-12-14 18:07 | T | FIGURES: Appendix C / Fig. 6 panels (a)–(e) and the assembled 2×2 (fidelity and infidelity versions) → Figures/appendixC/. Has ~280 uncommitted lines (since 2026-12-08) plus the PDF output. |
+| `plot_fig_appendixC.py` | 29.0 KB | 2026-12-20 17:34 | T | FIGURES: Appendix C / Fig. 6 panels (a)–(e) and the assembled 2×2 (fidelity and infidelity versions) → Figures/appendixC/, with PDF output, LW = 2.0 and the analytic-band variant appC_2x2_infidelity_analytic_PAPS (§7 of the documentation). |
 | `plot_figure5.py` | 7.9 KB | 2026-11-02 16:28 | T | FIGURES: Fig. 5 3×2 heatmaps S, 𝒱_1, 𝒱_2 exact vs (P+AP)S (args: sign [J]) → Figures/cat/info_resources/heatmaps/. |
 | `plot_figure5_1x4.py` | 11.5 KB | 2026-12-14 18:07 | T | FIGURES: FINAL Fig. 5 layout 1×4 — maps of S, 𝒱_1, 𝒱_2 + θ cut at Λ = 3√2 with exact circles; run as 'python plot_figure5_1x4.py +1 1.0'; outputs jpg/svg/pdf. Labels use 𝒱_i (uncommitted change). |
 | `plot_figure5_1x4_2cuts.py` | 11.3 KB | 2026-11-02 16:55 | T | FIGURES: Fig. 5 variant with two θ cuts (Λ = 2√2 and 3√2). |
@@ -3218,7 +3218,7 @@ CURRENT PRODUCTION CODE (polaron + antipolaron squeezed ansatz, (P+AP)S). Comput
 
 Output tree of the production scripts. Each topic folder holds figures and a data/ subfolder with the .txt data (data and figures are not in git).
 
-*0 files directly here; 790 files / 237.2 MB in the whole subtree; subfolders: `anstaz/`, `appendixC/`, `cat/`, `conditional/`, `fig_X1X2/`, `fig_fano/`, `paper_fig2/`, `paper_fig3/`, `paper_fig4/`, `parity/`.*
+*0 files directly here; 793 files / 238.1 MB in the whole subtree; subfolders: `anstaz/`, `appendixC/`, `cat/`, `conditional/`, `fig_X1X2/`, `fig_fano/`, `paper_fig2/`, `paper_fig3/`, `paper_fig4/`, `parity/`.*
 
 <a id="dir-variational_p_ap-figures-anstaz"></a>
 
@@ -3261,23 +3261,26 @@ sweep_{odd,even}_cv{J}.txt from variational_P_AP.py: 400 Λ points (LAM_F2 = lin
 
 Appendix C (= Fig. 6) benchmark figures from plot_fig_appendixC.py: appC_2x2_{fidelity,infidelity}_PAPS.{png,svg,pdf} = assembled 2×2 figure; appC_a…e = single panels for review.
 
-*15 files directly here; 25 files / 4.6 MB in the whole subtree; subfolders: `data/`.*
+*18 files directly here; 28 files / 5.5 MB in the whole subtree; subfolders: `data/`.*
 
 | File | Size | Modified | Git | Description |
 |---|---:|---|:-:|---|
-| `appC_2x2_fidelity_PAPS.pdf` | 332.1 KB | 2026-12-14 18:10 | I | Fig. 6 assembled 2×2, fidelity version. |
-| `appC_2x2_fidelity_PAPS.png` | 436.6 KB | 2026-12-14 18:10 | I | Fig. 6 assembled 2×2, fidelity version. |
-| `appC_2x2_fidelity_PAPS.svg` | 107.4 KB | 2026-12-14 18:10 | I | Fig. 6 assembled 2×2, fidelity version. |
-| `appC_2x2_infidelity_PAPS.pdf` | 332.2 KB | 2026-12-14 18:10 | I | Fig. 6 assembled 2×2, infidelity version. |
-| `appC_2x2_infidelity_PAPS.png` | 421.8 KB | 2026-12-14 18:10 | I | Fig. 6 assembled 2×2, infidelity version. |
-| `appC_2x2_infidelity_PAPS.svg` | 107.3 KB | 2026-12-14 18:10 | I | Fig. 6 assembled 2×2, infidelity version. |
-| `appC_a_gs_fidelity_PAPS.png` | 115.5 KB | 2026-12-14 18:10 | I | Fig. 6(a) ground-state fidelity at resonance, J/ω0 = 0.5, 1, 1.5 — (P+AP)S. |
+| `appC_2x2_fidelity_PAPS.pdf` | 332.1 KB | 2026-12-20 17:38 | I | Fig. 6 assembled 2×2, fidelity version. |
+| `appC_2x2_fidelity_PAPS.png` | 431.2 KB | 2026-12-20 17:38 | I | Fig. 6 assembled 2×2, fidelity version. |
+| `appC_2x2_fidelity_PAPS.svg` | 107.3 KB | 2026-12-20 17:38 | I | Fig. 6 assembled 2×2, fidelity version. |
+| `appC_2x2_infidelity_analytic_PAPS.pdf` | 334.8 KB | 2026-12-20 17:38 | I | Fig. 6 assembled 2×2, infidelity version, with the weak- and strong-coupling asymptotes of η/2, −r, κ as shaded bands in panel (d); variant not used in the paper. |
+| `appC_2x2_infidelity_analytic_PAPS.png` | 452.0 KB | 2026-12-20 17:38 | I | Fig. 6 assembled 2×2, infidelity version, with the weak- and strong-coupling asymptotes of η/2, −r, κ as shaded bands in panel (d); variant not used in the paper. |
+| `appC_2x2_infidelity_analytic_PAPS.svg` | 116.5 KB | 2026-12-20 17:38 | I | Fig. 6 assembled 2×2, infidelity version, with the weak- and strong-coupling asymptotes of η/2, −r, κ as shaded bands in panel (d); variant not used in the paper. |
+| `appC_2x2_infidelity_PAPS.pdf` | 332.2 KB | 2026-12-20 17:37 | I | Fig. 6 assembled 2×2, infidelity version. |
+| `appC_2x2_infidelity_PAPS.png` | 418.3 KB | 2026-12-20 17:37 | I | Fig. 6 assembled 2×2, infidelity version. |
+| `appC_2x2_infidelity_PAPS.svg` | 107.2 KB | 2026-12-20 17:37 | I | Fig. 6 assembled 2×2, infidelity version. |
+| `appC_a_gs_fidelity_PAPS.png` | 114.2 KB | 2026-12-20 17:37 | I | Fig. 6(a) ground-state fidelity at resonance, J/ω0 = 0.5, 1, 1.5 — (P+AP)S. |
 | `appC_a_gs_infidelity_PAPS.png` | 100.3 KB | 2026-12-08 20:30 | I | Fig. 6(a) ground-state infidelity at resonance, J/ω0 = 0.5, 1, 1.5 — (P+AP)S. |
-| `appC_b_energy_error_PAPS.png` | 100.4 KB | 2026-12-14 18:10 | I | Fig. 6(b): (E_var − E_exact)/ω0 — (P+AP)S. |
-| `appC_c_cat_fidelity_PAPS.png` | 145.9 KB | 2026-12-14 18:10 | I | Fig. 6(c): cat fidelity — (P+AP)S. |
+| `appC_b_energy_error_PAPS.png` | 99.6 KB | 2026-12-20 17:37 | I | Fig. 6(b): (E_var − E_exact)/ω0 — (P+AP)S. |
+| `appC_c_cat_fidelity_PAPS.png` | 143.0 KB | 2026-12-20 17:37 | I | Fig. 6(c): cat fidelity — (P+AP)S. |
 | `appC_c_cat_infidelity_PAPS.png` | 124.5 KB | 2026-12-08 20:37 | I | Fig. 6(c): cat infidelity — (P+AP)S. |
-| `appC_d_params_cv1.0_PAPS.png` | 123.1 KB | 2026-12-14 18:10 | I | Fig. 6(d): variational parameters η/2, −r, κ — (P+AP)S, J/ω0 = 1.0. |
-| `appC_e_inset_delta0.5_PAPS.png` | 104.1 KB | 2026-12-14 18:10 | I | Fig. 6(a) inset candidate: ground-state 1 − F off resonance, δ_α = 0.5 — (P+AP)S. |
+| `appC_d_params_cv1.0_PAPS.png` | 123.8 KB | 2026-12-20 17:37 | I | Fig. 6(d): variational parameters η/2, −r, κ — (P+AP)S, J/ω0 = 1.0. |
+| `appC_e_inset_delta0.5_PAPS.png` | 103.2 KB | 2026-12-20 17:37 | I | Fig. 6(a) inset candidate: ground-state 1 − F off resonance, δ_α = 0.5 — (P+AP)S. |
 | `appC_e_inset_delta1.0_PAPS.png` | 109.7 KB | 2026-12-08 21:07 | I | Fig. 6(a) inset candidate: ground-state 1 − F off resonance, δ_α = 1.0 — (P+AP)S. |
 | `appC_e_inset_delta1.5_PAPS.png` | 111.0 KB | 2026-12-08 21:07 | I | Fig. 6(a) inset candidate: ground-state 1 − F off resonance, δ_α = 1.5 — (P+AP)S. |
 
