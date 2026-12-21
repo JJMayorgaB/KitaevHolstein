@@ -3,7 +3,7 @@
 **Project:** two-site (minimal) Kitaev chain with one photonic cavity per site — parity-selected collective cavity modes, optical parity signatures, and measurement-generated two-mode cat states.
 **Repository / folder:** `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein` (git, remote `https://github.com/JJMayorgaB/KitaevHolstein.git`, branch `main`).
 **Documentation written:** 2026-12-20. Folder snapshot (2026-12-20, third session): 10 636 files, 219 folders, ≈2.44 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
-**Last update:** 2026-12-20, third session (git state, pending tasks, `Claude outputs/` removed, file inventory regenerated). Second session: analysis of the V13 analytic note, Fig. 6 analytic variant, writing pass on the manuscript.
+**Last update:** 2026-12-20, third session (git state, pending tasks, file inventory regenerated; full review and language pass of the manuscript, §13.6). Second session: analysis of the V13 analytic note, Fig. 6 analytic variant, writing pass on the manuscript.
 **Companion file:** `FILE_INVENTORY.md` (same folder) lists every file with size, date, git status and a description. This document explains the project; the inventory documents each file.
 
 ---
@@ -324,7 +324,7 @@ KitaevHolstein/
 
 ### 5.3 Git state (2026-12-20)
 
-- **End of the 2026-12-20 sessions:** HEAD `4ff1210` (Fig. 6 with LW = 2.0 and the analytic-band variant, §7; documentation), 107 commits, working tree clean, in sync with `origin/main` at the last fetch. `Claude outputs/` was deleted. The bullets below describe the state before the second session.
+- **End of the 2026-12-20 sessions:** HEAD `379a26b` (documentation and file inventory; `4ff1210` before it: Fig. 6 with LW = 2.0 and the analytic-band variant, §7), 108 commits, in sync with `origin/main` at the last fetch. Uncommitted: this documentation update. `Claude outputs/` now holds only `manuscript_with_labels.txt` (ignored by git as `*.txt`; see §16). The bullets below describe the state before the second session.
 - 105 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English), `6c420ad`, `0b10bbf` and `5ca0232` (documentation updates, `.gitignore`, clean-up, file inventory), all 2026-12-20. Branch `main` is in sync with `origin/main`.
 - 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
 - No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
@@ -406,7 +406,7 @@ All paths relative to `variational_P_AP/` unless they start with `../`. "keldysh
 | **Fig. 5** $S,\mathcal V_1,\mathcal V_2$ maps + θ cut | `information_resources_heatmap.py` (maps, 300×300, Λ ∈ [0.05, 6], θ ∈ [0, 2π]); `marginal_negativities.py` (exact cuts, 64 θ); `marginal_negativities_variational.py` (PAPS cuts, 301 θ) | `Figures/cat/data/cat_state_information_resources_PAPS_sign±1_…/cv*/`, `Figures/cat/data/marginal_negativity_vs_theta_*` | `plot_figure5_1x4.py +1 1.0` | `Figures/cat/info_resources/heatmaps/figure5_1x4_nLvar300_PAPS_sign+1_cv1.0.pdf` → `fig5_information_resources.pdf` |
 | **Fig. 6** (App. C) benchmark | `variational_P_AP.py` (panels a, b); `variational_P_AP_cat.py` (c: `sweep_cut`, d: `sweep_params`); `fig_appendixC.py` (inset δ_α = 0.5) and `fig_appendixC.py kappa` (κ fix at Λ → 0) | `Figures/anstaz/data/`, `Figures/cat/data/cat_PAPS/`, `Figures/appendixC/data/` | `plot_fig_appendixC.py` | `Figures/appendixC/appC_2x2_infidelity_PAPS.pdf` → `fig6_appendixC.pdf` |
 
-Since 2026-12-20, `plot_fig_appendixC.py` draws every curve with LW = 2.0 and also writes `Figures/appendixC/appC_2x2_infidelity_analytic_PAPS.{png,svg,pdf}`: Fig. 6 with the weak- and strong-coupling asymptotes of η/2, −r and κ as shaded bands in panel (d) (§10.5). That variant is not used in the paper. The `fig6_appendixC.pdf` copies in `Paper_figures/` and in the QN folder predate the LW change.
+Since 2026-12-20, `plot_fig_appendixC.py` draws every curve with LW = 2.0 and also writes `Figures/appendixC/appC_2x2_infidelity_analytic_PAPS.{png,svg,pdf}`: Fig. 6 with the weak- and strong-coupling asymptotes of η/2, −r and κ as shaded bands in panel (d) (§10.5). That variant is not used in the paper. LW = 2.0 is the definitive Fig. 6 (Juan's working copy, decision 2026-12-20); the local `fig6_appendixC.pdf` copies in `Paper_figures/` and in the QN folder predate it and are not updated (§13.1).
 
 PC command sequence to regenerate all paper figures from existing data (from `variational_P_AP\`):
 
@@ -717,13 +717,15 @@ Described folder by folder in `FILE_INVENTORY.md`.
 | `Overleaf/Dimero_Kitaev_Cavidades_paper/paper.tex` | First draft ("A two-site Kitaev chain with on-site photonic cavities: fermion-parity readout and nonclassical-state generation") |
 | `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_working_draft.tex` | Working draft (pra class) with the current title; had CHSH and logical-operations subsections (later removed) |
 | `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_2ndver.tex` | Second version |
-| `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_3rdver.tex` | **Current version**, revision changes in red |
-| `QuantumNanophotonics2027/<paper>/main.tex` | **Clean current version** (red removed), 2026-12-19 |
+| `Overleaf/Dimero_Kitaev_Cavidades_paper/paper_3rdver.tex` | Revision version with the changes in red (2026-12-19); behind the working copy |
+| `QuantumNanophotonics2027/<paper>/main.tex` | Clean copy (red removed), 2026-12-19; behind the working copy |
 | `Overleaf/Dimero_Kitaev_Cavidades_paper/letter.tex` | Legacy letter-format draft (pre-revision: D·S ansatz, $\delta_W$ notation, old figures); abandoned, not maintained |
 | `Overleaf/Kitaev_Holstein/main.tex` | Spanish working notes (5065 lines), the derivation reference |
 | `gates.tex`, `gato.tex`, `observables.tex`, `rabi.tex`, `wigner.tex` | Topical notes in `Overleaf/Kitaev_Holstein/` (see the inventory) |
 
 Since 2026-12-20 the two Overleaf folders are no longer copies: `Overleaf/Dimero_Kitaev_Cavidades_paper/` holds the manuscript versions, `letter.tex`, `PaperReferences.bib`, `Figures/` and `Paper_figures/`; `Overleaf/Kitaev_Holstein/` holds the Spanish working notes, the topical notes and their figures and bibliography.
+
+**Definitive manuscript:** since 2026-12-20, Juan's working copy (edited on Overleaf and pasted into conversations) is the definitive text. The local copies above are no longer synced (decision 2026-12-20); they predate the writing pass (§13.5), the language pass (§13.6) and the LW = 2.0 Fig. 6.
 
 ### 13.2 Structure of the current manuscript
 
@@ -738,7 +740,7 @@ Working copy after the 2026-12-20 writing pass (§13.5): section 6 is split into
 
 Appendices: A. Exact parity-block reduction · B. Variational energy functional · C. Benchmarking exact versus variational ground-state wave functions (Fig. 6) · D. From the collective mode to the physical cavities · E. Marginal Wigner functions and the pure-loss bound.
 
-Counts: 55 equation environments, 46 `\cite` commands; figure labels `fig:system`, `fig:parity`, `fig:Fano`, `fig:cats`, `fig:marginal`, `fig:benchmark`.
+Counts (working copy, 2026-12-20): 54 display environments (`equation`/`align`), every numbered line labeled (71 equation labels); 47 `\cite` commands citing 53 references; figure labels `fig:system`, `fig:parity`, `fig:Fano`, `fig:cats`, `fig:marginal`, `fig:benchmark`.
 
 ### 13.3 Revision edits applied (referee-style reports)
 
@@ -789,6 +791,16 @@ Main changes proposed (check against the working copy):
 - Abstract: a ~200-word version proposed (Juan's version ≈ 234 words).
 - Introduction: relative and centre-of-mass modes qualified ("for equal couplings"); optional sentence on the limitation (order-unity couplings needed for well-separated cats).
 - Conclusions: "closed-form energy functional accurate in the weak- and strong-coupling regimes" replaces "compact analytical description" (§13.3, item 9).
+
+### 13.6 Full review and language pass, 2026-12-20 (third session)
+
+Juan's pasted working copy was reviewed in full; he applied the changes in the working copy.
+
+- **Physics, figures, references: no errors found.** All derivations were redone by hand (Lang–Firsov transformation, App. A blocks, Rabi parity and the block equivalence on $\tilde\varepsilon_1\tilde\varepsilon_2=0$, the App. B functional with $\mathcal F$, $\mathcal O_\alpha$, $m_s$, $\mathcal G$ and its resonance limits, the App. D transformations and $\langle\hat X_1\hat X_2\rangle$, the cat normalization, the two-mode cats, the App. E pure-loss bound). The six figures match their captions, the 53 cited keys exist in the local `PaperReferences.bib`, and the optimizer bounds quoted in App. C match `_bounds` in `variational_P_AP.py`. Not compiled by Claude (no RevTeX in its environment).
+- **Labels:** every numbered equation line now has a `\label` (23 new): `eq:Fano`; App. A `eq:Hel_matrix`, `eq:Ho_bare`, `eq:He_bare`, `eq:HLF_el_matrix`, `eq:Do_collective`, `eq:De_collective`; App. B `eq:pseudospin_matrix`, `eq:energy_general`, `eq:diag_photon_number`, `eq:m_up`, `eq:m_dn`, `eq:overlap_O`, `eq:G_up`, `eq:G_dn`, `eq:FG_resonance`, `eq:energy_resonance`; App. C `eq:displacement_elements`; App. D `eq:X1X2_operator`, `eq:Xcorr_app`, `eq:Db_factorized`; App. E `eq:wigner_single`, `eq:wigner_twomode`. The retired `eq:Hel` was not reused.
+- **Corrections applied:** acknowledgment ("Banco de la Rep\'ublica", "Universidad de los Andes"); "have been analyzed" (Sec. V C); "The joint Wigner function does not, however, reveal …" (an ambiguous "It"); dangling modifiers in App. A ("… we obtain the block Hamiltonian … from these identities") and App. D ("With …"); "increase(s) with increasing $\Lambda$ / $J_\alpha$" (App. C); serial commas (Sec. III, Apps. D and E); "(see also Appendix C)" in Sec. V A, so Fig. 6 is no longer cited before Fig. 5; Fig. 2 caption "$(g_1/t,g_2/t)$ plane"; `Schr\"odinger` instead of a Unicode ö; abstract "local Wigner negativity"; abstract and Introduction "recentered nonlocal quadrature correlation" (the sign witness holds for the recentered correlation, §3.7).
+- **Conventions adopted:** "quantum Rabi model" without a hyphen; APS closed prefixes ("antisqueezed", "anticorrelated"); "Kitaev dimer" (= two-site Kitaev chain, linked in Sec. II A: "The system in Fig. 1, a Kitaev dimer with one cavity per site, …") names the model, while "minimal Kitaev chain/devices" is reserved for the experimental platform and the cited works (Sec. V B now reads "a Kitaev dimer with local cavities"); square brackets only around figure and section cross-references, parentheses for appendix pointers; figures cited in numerical order.
+- **Optional items:** "inter-cavity" → "intercavity" (9×), linking "Kitaev dimer" in the abstract, and "$(g_1/t,g_2/t)$" in the Sec. IV A text. Juan reported that all suggestions were applied; whether that includes these three, and the final text after the last two fixes, were not checked.
 
 ---
 
@@ -879,9 +891,11 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 
 As of the end of the third 2026-12-20 session:
 
-1. Sync the local `main.tex` and `paper_3rdver.tex` with Juan's working copy after the writing pass (§13.5). Both local copies still contain `eq:Hel`, `eq:Hph`, `eq:Hint` and no `sec:implementation` (checked 2026-12-20).
-2. Fig. 6: if LW = 2.0 is adopted, copy `variational_P_AP/Figures/appendixC/appC_2x2_infidelity_PAPS.pdf` to `Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/fig6_appendixC.pdf` and to the QN `Figures/` folder (the current copies predate it; both differ from the regenerated PDF, checked with `cmp`).
-3. Quantum Nanophotonics 2027: register, then submit the abstract PDF by 8 Jan 2027 (Juan; §14.1).
+1. Quantum Nanophotonics 2027: register, then submit the abstract PDF by 8 Jan 2027 (Juan; §14.1).
+2. Compile the working copy once on Overleaf and check for undefined-reference or duplicate-label warnings after the language pass (§13.6).
+3. `Claude outputs/manuscript_with_labels.txt` (labeled manuscript delivered 2026-12-20, ignored by git): superseded by the working copy; delete it when no longer needed (ask first).
+
+Not pursued (decision 2026-12-20): syncing the local manuscript copies and the local `fig6_appendixC.pdf` copies with the working copy (§13.1).
 
 Optional clean-up candidates remain in §17; the δω study (§11) is kept for a possible referee question.
 
@@ -971,7 +985,8 @@ Optional clean-up candidates remain in §17; the δω study (§11) is kept for a
 - In physics discussions, discuss and derive in rendered LaTeX. Don't produce code or files unless asked.
 - In reviews, report only real errors and points that strengthen the results.
 - Manuscript reviews: check each section against the skill's writing rules (§12) and give the corrected section. Never change Juan's notation; point out the problem and let him decide.
-- The local manuscript copies can lag behind Juan's working copy (2026-12-20: `eq:Hel`, `eq:Hph` were still on disk after he had removed them). Before citing labels or quoting text, use the text he pastes or ask.
+- Juan's working copy (Overleaf) is the definitive manuscript; the local copies are not synced (decision 2026-12-20) and lag behind it, so don't propose syncing them. Before citing labels or quoting text, use the text he pastes or ask.
+- Check new manuscript text against the language conventions of §13.6.
 - Read the whole appendix and its figure before saying something is missing (2026-12-20: the off-resonance benchmark is the inset of Fig. 6(a)).
 
 **Keeping this file current**
