@@ -178,7 +178,7 @@ C_ETA, C_R, C_KAP = '#E69F00', '#2CA02C', '#C51B7D'   # panel (d): η/2 naranja,
 C_B = plt.cm.seismic(0.88)      # rojo
 C_PLUS, C_MINUS = C_B, C_A      # Cat_+ rojo, Cat_− azul (como infid_neg_1x2)
 LS  = {0.5: '--', 1.0: '-', 1.5: ':'}
-LW  = 1.4                       # grosor (pt) de todas las curvas, también (d) y el inset
+LW  = 2.0                       # grosor (pt) de todas las curvas, también (d) y el inset
 
 
 #  UTILIDADES
@@ -367,6 +367,35 @@ def draw_params(ax, PAR, handlelength=2.2, fontsize=None, loc='upper right', bbo
               labelspacing=0.4, fontsize=fontsize, title=title, title_fontsize=fontsize, alignment='left')
 
 
+# Analytic asymptotes of the panel (d) parameters (resonance, J_α/ω0 = CV_PARAMS), drawn as wide
+# translucent bands under the variational curves. Weak coupling: branch displacement JΛ/(ω0 + 2J) and
+# squeezing −Jω0Λ²/[2(ω0 + 2J)²] (exact to leading order in Λ), written as η/2 and r of the
+# polaron + antipolaron state at the plotted κ. Strong coupling: κ = J/(ω0Λ²) (virtual pseudospin flips).
+AN_XMAX_ETA, AN_XMAX_R, AN_XMIN_KAP = 1.5, 1.55, 1.65    # ranges of the asymptotes, in Λ/√2
+LW_BAND, ALPHA_BAND = 4.48, 0.35                          # width (pt) and opacity of the bands
+
+
+def draw_params_analytic(ax, PAR, fontsize=None):
+    """Analytic asymptotes of η/2, −r (∝ Λ, ∝ Λ²) and κ (∝ Λ⁻²) behind the curves of panel (d)."""
+    d, J = PAR, CV_PARAMS
+    x, L, kap = d['x'], d['Lam'], d['kap']
+    mu  = J*L/(omega0 + 2*J)                              # branch displacement
+    rho = -J*omega0*L**2/(2*(omega0 + 2*J)**2)            # branch squeezing
+    eta2 = (mu*(1 + kap) - kap*L)/(1 - kap)
+    r = rho + kap*(L - 2*eta2)**2/(1 + kap)**2
+    kw = dict(ls='-', lw=LW_BAND, alpha=ALPHA_BAND, solid_capstyle='butt', zorder=1)
+    m = (x > 0) & (x < AN_XMAX_ETA)
+    ax.plot(x[m], eta2[m], color=C_ETA, **kw)
+    m = (x > 0) & (x < AN_XMAX_R)
+    ax.plot(x[m], -r[m], color=C_R, **kw)
+    m = x > AN_XMIN_KAP
+    ax.plot(x[m], J/(omega0*L[m]**2), color=C_KAP, **kw)
+    fs = fontsize or plt.rcParams['legend.fontsize']
+    ax.text(0.66, 0.29,  r'$\propto\Lambda$',      color=C_ETA, ha='right',  va='center', fontsize=fs)
+    ax.text(0.68, 0.096, r'$\propto\Lambda^{2}$',  color=C_R,   ha='center', va='center', fontsize=fs)
+    ax.text(3.13, 0.095, r'$\propto\Lambda^{-2}$', color=C_KAP, ha='center', va='center', fontsize=fs)
+
+
 def draw_inset(ax, OFF, fid):
     """Inset de (a): estado base con δ_α = DELTA_INSET. El eje y se alarga (hacia arriba con
     1 − F, hacia abajo con F) para dejar un espacio en blanco donde va la etiqueta de δ_α."""
@@ -447,7 +476,7 @@ def fig_e(OFF):
 
 
 #  FIGURA 2×2 DEL APÉNDICE C
-def fig_2x2(GS, CAT, PAR, OFF, fid):
+def fig_2x2(GS, CAT, PAR, OFF, fid, analytic=False):
     """(a) estado base en resonancia con el inset δ_α = DELTA_INSET; (b) (E_var − E_exact)/ω0;
     (c) gatos; (d) parámetros. fid = True: fidelidades; fid = False: 1 − fidelidad."""
     fig, axs = plt.subplots(2, 2, figsize=(2*PANEL[0], 2*PANEL[1]), sharex=True)
@@ -468,6 +497,8 @@ def fig_2x2(GS, CAT, PAR, OFF, fid):
     draw_params(ax_d, PAR, handlelength=LEG_LEN/LEG_FS, fontsize=LEG_FS,          # (d): η/2, −r, κ,
                 loc='center right', bbox_to_anchor=(1.0, 0.56),                 # leyenda a media altura a la derecha,
                 title=rf'$J_\alpha/\omega_0={CV_PARAMS}$')                       # con el J_α/ω0 del panel de título
+    if analytic:                                                                # (d): analytic asymptotes (bands)
+        draw_params_analytic(ax_d, PAR, LEG_FS)
 
     # (letra, posición del borde derecho): con fid las curvas tocan el borde superior a ambos lados,
     # así que las letras de (a) y (c) van abajo a la derecha; con 1 − F, arriba a la derecha
@@ -483,7 +514,7 @@ def fig_2x2(GS, CAT, PAR, OFF, fid):
     # paneles juntos: ~6 pt de blanco entre (a)/(b) y el ×10^e de (c)/(d); ~12 pt entre la columna
     # izquierda y la etiqueta del eje y de la derecha
     fig.subplots_adjust(wspace=0.22, hspace=0.157)
-    _save(fig, 'appC_2x2_fidelity' if fid else 'appC_2x2_infidelity', svg=True)
+    _save(fig, ('appC_2x2_fidelity' if fid else 'appC_2x2_infidelity') + ('_analytic' if analytic else ''), svg=True)
 
 
 #  NÚMEROS PARA EL TEXTO Y CHEQUEOS
@@ -581,5 +612,6 @@ if __name__ == '__main__':
             fig_e(OFF)
         for fid in (False, True):
             fig_2x2(GS, CAT, PAR, OFF, fid)
+        fig_2x2(GS, CAT, PAR, OFF, False, analytic=True)   # Fig. 6 with the analytic asymptotes in (d)
     report(GS, CAT, PAR, OFF)
     print(f'\nFiguras guardadas en: {OUT_DIR}')

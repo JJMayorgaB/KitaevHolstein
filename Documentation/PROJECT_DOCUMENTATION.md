@@ -3,6 +3,7 @@
 **Project:** two-site (minimal) Kitaev chain with one photonic cavity per site — parity-selected collective cavity modes, optical parity signatures, and measurement-generated two-mode cat states.
 **Repository / folder:** `C:\Users\yumab\OneDrive\Documentos\KitaevHolstein` (git, remote `https://github.com/JJMayorgaB/KitaevHolstein.git`, branch `main`).
 **Documentation written:** 2026-12-20. Folder snapshot (updated after the clean-up): 10 633 files, 219 folders, ≈2.44 GB (2.3 GiB), excluding `.git/` and `__pycache__/`.
+**Last update:** 2026-12-20, second session (analysis of the V13 analytic note, Fig. 6 analytic variant, writing pass on the manuscript).
 **Companion file:** `FILE_INVENTORY.md` (same folder) lists every file with size, date, git status and a description. This document explains the project; the inventory documents each file.
 
 ---
@@ -273,6 +274,7 @@ Deviations are confined to intermediate coupling ($\Lambda/\sqrt2\approx1.8$–$
 - **APS style:** "Figure 1" at the start of a sentence, "Fig. 1" elsewhere, panels "Fig. 1(a)". Figures numbered in order of first citation.
 - **Concise appendices:** only what the main text needs.
 - **Reviews:** report only real errors and points that strengthen the main results; no filler.
+- **Writing rules:** Mermin's equation rules, the prose rules and the paper-structure guide (QTTG wiki) are kept in the project skill (§12) and are applied to every manuscript review (since 2026-12-20). Never change Juan's notation in manuscript text: point out a notation problem and let him decide.
 - **Language:** since 2026-12-20 the whole project is in English: manuscript, abstracts, notes, documentation, conversations with Claude and commit messages. Older working notes (`Overleaf/Kitaev_Holstein/main.tex` and the topical notes) remain in Spanish.
 
 ### 4.5 Workflow rules (agreed)
@@ -322,6 +324,7 @@ KitaevHolstein/
 
 ### 5.3 Git state (2026-12-20)
 
+- **End of the second 2026-12-20 session:** HEAD `eaf1569`, in sync with `origin/main`. Uncommitted: `variational_P_AP/plot_fig_appendixC.py` (Fig. 6 with LW = 2.0 and the analytic-band variant, §7). Untracked, not ignored: `Claude outputs/` (deliverables of that session, see §16). The bullets below describe the state before that session.
 - 105 commits; last commits `fc75ab8` (documentation, PDF output and 𝒱 labels in the plot scripts, Appendix C work, referee reports ignored), `342b1b1` (documentation language set to English), `6c420ad`, `0b10bbf` and `5ca0232` (documentation updates, `.gitignore`, clean-up, file inventory), all 2026-12-20. Branch `main` is in sync with `origin/main`.
 - 145 tracked files: all code, `isometric_kitaev_holstein.ipynb`, `system_figures/*.svg`, a few legacy data sets, 26 JSON files of the test battery, and `run_test.log`. The legacy data sets are the unsigned exact maps nL32 and nL200, the legacy variational maps nL32/200/300, and 2 `Resultados_aniso/*.txt`; the signed exact maps `…exact_sign±1_…` are not tracked.
 - No uncommitted code changes: the 2026-12-14 plot-script changes (PDF output, δ→𝒱 labels) and the Appendix C work were committed in `fc75ab8`.
@@ -402,6 +405,8 @@ All paths relative to `variational_P_AP/` unless they start with `../`. "keldysh
 | **Fig. 4** Wigner functions of Cat_∓ + $\mathcal V_W(\Lambda)$ | `wigner_cats.py` (maps/cuts); `variational_P_AP_cat.py` (negativity curves) | `Figures/paper_fig4/data/`, `Figures/cat/data/cat_PAPS/negativity_*_cv1.0.txt` | `plot_wigner_cats.py` | `Figures/paper_fig4/wigner_cats_PAPS_red-blue.pdf` → `fig4_wigner_cats.pdf` |
 | **Fig. 5** $S,\mathcal V_1,\mathcal V_2$ maps + θ cut | `information_resources_heatmap.py` (maps, 300×300, Λ ∈ [0.05, 6], θ ∈ [0, 2π]); `marginal_negativities.py` (exact cuts, 64 θ); `marginal_negativities_variational.py` (PAPS cuts, 301 θ) | `Figures/cat/data/cat_state_information_resources_PAPS_sign±1_…/cv*/`, `Figures/cat/data/marginal_negativity_vs_theta_*` | `plot_figure5_1x4.py +1 1.0` | `Figures/cat/info_resources/heatmaps/figure5_1x4_nLvar300_PAPS_sign+1_cv1.0.pdf` → `fig5_information_resources.pdf` |
 | **Fig. 6** (App. C) benchmark | `variational_P_AP.py` (panels a, b); `variational_P_AP_cat.py` (c: `sweep_cut`, d: `sweep_params`); `fig_appendixC.py` (inset δ_α = 0.5) and `fig_appendixC.py kappa` (κ fix at Λ → 0) | `Figures/anstaz/data/`, `Figures/cat/data/cat_PAPS/`, `Figures/appendixC/data/` | `plot_fig_appendixC.py` | `Figures/appendixC/appC_2x2_infidelity_PAPS.pdf` → `fig6_appendixC.pdf` |
+
+Since 2026-12-20, `plot_fig_appendixC.py` draws every curve with LW = 2.0 and also writes `Figures/appendixC/appC_2x2_infidelity_analytic_PAPS.{png,svg,pdf}`: Fig. 6 with the weak- and strong-coupling asymptotes of η/2, −r and κ as shaded bands in panel (d) (§10.5). That variant is not used in the paper. The `fig6_appendixC.pdf` copies in `Paper_figures/` and in the QN folder predate the LW change.
 
 PC command sequence to regenerate all paper figures from existing data (from `variational_P_AP\`):
 
@@ -601,6 +606,33 @@ Fock vectors are built only at the optimum, to check $E_{\rm closed}=E_{\rm Fock
 - Figs. 2, 3, 4, 5(d) and 6 were reproduced quantitatively.
 - Their critical points drove the revision (§13.3).
 
+### 10.5 Analytic approximations: the V13 note and asymptotic parameters (2026-12-20)
+
+An analytic note by the advisor (Spanish, "Derivación completa y auditoría de la aproximación analítica V13"; a copy of the attachment is `Claude outputs/derivacion_V13.txt`) proposes three approximations for one Rabi block. In (P+AP)S language: the polaron Φ2 is η = r = κ = 0; K2-coh is (P+AP) with η = r = 0 and κ free (closed form through a Löwdin basis, checked against a 4×4 Ritz diagonalization to 5.6e-15); V13 is the D·S state with first-order weak-coupling parameters (κ = 0, squeezing replaced by a coherent pair), followed by a Ritz step and one Krylov (residual) step, which regenerates the antipolaron. All formulas and the note's table were reproduced; no errors. Verdict (Juan): no improvement for the paper. A Spanish reply in third person was written (`Claude outputs/respuesta_V13.tex`).
+
+Resonant ladder, 46 points, Λ/√2 ∈ [0.1, 4]:
+
+| max over Λ | J/ω0 = 0.5 | 1.0 | 1.5 |
+|---|---|---|---|
+| ΔE/ω0, polaron | 1.01e-1 | 3.32e-1 | 6.35e-1 |
+| ΔE/ω0, K2-coh | 2.62e-2 | 8.68e-2 | 1.66e-1 |
+| ΔE/ω0, V13 | 2.22e-3 | 7.54e-3 | 1.73e-2 |
+| ΔE/ω0, (P+AP)S | 4.26e-3 | 1.39e-2 | 2.58e-2 |
+| ΔE/ω0, (P+AP)S + one Krylov step | 1.07e-3 | 3.25e-3 | 5.71e-3 |
+| 1 − F, V13 | 9.80e-4 | 4.59e-3 | 1.26e-2 |
+| 1 − F, (P+AP)S | 8.55e-4 | 2.52e-3 | 4.88e-3 |
+| 1 − F, (P+AP)S + one Krylov step | 2.49e-4 | 9.83e-4 | 2.60e-3 |
+
+V13 has smaller energy errors than (P+AP)S (because of the Krylov step) but larger infidelities; the same Krylov step added to (P+AP)S beats both.
+
+Fig. 2 parity boundaries, maximum Hausdorff distance to the exact boundary in g/t: Δ/t = 0.5: polaron 3.1e-1, K2-coh 3.8e-2, V13 4.7e-3, (P+AP)S 4.5e-4; Δ/t = 1.5: 2.8e-1, 7.2e-2, 5.8e-3, 2.1e-4. At Δ/t = 1 the boundaries are the exact lines; (P+AP)S agrees pointwise to ~1e-6 (a Hausdorff value of 1.7e-2 there is a contour artefact at (1, 2)). Panel (a) was not checked.
+
+Asymptotic parameters of (P+AP)S at resonance (not in the paper, decision 2026-12-20):
+
+- Weak coupling, κ-adapted: $\eta/2=\Lambda[(1+\kappa)J/(\omega_0+2J)-\kappa]/(1-\kappa)$, $r=-J\omega_0\Lambda^2/[2(\omega_0+2J)^2]+\kappa(\Lambda-\eta)^2/(1+\kappa)^2$, so η ∝ Λ and r ∝ Λ². At small Λ the energy does not fix η, r and κ separately; the κ plateau ≈ 0.146 in Fig. 6(d) comes from the continuation of the minimizer.
+- Strong coupling: $\kappa\simeq J_\alpha/(\omega_0\Lambda^2)$ (antipolaron from virtual hopping): within 2.2% at Λ/√2 = 2 and ≤ 0.7% at 3 and 4 for J/ω0 = 0.5, 1, 1.5.
+- Against the Fig. 6(d) data (J/ω0 = 1), the relative mismatch reaches 1%/5%/10% at Λ/√2 = 0.27/0.57/0.75 for η/2, 1%/5% at 0.31/0.75 for −r (max 7.3% up to Λ/√2 = 1.5), and 1%/5%/10% at 2.50/1.83/1.75 for κ. The bands of the analytic Fig. 6 variant use η/2 for Λ/√2 < 1.5, −r for < 1.55 and κ for > 1.65.
+
 ---
 
 ## 11. Detuned-cavity study (δω ≠ 0)
@@ -702,6 +734,8 @@ Since 2026-12-20 the two Overleaf folders are no longer copies: `Overleaf/Dimero
 5. Measurement-generated nonclassical light: collective-mode squeezed cats; two-mode cat states in the physical cavities; redistribution of nonclassicality and inter-cavity entanglement
 6. Discussion and conclusions
 
+Working copy after the 2026-12-20 writing pass (§13.5): section 6 is split into 6. Experimental implementation (`sec:implementation`) and 7. Conclusions (`sec:conclusion`).
+
 Appendices: A. Exact parity-block reduction · B. Variational energy functional · C. Benchmarking exact versus variational ground-state wave functions (Fig. 6) · D. From the collective mode to the physical cavities · E. Marginal Wigner functions and the pure-loss bound.
 
 Counts: 55 equation environments, 46 `\cite` commands; figure labels `fig:system`, `fig:parity`, `fig:Fano`, `fig:cats`, `fig:marginal`, `fig:benchmark`.
@@ -732,6 +766,29 @@ All were drafted in conversation and applied by Juan. They are red in `paper_3rd
 - **Fig. 4 / 6(c) caption colours:** Fig. 4 in the paper *is* the red-blue variant, so "Cat_+ (red), Cat_− (blue)" is correct. Re-check only if another variant is chosen.
 - **arXiv:** the paper is not on arXiv yet. It must not be cited as "in preparation" in abstracts.
 - **No text trims (decision 2026-12-20):** the optional cuts suggested in an earlier review (last sentence of L152, the quantum-nondemolition caveat at L242, sentences of the Fig. 5 paragraph at L310) were rejected. Don't propose them again.
+
+### 13.5 Writing pass, 2026-12-20 (second session)
+
+Every section was reviewed against the writing rules (skill §12: Mermin's equation rules, prose rules, paper-structure guide). The corrected sections were delivered in the conversation and applied by Juan in his working copy. The local `main.tex` and `paper_3rdver.tex` on disk predate them (they still contain `eq:Hel`, `eq:Hph` and a single "Discussion and conclusions" section).
+
+Decisions confirmed by Juan:
+
+- Hamiltonian in a compact two-line form that keeps ω_i; the labels `eq:Hel`, `eq:Hph`, `eq:Hint` no longer exist. App. A uses $\sum_i\omega_i\hat a_i^\dagger\hat a_i$ and a matrix $\tilde H_{\mathrm{el}}$.
+- Discussion and conclusions split into Sec. VI "Experimental implementation" (`sec:implementation`) and Sec. VII "Conclusions"; roadmap sentence updated. Future extension in the conclusions: a longer Kitaev chain with one cavity per site, where it remains open how the parity selection of collective modes generalizes.
+- `eq:varstate` is the general form of the sector state (exact or variational); the $c_s$ are called amplitudes.
+- $\mathcal N_\pm$ is kept in `eq:exactcat`; before `eq:varcat` the text states that within the ansatz $|\varphi_\uparrow\rangle\pm|\varphi_\downarrow\rangle\propto|r,\beta\rangle\pm|r,-\beta\rangle$, and `eq:varcat` gives $\mathcal N_\pm=[2(1\pm\mathcal F)]^{-1/2}$.
+- Two-mode coherent states keep the notation $|\beta_1,\beta_2\rangle$. Juan's notation is never changed in the text.
+
+Main changes proposed (check against the working copy):
+
+- Sec. II B: $\hat s_\pm^\alpha$ defined; $\hat{\mathcal D}_o=\hat{\mathcal D}_1^\dagger\hat{\mathcal D}_2$ and $\hat{\mathcal D}_e=\hat{\mathcal D}_1^\dagger\hat{\mathcal D}_2^\dagger$ linked to $\hat{\mathcal D}_\alpha$; equal cavity frequencies justified by the exactness of the reduction.
+- Sec. III: $|r,\eta\rangle\equiv\hat D_{b_\alpha}(\eta)\hat S_{b_\alpha}(r)|0_{b_\alpha}\rangle$ with mode-labelled $\hat D_d$, $\hat S_d$ (as App. D assumes); 𝓕 named the generalized Franck–Condon overlap; the 2×2 pseudospin matrix $\mathsf H_\alpha$ referred to App. B.
+- App. E: the complex phase-space variable is called z (α is the sector label).
+- `eq:Xcorr` written with ∓ and "upper (lower) sign for α = o (e)", as in App. D; the observable is called a "correlation", not a "correlator".
+- Fig. 2 and Fig. 3(b) captions state that the maps are variational.
+- Abstract: a ~200-word version proposed (Juan's version ≈ 234 words).
+- Introduction: relative and centre-of-mass modes qualified ("for equal couplings"); optional sentence on the limitation (order-unity couplings needed for well-separated cats).
+- Conclusions: "closed-form energy functional accurate in the weak- and strong-coupling regimes" replaces "compact analytical description" (§13.3, item 9).
 
 ---
 
@@ -820,7 +877,15 @@ Cavity loss, measurement back-action and a concrete joint-quadrature protocol ar
 
 ## 16. Pending tasks
 
-None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω study (§11) is kept for a possible referee question.
+As of the end of the second 2026-12-20 session:
+
+1. Sync the local `main.tex` and `paper_3rdver.tex` with Juan's working copy after the writing pass (§13.5).
+2. Fig. 6: if LW = 2.0 is adopted, copy `variational_P_AP/Figures/appendixC/appC_2x2_infidelity_PAPS.pdf` to `Overleaf/Dimero_Kitaev_Cavidades_paper/Paper_figures/fig6_appendixC.pdf` and to the QN `Figures/` folder (the current copies predate it).
+3. Commit `variational_P_AP/plot_fig_appendixC.py` and this documentation (Juan).
+4. `Claude outputs/` (untracked, repository root): move `respuesta_V13.tex` where Juan wants it; the PNG previews and `derivacion_V13.txt` can then be deleted (ask first). Don't commit the folder.
+5. Writing-rule additions to the two project skills (paper-structure guide; new §10 of the TDNEGF skill) were proposed as skill cards: check that they were saved.
+
+Optional clean-up candidates remain in §17; the δω study (§11) is kept for a possible referee question.
 
 ---
 
@@ -849,6 +914,8 @@ None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω stu
 **Other**
 
 - `checks_summary.txt` reports 46.9 min because it predates the BLAS fix.
+- §8.2 lists 200×200 grids for `fig2_paritydiagrams.py`, but the script uses `n_grid = 300` (its docstring also says 200×200); the paper data are `_n300_PAPS`.
+- `_Mof_Lam` caps the Fock cutoff at 170, `min(170, max(50, ⌈4Λ²⌉+25))`, while App. C states $M=\max(50,\lceil4\Lambda^2\rceil+25)$. The cap is inactive for Λ/√2 ≤ 4.26, which covers the paper figures (Fig. 6 up to 4, Fig. 4(c) up to 3.5; Figs. 2–3 have Λ ≤ 2√2).
 - `test_colors_wigner_cats.py` and `plot_fig3_fano_X1X2.py test` write to `color_tests/` folders that currently do not exist (they were removed or never kept).
 
 ---
@@ -905,6 +972,9 @@ None as of 2026-12-20. Optional clean-up candidates remain in §17; the δω stu
 
 - In physics discussions, discuss and derive in rendered LaTeX. Don't produce code or files unless asked.
 - In reviews, report only real errors and points that strengthen the results.
+- Manuscript reviews: check each section against the skill's writing rules (§12) and give the corrected section. Never change Juan's notation; point out the problem and let him decide.
+- The local manuscript copies can lag behind Juan's working copy (2026-12-20: `eq:Hel`, `eq:Hph` were still on disk after he had removed them). Before citing labels or quoting text, use the text he pastes or ask.
+- Read the whole appendix and its figure before saying something is missing (2026-12-20: the off-resonance benchmark is the inset of Fig. 6(a)).
 
 **Keeping this file current**
 
